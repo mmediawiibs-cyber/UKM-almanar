@@ -909,6 +909,9 @@
     <script>
       if (new URLSearchParams(location.search).get("page") === "kuesioner") {
         document.title = "Kuesioner Minat Media — STIT Al Wafi";
+        document.documentElement.classList.add(
+          "public-questionnaire-requested",
+        );
       }
     </script>
   </head>
@@ -1220,6 +1223,14 @@
       </div>
     </section>
     <style>
+      html.public-questionnaire-requested #publicQuestionnaire {
+        display: block !important;
+      }
+      html.public-questionnaire-requested
+        body
+        > *:not(#publicQuestionnaire):not(script) {
+        display: none !important;
+      }
       #publicQuestionnaire {
         display: none;
         min-height: 100vh;
@@ -1648,10 +1659,69 @@
           >
             Hasil Kuesioner
           </button>
+          <a
+            class="nav-btn"
+            id="navPublicQuestionnaire"
+            href="?page=kuesioner"
+            style="
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+            "
+            >Halaman Kuesioner Mahasiswa ↗</a
+          >
         </div>
 
         <!-- PAGE: DASHBOARD -->
         <div id="page-dashboard" class="page-view active">
+          <div
+            style="
+              background: linear-gradient(120deg, #08213d, #173f68);
+              color: #fff;
+              border-radius: 16px;
+              padding: 18px 22px;
+              margin-bottom: 18px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 14px;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <div
+                style="
+                  font-size: 11px;
+                  letter-spacing: 1.5px;
+                  color: #e2bf70;
+                  font-weight: 800;
+                "
+              >
+                KUESIONER MINAT & POTENSI MAHASISWA
+              </div>
+              <div style="font-size: 18px; font-weight: 800; margin-top: 5px">
+                Bagikan halaman kuesioner kepada mahasiswa
+              </div>
+              <div style="font-size: 12px; color: #d3deea; margin-top: 4px">
+                Mahasiswa mengisi melalui halaman publik; admin melihat hasilnya
+                dari menu Hasil Kuesioner.
+              </div>
+            </div>
+            <a
+              href="?page=kuesioner"
+              style="
+                display: inline-block;
+                background: #c69432;
+                color: #102b49;
+                padding: 11px 16px;
+                border-radius: 9px;
+                text-decoration: none;
+                font-weight: 800;
+                font-size: 13px;
+              "
+              >Buka Halaman Kuesioner ↗</a
+            >
+          </div>
           <div class="dashboard-grid">
             <div class="countdown-box">
               <div class="countdown-label">Menuju Waktu Sholat Berikutnya</div>
