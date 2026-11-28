@@ -905,458 +905,569 @@
           min-width: 550px;
         }
       }
-
-      /* ===== MATERI MEDIA: EDITOR & PRESENTATION ===== */
-      .media-shell {
-        display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
-        gap: 18px;
-        align-items: start;
-      }
-      .media-panel {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 20px;
-        box-shadow: 0 8px 28px #0b25400b;
-      }
-      .media-topline {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 16px;
-      }
-      .media-actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .media-btn {
-        border: 0;
-        border-radius: 10px;
-        padding: 10px 14px;
-        font-weight: 800;
-        font-size: 12px;
-        cursor: pointer;
-        transition: 0.22s;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .media-btn:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.06);
-      }
-      .media-btn.primary {
-        background: linear-gradient(135deg, #092746, #174c79);
-        color: #fff;
-        box-shadow: 0 7px 18px #09274625;
-      }
-      .media-btn.gold {
-        background: linear-gradient(135deg, #c79d3a, #e5bd60);
-        color: #172b43;
-      }
-      .media-btn.soft {
-        background: #edf2f7;
-        color: #17324f;
-      }
-      .media-btn.danger {
-        background: #fff0f0;
-        color: #b42332;
-      }
-      .media-field {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin: 12px 0;
-      }
-      .media-field label {
-        font-size: 11px;
-        font-weight: 850;
-        color: #52657b;
-        letter-spacing: 0.4px;
-      }
-      .media-field input,
-      .media-field textarea,
-      .media-field select {
-        width: 100%;
-        border: 1px solid #dce4ed;
-        border-radius: 10px;
-        padding: 11px 12px;
-        font: inherit;
-        font-size: 13px;
-        color: #17324f;
-        background: #fbfcfe;
-        outline: none;
-        transition: 0.2s;
-      }
-      .media-field input:focus,
-      .media-field textarea:focus {
-        border-color: #c79d3a;
-        box-shadow: 0 0 0 3px #c79d3a20;
-      }
-      .media-field textarea {
-        min-height: 88px;
-        resize: vertical;
-        line-height: 1.55;
-      }
-      .media-field small {
-        color: #8996a7;
-        font-size: 10px;
-      }
-      .media-slide-list {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        max-height: 620px;
-        overflow: auto;
-        padding-right: 3px;
-      }
-      .media-slide-item {
-        display: grid;
-        grid-template-columns: 42px 1fr auto;
-        gap: 11px;
-        align-items: center;
-        padding: 12px;
-        border: 1px solid #e5eaf0;
-        border-radius: 13px;
-        background: #fff;
-        transition: 0.2s;
-        cursor: pointer;
-      }
-      .media-slide-item:hover {
-        border-color: #c79d3a;
-        transform: translateX(3px);
-      }
-      .media-slide-item.selected {
-        border-color: #c79d3a;
-        background: #fffaf0;
-        box-shadow: inset 3px 0 #c79d3a;
-      }
-      .media-slide-num {
-        height: 38px;
-        width: 38px;
-        border-radius: 11px;
-        background: #0a2747;
-        color: #f3d78d;
-        display: grid;
-        place-items: center;
-        font-size: 12px;
-        font-weight: 900;
-      }
-      .media-slide-item strong {
-        display: block;
-        color: #142b45;
-        font-size: 12px;
-      }
-      .media-slide-item small {
-        display: block;
-        color: #8794a5;
-        font-size: 10px;
-        margin-top: 3px;
-      }
-      .media-slide-tools {
-        display: flex;
-        gap: 4px;
-      }
-      .media-slide-tools button {
-        border: 0;
-        background: #edf2f7;
-        color: #52657b;
-        border-radius: 7px;
-        width: 27px;
-        height: 27px;
-        cursor: pointer;
-        font-weight: 900;
-      }
-      .media-empty {
-        padding: 24px;
-        text-align: center;
-        color: #8290a2;
-        border: 1px dashed #d4dde7;
-        border-radius: 13px;
-        font-size: 12px;
-      }
-      .media-status {
-        font-size: 11px;
-        color: #8290a2;
-        margin-top: 10px;
-        min-height: 16px;
-      }
-      .media-presenter {
-        position: fixed;
-        inset: 0;
-        z-index: 10050;
-        background: #061629;
-        color: white;
-        display: none;
-        overflow: hidden;
-      }
-      .media-presenter.open {
-        display: flex;
-        flex-direction: column;
-        animation: presentFade 0.35s ease;
-      }
-      @keyframes presentFade {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      .present-glow {
-        position: absolute;
-        width: 55vw;
-        height: 55vw;
-        right: -20vw;
-        top: -28vw;
-        border-radius: 50%;
-        background: radial-gradient(circle, #c79d3a30, transparent 68%);
-        pointer-events: none;
-      }
-      .present-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(#ffffff08 1px, transparent 1px),
-          linear-gradient(90deg, #ffffff08 1px, transparent 1px);
-        background-size: 58px 58px;
-        mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
-        opacity: 0.28;
-        pointer-events: none;
-      }
-      .present-head {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 22px 4vw;
-        color: #cbd5e1;
-        font-size: 11px;
-        letter-spacing: 1.7px;
-        text-transform: uppercase;
-      }
-      .present-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .present-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #d8b45a;
-        box-shadow: 0 0 14px #d8b45a;
-      }
-      .present-stage {
-        position: relative;
-        z-index: 1;
-        flex: 1;
-        display: flex;
-        align-items: center;
-        padding: 4vh 10vw 8vh;
-        min-height: 0;
-      }
-      .present-content {
-        max-width: 1050px;
-        width: 100%;
-        animation: slideReveal 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-      }
-      @keyframes slideReveal {
-        from {
-          opacity: 0;
-          transform: translateY(30px) scale(0.985);
-          filter: blur(8px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-          filter: blur(0);
-        }
-      }
-      .present-kicker {
-        color: #d9b85f;
-        font-size: 12px;
-        font-weight: 900;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 22px;
-      }
-      .present-title {
-        font-size: clamp(36px, 6.3vw, 82px);
-        line-height: 1.02;
-        letter-spacing: -3px;
-        font-weight: 900;
-        max-width: 1000px;
-        margin: 0 0 25px;
-        color: #fff;
-      }
-      .present-title span {
-        color: #d8b45a;
-      }
-      .present-body {
-        font-size: clamp(16px, 2vw, 23px);
-        line-height: 1.65;
-        color: #cbd5e1;
-        max-width: 850px;
-        white-space: pre-line;
-      }
-      .present-points {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 13px;
-        margin-top: 30px;
-        max-width: 900px;
-      }
-      .present-point {
-        border: 1px solid #ffffff20;
-        background: #ffffff09;
-        padding: 15px 17px;
-        border-radius: 12px;
-        color: #e5edf7;
-        font-size: 14px;
-        line-height: 1.45;
-        backdrop-filter: blur(8px);
-        animation: pointIn 0.55s both;
-      }
-      .present-point:before {
-        content: "✦";
-        color: #d8b45a;
-        margin-right: 10px;
-      }
-      @keyframes pointIn {
-        from {
-          opacity: 0;
-          transform: translateX(-12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-      .present-foot {
-        position: relative;
-        z-index: 3;
-        padding: 0 4vw 22px;
-        display: flex;
-        align-items: center;
-        gap: 18px;
-      }
-      .present-progress {
-        height: 3px;
-        background: #ffffff20;
-        flex: 1;
-        border-radius: 10px;
-        overflow: hidden;
-      }
-      .present-progress span {
-        height: 100%;
-        display: block;
-        background: linear-gradient(90deg, #b68b2f, #f0d88f);
-        transition: width 0.35s;
-      }
-      .present-counter {
-        font-size: 11px;
-        color: #cbd5e1;
-        min-width: 52px;
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-      }
-      .present-controls {
-        display: flex;
-        gap: 8px;
-      }
-      .present-controls button {
-        height: 36px;
-        min-width: 38px;
-        border: 1px solid #ffffff30;
-        background: #ffffff12;
-        color: #fff;
-        border-radius: 9px;
-        cursor: pointer;
-        font-size: 15px;
-      }
-      .present-controls button:hover {
-        background: #ffffff28;
-      }
-      .present-close {
-        font-size: 11px !important;
-        padding: 0 12px !important;
-        letter-spacing: 0.5px;
-      }
-      .media-cover-preview {
-        background: linear-gradient(135deg, #061629, #123b61);
-        color: white;
-        border-radius: 14px;
-        padding: 22px;
-        min-height: 130px;
-        display: flex;
-        flex-direction: column;
-        justify-content: end;
-        overflow: hidden;
-        position: relative;
-      }
-      .media-cover-preview:after {
-        content: "";
-        position: absolute;
-        width: 160px;
-        height: 160px;
-        border: 1px solid #d8b45a55;
-        border-radius: 50%;
-        right: -30px;
-        top: -55px;
-        box-shadow:
-          0 0 0 18px #d8b45a0c,
-          0 0 0 38px #d8b45a08;
-      }
-      .media-cover-preview small {
-        color: #e3c574;
-        letter-spacing: 2px;
-        font-weight: 900;
-        font-size: 9px;
-      }
-      .media-cover-preview strong {
-        font-size: 20px;
-        max-width: 80%;
-        margin-top: 8px;
-        z-index: 1;
-      }
-      @media (max-width: 850px) {
-        .media-shell {
-          grid-template-columns: 1fr;
-        }
-        .present-stage {
-          padding: 4vh 7vw 8vh;
-        }
-        .present-title {
-          letter-spacing: -1.5px;
-        }
-        .present-points {
-          grid-template-columns: 1fr;
-        }
-        .present-head {
-          padding: 16px 6vw;
-        }
-        .present-foot {
-          padding: 0 6vw 16px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .media-presenter *,
-        .media-slide-item,
-        .media-btn {
-          animation: none !important;
-          transition: none !important;
-        }
-      }
     </style>
+    <script>
+      if (new URLSearchParams(location.search).get("page") === "kuesioner") {
+        document.title = "Kuesioner Minat Media — STIT Al Wafi";
+      }
+    </script>
   </head>
   <body>
     <!-- Overlay Login -->
+    <section id="publicQuestionnaire" aria-label="Kuesioner Minat Media">
+      <div class="pq-shell">
+        <div class="pq-brand">
+          <img
+            src="logo-only.png"
+            alt="Logo STIT Al Wafi"
+            onerror="this.style.display = 'none'"
+          />
+          <div>
+            <b>STIT AL WAFI BOGOR</b
+            ><small>Pemetaan Minat & Potensi Mahasiswa</small>
+          </div>
+        </div>
+        <div class="pq-hero">
+          <span class="pq-kicker">KUESIONER MAHASISWA</span>
+          <h1>Kenali Minat dan Potensimu.</h1>
+          <p>
+            Kuesioner ini membantu memetakan ketertarikan, pengalaman, dan
+            kesiapan mahasiswa untuk berkontribusi dalam kegiatan media kampus.
+          </p>
+        </div>
+        <form id="mediaQuestionnaireForm" class="pq-card">
+          <div class="pq-section">
+            <span>01</span>
+            <div>
+              <h2>Identitas Mahasiswa</h2>
+              <p>Gunakan NIM yang terdaftar pada sistem.</p>
+            </div>
+          </div>
+          <div class="pq-grid">
+            <label
+              >NIM<input
+                id="pqNim"
+                inputmode="numeric"
+                required
+                placeholder="Masukkan NIM"
+            /></label>
+            <label
+              >Kelompok<select id="pqGroup" required>
+                <option value="">Pilih kelompok</option>
+                <option value="ikhwan">Ikhwan</option>
+                <option value="akhwat">Akhwat</option>
+              </select></label
+            >
+            <label class="pq-full"
+              >Nama terdaftar<input
+                id="pqName"
+                readonly
+                placeholder="Nama akan terisi setelah NIM diverifikasi"
+            /></label>
+          </div>
+          <p id="pqIdentityStatus" class="pq-hint">
+            Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa.
+          </p>
+          <div class="pq-section">
+            <span>02</span>
+            <div>
+              <h2>Aktivitas & Ketersediaan</h2>
+              <p>Ceritakan kondisi aktivitasmu saat ini.</p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>
+              Apa aktivitas utama yang sedang kamu jalani? (Boleh pilih lebih
+              dari satu)
+            </legend>
+            <div class="pq-options">
+              <label
+                ><input type="checkbox" name="activity" value="Kuliah" />
+                Kuliah</label
+              ><label
+                ><input type="checkbox" name="activity" value="Organisasi" />
+                Organisasi</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Bekerja atau mengajar"
+                />
+                Bekerja / mengajar</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Aktivitas keluarga"
+                />
+                Aktivitas keluarga</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Hobi dan pengembangan diri"
+                />
+                Hobi / pengembangan diri</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Membuat konten"
+                />
+                Membuat konten</label
+              >
+            </div>
+          </fieldset>
+          <label class="pq-block"
+            >Berapa waktu yang realistis bisa kamu sediakan setiap
+            minggu?<select name="availability" required>
+              <option value="">Pilih ketersediaan</option>
+              <option>1–2 jam</option>
+              <option>3–5 jam</option>
+              <option>6–8 jam</option>
+              <option>Lebih dari 8 jam</option>
+              <option>Belum bisa memastikan</option>
+            </select></label
+          >
+          <div class="pq-section">
+            <span>03</span>
+            <div>
+              <h2>Minat & Ketertarikan</h2>
+              <p>Pilih bidang yang paling menarik bagimu.</p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>
+              Bidang apa yang ingin kamu coba atau pelajari? (Boleh pilih lebih
+              dari satu)
+            </legend>
+            <div class="pq-options">
+              <label
+                ><input type="checkbox" name="interest" value="Fotografi" />
+                Fotografi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Videografi" />
+                Videografi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Sinematografi" />
+                Sinematografi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Editing video" />
+                Editing video</label
+              ><label
+                ><input type="checkbox" name="interest" value="Desain grafis" />
+                Desain grafis</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="interest"
+                  value="Penulisan berita"
+                />
+                Penulisan berita</label
+              ><label
+                ><input type="checkbox" name="interest" value="Media sosial" />
+                Pengelolaan media sosial</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="interest"
+                  value="Humas dan komunikasi"
+                />
+                Humas / komunikasi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Konten dakwah" />
+                Konten dakwah</label
+              ><label
+                ><input type="checkbox" name="interest" value="Belum tahu" />
+                Belum tahu, ingin eksplorasi</label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>
+              Seberapa besar keinginanmu untuk bergabung dan berkontribusi?
+            </legend>
+            <div class="pq-options pq-stack">
+              <label
+                ><input
+                  type="radio"
+                  name="joinIntent"
+                  value="Sangat berminat"
+                  required
+                />
+                Sangat berminat — ingin terlibat aktif</label
+              ><label
+                ><input type="radio" name="joinIntent" value="Berminat" />
+                Berminat — ingin mencoba dan belajar</label
+              ><label
+                ><input
+                  type="radio"
+                  name="joinIntent"
+                  value="Masih mempertimbangkan"
+                />
+                Masih mempertimbangkan</label
+              ><label
+                ><input
+                  type="radio"
+                  name="joinIntent"
+                  value="Kurang berminat"
+                />
+                Kurang berminat</label
+              ><label
+                ><input type="radio" name="joinIntent" value="Tidak berminat" />
+                Tidak berminat saat ini</label
+              >
+            </div>
+          </fieldset>
+          <div class="pq-section">
+            <span>04</span>
+            <div>
+              <h2>Pengalaman & Pengembangan Diri</h2>
+              <p>Tidak masalah jika kamu belum pernah mencoba.</p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Bagaimana pengalamanmu di bidang kreatif/media?</legend>
+            <div class="pq-options pq-stack">
+              <label
+                ><input
+                  type="radio"
+                  name="experience"
+                  value="Belum pernah"
+                  required
+                />
+                Belum pernah</label
+              ><label
+                ><input type="radio" name="experience" value="Pernah mencoba" />
+                Pernah mencoba</label
+              ><label
+                ><input
+                  type="radio"
+                  name="experience"
+                  value="Cukup berpengalaman"
+                />
+                Cukup berpengalaman</label
+              >
+            </div>
+          </fieldset>
+          <label class="pq-block"
+            >Keterampilan apa yang sudah pernah kamu lakukan? (Boleh pilih lebih
+            dari satu)<span class="pq-options"
+              ><label
+                ><input
+                  type="checkbox"
+                  name="skills"
+                  value="Mengoperasikan kamera"
+                />
+                Mengoperasikan kamera</label
+              ><label
+                ><input type="checkbox" name="skills" value="Fotografi" />
+                Fotografi</label
+              ><label
+                ><input type="checkbox" name="skills" value="Videografi" />
+                Videografi</label
+              ><label
+                ><input type="checkbox" name="skills" value="Editing" />
+                Editing</label
+              ><label
+                ><input type="checkbox" name="skills" value="Desain grafis" />
+                Desain grafis</label
+              ><label
+                ><input type="checkbox" name="skills" value="Menulis" />
+                Menulis</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="skills"
+                  value="Mengelola media sosial"
+                />
+                Mengelola media sosial</label
+              ><label
+                ><input type="checkbox" name="skills" value="Belum ada" /> Belum
+                ada</label
+              ></span
+            ></label
+          >
+          <label class="pq-block"
+            >Apa yang paling ingin kamu pelajari?<textarea
+              name="learningGoal"
+              rows="3"
+              placeholder="Tuliskan keterampilan yang ingin kamu kuasai..."
+            ></textarea>
+          </label>
+          <label class="pq-block"
+            >Apa alasan atau motivasimu tertarik pada kegiatan media
+            kampus?<textarea
+              name="motivation"
+              rows="4"
+              required
+              placeholder="Ceritakan secara singkat..."
+            ></textarea>
+          </label>
+          <label class="pq-consent"
+            ><input type="checkbox" id="pqConsent" required /> Saya mengisi
+            kuesioner ini dengan jujur dan bersedia jawaban saya digunakan untuk
+            pemetaan minat mahasiswa.</label
+          >
+          <button class="pq-submit" type="submit" id="pqSubmit">
+            Kirim Kuesioner
+          </button>
+          <p id="pqMessage" class="pq-hint" role="status"></p>
+        </form>
+        <footer class="pq-footer">
+          STIT Al Wafi Bogor · Pemetaan Minat & Potensi Mahasiswa
+        </footer>
+      </div>
+    </section>
+    <style>
+      #publicQuestionnaire {
+        display: none;
+        min-height: 100vh;
+        background: #f3f5f8;
+        color: #142b45;
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        padding: 24px 16px 48px;
+      }
+      body.public-questionnaire-mode > *:not(#publicQuestionnaire):not(script) {
+        display: none !important;
+      }
+      body.public-questionnaire-mode #publicQuestionnaire {
+        display: block !important;
+      }
+      .pq-shell {
+        max-width: 850px;
+        margin: auto;
+      }
+      .pq-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px 0 34px;
+        color: #092647;
+      }
+      .pq-brand img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+      }
+      .pq-brand b,
+      .pq-brand small {
+        display: block;
+      }
+      .pq-brand small {
+        font-size: 11px;
+        color: #758397;
+        margin-top: 3px;
+      }
+      .pq-hero {
+        background: linear-gradient(125deg, #061b35, #173c63);
+        color: white;
+        padding: 36px;
+        border-radius: 20px;
+        margin-bottom: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .pq-hero:after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border: 1px solid #d3ad5860;
+        border-radius: 50%;
+        right: -70px;
+        top: -90px;
+        box-shadow:
+          0 0 0 24px #d3ad5810,
+          0 0 0 48px #d3ad5808;
+      }
+      .pq-kicker {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #e2bf70;
+        font-weight: 800;
+      }
+      .pq-hero h1 {
+        font-size: clamp(30px, 5vw, 44px);
+        line-height: 1.08;
+        margin: 14px 0;
+      }
+      .pq-hero p {
+        max-width: 580px;
+        color: #d3deea;
+        line-height: 1.7;
+        margin: 0;
+        font-size: 14px;
+      }
+      .pq-card {
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        border-radius: 18px;
+        padding: clamp(18px, 4vw, 34px);
+        box-shadow: 0 12px 35px #142b450c;
+      }
+      .pq-section {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin: 30px 0 18px;
+        padding-top: 22px;
+        border-top: 1px solid #edf0f4;
+      }
+      .pq-section:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border: 0;
+      }
+      .pq-section > span {
+        background: #f7f0df;
+        color: #9a7429;
+        border-radius: 9px;
+        padding: 8px 10px;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .pq-section h2 {
+        margin: 0 0 5px;
+        font-size: 18px;
+        color: #102c4c;
+      }
+      .pq-section p {
+        margin: 0;
+        color: #7b8797;
+        font-size: 12px;
+      }
+      .pq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .pq-grid label,
+      .pq-block {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #33465d;
+      }
+      .pq-full {
+        grid-column: 1/-1;
+      }
+      .pq-card input:not([type="checkbox"]):not([type="radio"]),
+      .pq-card select,
+      .pq-card textarea {
+        display: block;
+        width: 100%;
+        margin-top: 7px;
+        border: 1px solid #dce3eb;
+        border-radius: 9px;
+        padding: 12px;
+        background: #fff;
+        color: #1a2d42;
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+      .pq-card input:focus,
+      .pq-card select:focus,
+      .pq-card textarea:focus {
+        border-color: #c79d3a;
+        box-shadow: 0 0 0 3px #c79d3a20;
+      }
+      .pq-hint {
+        font-size: 12px;
+        color: #7b8797;
+        margin: 9px 0 0;
+      }
+      .pq-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 12px;
+      }
+      .pq-options label,
+      .pq-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        border: 1px solid #e7ebf0;
+        padding: 11px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #42546a;
+        cursor: pointer;
+      }
+      .pq-options input,
+      .pq-consent input {
+        accent-color: #b68b32;
+        margin-top: 2px;
+      }
+      .pq-stack {
+        grid-template-columns: 1fr;
+      }
+      .pq-block {
+        margin-top: 18px;
+      }
+      .pq-block .pq-options {
+        font-weight: 400;
+      }
+      .pq-consent {
+        margin-top: 24px;
+        background: #faf8f2;
+      }
+      .pq-submit {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(110deg, #0a2544, #173f68);
+        color: #fff;
+        padding: 15px;
+        font-weight: 800;
+        margin-top: 18px;
+        cursor: pointer;
+      }
+      .pq-submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .pq-footer {
+        text-align: center;
+        color: #8994a2;
+        font-size: 11px;
+        margin: 24px;
+      }
+      .pq-stat {
+        background: #f8fafc;
+        border: 1px solid #e4eaf1;
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .pq-stat b {
+        font-size: 23px;
+        color: #0c2c4e;
+        display: block;
+      }
+      .pq-stat span {
+        font-size: 11px;
+        color: #718096;
+      }
+      @media (max-width: 600px) {
+        .pq-grid,
+        .pq-options {
+          grid-template-columns: 1fr;
+        }
+        .pq-hero {
+          padding: 26px 22px;
+        }
+        .pq-card {
+          padding: 20px;
+        }
+      }
+    </style>
     <div
       id="loginOverlay"
       style="
@@ -1382,7 +1493,7 @@
         "
       >
         <div class="logo" style="margin: 0 auto 20px; height: 70px">
-          <img src="logo-stit.png" alt="Logo STIT Al Wafi" />
+          <img src="logo-only.png" alt="Logo STIT Al Wafi" />
         </div>
         <h2 style="margin: 0 0 8px; color: var(--navy); font-size: 22px">
           Sistem Penjadwalan
@@ -1494,7 +1605,7 @@
         onclick="switchPage('page-dashboard')"
       >
         <div class="logo">
-          <img src="logo-stit.png" alt="Logo STIT Al Wafi" />
+          <img src="logo-only.png" alt="Logo STIT Al Wafi" />
         </div>
         <div class="brand-text">
           <h1>STIT Al Wafi Bogor</h1>
@@ -1531,12 +1642,11 @@
           </button>
           <button
             class="nav-btn hidden"
-            id="navMateriMedia"
-            data-target="page-materi-media"
-            onclick="switchPage('page-materi-media')"
-            aria-label="Materi Media khusus Super Admin"
+            id="navQuestionnaireResults"
+            data-target="page-questionnaire-results"
+            onclick="switchPage('page-questionnaire-results')"
           >
-            Materi Media
+            Hasil Kuesioner
           </button>
         </div>
 
@@ -1754,184 +1864,30 @@
           </div>
         </div>
 
-        <!-- PAGE: MATERI MEDIA (KHUSUS SUPER ADMIN) -->
-        <div id="page-materi-media" class="page-view">
-          <div class="intro">
-            <div class="eyebrow">MEDIA TRAINING · STIT AL WAFI BOGOR</div>
-            <h2>Materi Media</h2>
-            <p>
-              Susun materi, atur urutan slide, lalu presentasikan langsung dari
-              aplikasi.
+        <div id="page-questionnaire-results" class="page-view">
+          <div class="data-container">
+            <h2 style="color: var(--navy); margin-top: 0">
+              Analisis Kuesioner Minat Media
+            </h2>
+            <p style="color: var(--muted); font-size: 13px">
+              Ringkasan minat mahasiswa berdasarkan jawaban yang masuk.
             </p>
-          </div>
-          <div class="media-topline">
-            <div>
-              <strong style="color: var(--navy); font-size: 14px"
-                >Ruang Editor Presentasi</strong
-              >
-              <div
-                style="font-size: 11px; color: var(--muted); margin-top: 4px"
-              >
-                Perubahan tersimpan ke Firestore pada project aplikasi yang
-                sama.
-              </div>
-            </div>
-            <div class="media-actions">
-              <button class="media-btn soft" onclick="mediaAddSlide()">
-                ＋ Tambah Slide</button
-              ><button
-                class="media-btn gold"
-                onclick="mediaStartPresentation()"
-              >
-                ▶ Mulai Presentasi
+            <div
+              id="questionnaireSummary"
+              class="data-grid"
+              style="margin: 16px 0"
+            ></div>
+            <div
+              style="display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0"
+            >
+              <button class="primary-btn" onclick="loadQuestionnaireResults()">
+                Perbarui Data
+              </button>
+              <button class="primary-btn" onclick="exportQuestionnaireCSV()">
+                Ekspor CSV / Excel
               </button>
             </div>
-          </div>
-          <div class="media-shell">
-            <section class="media-panel">
-              <div class="media-topline">
-                <div>
-                  <div class="eyebrow">SLIDE EDITOR</div>
-                  <strong
-                    id="mediaEditorHeading"
-                    style="font-size: 16px; color: var(--navy)"
-                    >Slide 01 · Pembukaan</strong
-                  >
-                </div>
-                <div class="media-actions">
-                  <button class="media-btn soft" onclick="mediaResetEditor()">
-                    Reset pilihan</button
-                  ><button class="media-btn primary" onclick="mediaSaveSlide()">
-                    Simpan Slide
-                  </button>
-                </div>
-              </div>
-              <div class="media-field">
-                <label>JUDUL SLIDE</label
-                ><input
-                  id="mediaSlideTitle"
-                  maxlength="100"
-                  placeholder="Contoh: Peran Strategis Divisi Media"
-                />
-              </div>
-              <div class="media-field">
-                <label>SUBJUDUL / KALIMAT PEMBUKA</label
-                ><input
-                  id="mediaSlideKicker"
-                  maxlength="120"
-                  placeholder="Kalimat pendek yang menguatkan pesan"
-                />
-              </div>
-              <div class="media-field">
-                <label>ISI / NARASI</label
-                ><textarea
-                  id="mediaSlideBody"
-                  maxlength="1200"
-                  placeholder="Tulis penjelasan utama slide..."
-                ></textarea
-                ><small>Gunakan baris baru untuk memisahkan paragraf.</small>
-              </div>
-              <div class="media-field">
-                <label>POIN UTAMA (SATU POIN PER BARIS)</label
-                ><textarea
-                  id="mediaSlidePoints"
-                  maxlength="900"
-                  placeholder="Perencanaan konten
-Produksi visual dan video
-Pengelolaan aset digital"
-                ></textarea>
-              </div>
-              <div class="media-field">
-                <label>LABEL BAGIAN</label
-                ><input
-                  id="mediaSlideSection"
-                  maxlength="40"
-                  placeholder="Contoh: 01 / FONDASI"
-                />
-              </div>
-              <div class="media-cover-preview">
-                <small>STIT AL WAFI BOGOR · MEDIA DIVISION</small
-                ><strong id="mediaPreviewTitle"
-                  >Judul slide akan tampil di sini</strong
-                >
-              </div>
-              <div class="media-status" id="mediaSaveStatus" aria-live="polite">
-                Memuat materi dari database…
-              </div>
-            </section>
-            <section class="media-panel">
-              <div class="media-topline">
-                <div>
-                  <div class="eyebrow">DAFTAR MATERI</div>
-                  <strong style="font-size: 16px; color: var(--navy)"
-                    >Urutan Slide</strong
-                  >
-                </div>
-                <span
-                  id="mediaSlideCount"
-                  style="font-size: 11px; color: var(--muted)"
-                  >0 slide</span
-                >
-              </div>
-              <div id="mediaSlideList" class="media-slide-list">
-                <div class="media-empty">Memuat slide…</div>
-              </div>
-              <div
-                style="
-                  margin-top: 16px;
-                  padding: 13px;
-                  background: #f7f9fc;
-                  border-radius: 12px;
-                  color: #718096;
-                  font-size: 11px;
-                  line-height: 1.6;
-                "
-              >
-                Gunakan tombol ↑ dan ↓ untuk mengatur urutan. Pilih slide untuk
-                mengedit. Saat presentasi, gunakan tombol panah kiri/kanan atau
-                spasi pada keyboard.
-              </div>
-            </section>
-          </div>
-        </div>
-        <div
-          id="mediaPresenter"
-          class="media-presenter"
-          aria-label="Mode presentasi"
-        >
-          <div class="present-glow"></div>
-          <div class="present-grid"></div>
-          <div class="present-head">
-            <div class="present-brand">
-              <span class="present-dot"></span> STIT AL WAFI BOGOR
-              <span style="color: #d8b45a">/</span> MEDIA TRAINING
-            </div>
-            <div id="presentSection">01 / PEMBUKAAN</div>
-          </div>
-          <div class="present-stage">
-            <div class="present-content" id="presentContent">
-              <div class="present-kicker">MEDIA DIVISION</div>
-              <h1 class="present-title">
-                Membangun Media<br /><span>yang Berdampak</span>
-              </h1>
-              <div class="present-body">
-                Materi Pelatihan Media STIT Al Wafi Bogor
-              </div>
-            </div>
-          </div>
-          <div class="present-foot">
-            <div class="present-progress">
-              <span id="presentProgressBar" style="width: 0%"></span>
-            </div>
-            <div class="present-counter" id="presentCounter">01 / 08</div>
-            <div class="present-controls">
-              <button onclick="mediaPreviousSlide()" title="Sebelumnya">
-                ←</button
-              ><button onclick="mediaNextSlide()" title="Berikutnya">→</button
-              ><button class="present-close" onclick="mediaStopPresentation()">
-                KELUAR ✕
-              </button>
-            </div>
+            <div id="questionnaireBreakdown" style="overflow: auto"></div>
           </div>
         </div>
       </main>
@@ -1945,6 +1901,8 @@ Pengelolaan aset digital"
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
       import {
         getFirestore,
+        collection,
+        getDocs,
         doc,
         getDoc,
         setDoc,
@@ -2206,7 +2164,10 @@ Pengelolaan aset digital"
             : akses.replace("user_", "");
           group = akses.includes("akhwat") ? "akhwat" : "ikhwan";
           isSuperAdmin = akses === "admin_stit";
-          $("navMateriMedia").classList.toggle("hidden", !isSuperAdmin);
+          $("navQuestionnaireResults").classList.toggle(
+            "hidden",
+            !isSuperAdmin,
+          );
 
           // Simpan sesi termasuk flag Super Admin untuk pemulihan sesi.
           localStorage.setItem(
@@ -2227,7 +2188,7 @@ Pengelolaan aset digital"
           localStorage.removeItem("manar_session");
           stopRealtimeListeners();
           isSuperAdmin = false;
-          $("navMateriMedia").classList.add("hidden");
+          $("navQuestionnaireResults").classList.add("hidden");
           switchPage("page-dashboard");
           $("loginOverlay").style.display = "flex";
           window.monthCache = {};
@@ -2237,10 +2198,11 @@ Pengelolaan aset digital"
       };
 
       window.switchPage = (pageId) => {
-        if (pageId === "page-materi-media" && !isSuperAdmin) {
-          alert("Halaman Materi Media hanya dapat diakses oleh Super Admin.");
+        if (pageId === "page-questionnaire-results" && !isSuperAdmin) {
+          alert("Hasil kuesioner hanya dapat diakses oleh Super Admin.");
           return;
         }
+        if (pageId === "page-questionnaire-results") loadQuestionnaireResults();
         document
           .querySelectorAll(".nav-btn")
           .forEach((b) =>
@@ -2249,601 +2211,6 @@ Pengelolaan aset digital"
         document
           .querySelectorAll(".page-view")
           .forEach((p) => p.classList.toggle("active", p.id === pageId));
-      };
-
-      // ===== MODUL MATERI MEDIA: CRUD SLIDE + PRESENTASI =====
-      const mediaDocRef = doc(window.db, "mediaTraining", "fundamental_2026");
-      let mediaSlides = [];
-      let mediaSelectedId = null;
-      let mediaPresentIndex = 0;
-      let mediaSaveQueue = Promise.resolve();
-      const mediaSeedSlides = [
-        {
-          id: "f01",
-          section: "PEMBUKAAN",
-          kicker: "Dari memahami gambar hingga mampu membangun cerita visual",
-          title: "Dasar-Dasar Sinematografi, Fotografi & Videografi",
-          body: "Pelatihan ini dimulai dari fondasi pengetahuan visual dan penguasaan kamera. Peserta akan mempelajari bagaimana gambar dibentuk, direkam, dan disusun menjadi pesan yang kuat.",
-          points: [
-            "Modul 1 — Sinematografi",
-            "Modul 2 — Fotografi dan Videografi",
-            "Belajar konsep, teknik, lalu praktik",
-          ],
-        },
-        {
-          id: "f02",
-          section: "MODUL 01 / SINEMATOGRAFI",
-          kicker: "Memahami bahasa visual dalam gambar bergerak",
-          title: "Sinematografi",
-          body: "Sinematografi adalah seni dan teknik merancang tampilan visual sebuah karya audiovisual. Bukan hanya merekam objek, tetapi menentukan bagaimana penonton melihat, merasakan, dan memahami adegan.",
-          points: [
-            "Bahasa visual dan tujuan pengambilan gambar",
-            "Kamera, cahaya, komposisi, gerak, dan warna",
-            "Kesinambungan visual antar-shot",
-          ],
-        },
-        {
-          id: "f03",
-          section: "01 / SINEMATOGRAFI",
-          kicker: "Mengenal dasar dan ruang lingkup sinematografi",
-          title: "Pengantar Sinematografi",
-          body: "Sinematografi menggabungkan keputusan teknis dan artistik untuk membentuk pengalaman visual. Setiap pilihan kamera memiliki alasan dan pengaruh terhadap cerita.",
-          points: [
-            "Perbedaan merekam gambar dan merancang gambar",
-            "Hubungan sinematografi dengan cerita dan emosi",
-            "Peran kamera, lensa, cahaya, gerak, dan warna",
-            "Mengenali jenis shot dan fungsi visualnya",
-          ],
-        },
-        {
-          id: "f04",
-          section: "02 / SINEMATOGRAFI",
-          kicker: "Menyampaikan cerita tanpa harus banyak kata",
-          title: "Visual Storytelling",
-          body: "Visual storytelling adalah cara menyampaikan informasi, suasana, dan emosi melalui rangkaian gambar. Penonton diarahkan memahami cerita dari apa yang terlihat.",
-          points: [
-            "Menentukan pesan dan sudut pandang adegan",
-            "Membangun establishing, detail, dan reaksi",
-            "Memilih visual yang mendukung emosi",
-            "Menyusun urutan gambar agar mudah dipahami",
-          ],
-        },
-        {
-          id: "f05",
-          section: "03 / SINEMATOGRAFI",
-          kicker: "Ukuran gambar dan sudut pandang kamera",
-          title: "Shot Size & Camera Angle",
-          body: "Ukuran shot menentukan seberapa banyak ruang dan informasi yang terlihat. Sudut kamera memengaruhi persepsi penonton terhadap subjek dan situasi.",
-          points: [
-            "Extreme wide, wide, medium, close-up, extreme close-up",
-            "Eye level, high angle, low angle, bird's-eye, worm's-eye",
-            "Memilih shot berdasarkan fungsi adegan",
-            "Menjaga konsistensi arah pandang dan ukuran shot",
-          ],
-        },
-        {
-          id: "f06",
-          section: "04 / SINEMATOGRAFI",
-          kicker: "Menggerakkan kamera dengan tujuan",
-          title: "Camera Movement",
-          body: "Gerakan kamera sebaiknya membantu penonton mengikuti aksi atau memahami ruang. Gerakan yang tidak memiliki tujuan dapat mengganggu perhatian.",
-          points: [
-            "Pan dan tilt",
-            "Dolly in/out dan tracking",
-            "Handheld, gimbal, crane, dan static shot",
-            "Kecepatan, arah, motivasi, dan kestabilan gerak",
-          ],
-        },
-        {
-          id: "f07",
-          section: "05 / SINEMATOGRAFI",
-          kicker: "Menyusun elemen dalam bingkai",
-          title: "Komposisi Visual",
-          body: "Komposisi adalah cara menempatkan subjek dan elemen pendukung di dalam frame. Komposisi yang baik membantu fokus penonton dan memperjelas pesan.",
-          points: [
-            "Rule of thirds dan symmetry",
-            "Leading lines, framing, dan depth",
-            "Headroom, look room, serta ruang gerak",
-            "Foreground, midground, dan background",
-          ],
-        },
-        {
-          id: "f08",
-          section: "06 / SINEMATOGRAFI",
-          kicker: "Membentuk suasana melalui cahaya",
-          title: "Pencahayaan Sinematik",
-          body: "Cahaya menentukan bentuk, tekstur, dimensi, dan suasana. Pengaturan cahaya dapat membuat adegan terasa lembut, dramatis, natural, atau misterius.",
-          points: [
-            "Hard light dan soft light",
-            "Arah cahaya: front, side, back, dan top light",
-            "Three-point lighting: key, fill, backlight",
-            "Praktik memanfaatkan cahaya alami dan lampu",
-          ],
-        },
-        {
-          id: "f09",
-          section: "07 / SINEMATOGRAFI",
-          kicker: "Mengendalikan temperatur dan nuansa warna",
-          title: "Warna & Mood",
-          body: "Warna membantu membangun suasana dan menjaga konsistensi visual. Pemahaman white balance dan temperatur warna penting sebelum proses color grading.",
-          points: [
-            "Color temperature dan white balance",
-            "Warm tone dan cool tone",
-            "Color palette dan hubungan antarwarna",
-            "Membangun mood tanpa mengorbankan warna kulit",
-          ],
-        },
-        {
-          id: "f11",
-          section: "08 / SINEMATOGRAFI",
-          kicker: "Menyiapkan adegan sebelum kamera merekam",
-          title: "Perencanaan Adegan",
-          body: "Adegan yang terencana membuat proses produksi lebih efisien. Ide diterjemahkan menjadi rancangan visual yang dapat dipahami seluruh kru produksi.",
-          points: [
-            "Membaca naskah dan menentukan tujuan adegan",
-            "Membuat storyboard dan shot list",
-            "Blocking subjek dan pergerakan kamera",
-            "Menentukan lokasi, properti, dan kebutuhan cahaya",
-          ],
-        },
-        {
-          id: "f12",
-          section: "09 / SINEMATOGRAFI",
-          kicker: "Menerapkan seluruh dasar dalam satu karya",
-          title: "Praktik Produksi Sinematografi",
-          body: "Peserta menerapkan ukuran shot, komposisi, pencahayaan, dan gerakan kamera untuk menghasilkan rangkaian adegan pendek yang memiliki alur visual.",
-          points: [
-            "Buat konsep adegan sederhana berdurasi 30–60 detik",
-            "Susun storyboard dan shot list",
-            "Rekam variasi wide, medium, close-up, dan detail",
-            "Evaluasi komposisi, exposure, fokus, dan continuity",
-          ],
-        },
-        {
-          id: "f13",
-          section: "MODUL 02 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Menguasai kamera untuk menghasilkan foto dan video",
-          title: "Fotografi dan Videografi",
-          body: "Modul ini membahas cara kerja kamera dan pengaturan teknis yang menentukan kualitas gambar diam maupun bergerak. Peserta belajar mengendalikan kamera, bukan sekadar menggunakan mode otomatis.",
-          points: [
-            "Fotografi: menangkap momen dalam satu frame",
-            "Videografi: merekam rangkaian gambar dan suara",
-            "Penguasaan exposure, fokus, warna, dan gerak",
-          ],
-        },
-        {
-          id: "f14",
-          section: "01 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Mengenal perangkat dan cara kerja kamera",
-          title: "Dasar-Dasar Kamera",
-          body: "Kamera bekerja dengan menerima cahaya melalui lensa dan merekamnya pada sensor. Memahami komponen utama membantu memilih pengaturan yang tepat.",
-          points: [
-            "Jenis kamera: DSLR, mirrorless, kamera saku, dan smartphone",
-            "Sensor dan ukuran sensor",
-            "Lensa, focal length, dan field of view",
-            "Mode kamera dan pengaturan dasar",
-          ],
-        },
-        {
-          id: "f15",
-          section: "02 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Tiga pengaturan utama pencahayaan",
-          title: "Exposure Triangle",
-          body: "Exposure adalah tingkat terang-gelap hasil foto atau video. Aperture, shutter speed, dan ISO saling berkaitan dalam menentukan exposure dan karakter gambar.",
-          points: [
-            "Aperture: bukaan lensa dan pengaruhnya pada depth of field",
-            "Shutter speed: durasi sensor menerima cahaya dan efek gerak",
-            "ISO: sensitivitas dan konsekuensi noise",
-            "Menyeimbangkan ketiganya sesuai kondisi pemotretan",
-          ],
-        },
-        {
-          id: "f16",
-          section: "03 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Menentukan bagian gambar yang tajam",
-          title: "Fokus & Depth of Field",
-          body: "Fokus menentukan bagian subjek yang terlihat tajam. Depth of field mengatur seberapa luas area di depan dan belakang titik fokus yang tetap tampak tajam.",
-          points: [
-            "Autofocus dan manual focus",
-            "Single AF, continuous AF, dan face/eye detection",
-            "Depth of field dan bokeh",
-            "Faktor aperture, jarak subjek, dan focal length",
-          ],
-        },
-        {
-          id: "f17",
-          section: "04 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Menjaga warna tetap akurat dan konsisten",
-          title: "White Balance & Warna",
-          body: "White balance menyesuaikan warna gambar terhadap sumber cahaya. Pengaturan yang tepat mencegah warna terlihat terlalu kuning, biru, atau tidak natural.",
-          points: [
-            "Kelvin dan preset white balance",
-            "Auto white balance dan custom white balance",
-            "Perbedaan sumber cahaya",
-            "Konsistensi warna antar-foto dan klip video",
-          ],
-        },
-        {
-          id: "f18",
-          section: "05 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Mengarahkan perhatian melalui susunan objek",
-          title: "Komposisi Fotografi",
-          body: "Komposisi membantu fotografer menentukan apa yang dilihat terlebih dahulu oleh penonton. Prinsip komposisi dapat diterapkan pada foto maupun video.",
-          points: [
-            "Rule of thirds dan keseimbangan visual",
-            "Leading lines, pattern, dan negative space",
-            "Perspektif, framing, dan sudut pengambilan",
-            "Background bersih dan pemisahan subjek",
-          ],
-        },
-        {
-          id: "f19",
-          section: "06 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Teknik memotret berdasarkan kebutuhan",
-          title: "Teknik Fotografi",
-          body: "Setiap jenis fotografi memiliki tujuan dan pendekatan berbeda. Pengaturan kamera, cahaya, lensa, dan komposisi perlu disesuaikan dengan subjek.",
-          points: [
-            "Portrait dan dokumentasi manusia",
-            "Landscape dan arsitektur",
-            "Produk dan detail objek",
-            "Fotografi kegiatan, acara, dan candid",
-          ],
-        },
-        {
-          id: "f20",
-          section: "07 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Memahami standar teknis gambar bergerak",
-          title: "Dasar Videografi",
-          body: "Video tersusun dari frame yang ditampilkan berurutan. Resolusi, frame rate, shutter, dan format perekaman menentukan detail serta karakter gerakan.",
-          points: [
-            "Resolusi: HD, Full HD, 4K",
-            "Frame rate: 24, 25, 30, 50, dan 60 fps",
-            "Shutter speed dan motion blur",
-            "Codec, format, dan orientasi video",
-          ],
-        },
-        {
-          id: "f21",
-          section: "08 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Merekam gambar yang stabil dan bervariasi",
-          title: "Teknik Pengambilan Video",
-          body: "Video yang baik membutuhkan variasi gambar dan gerakan yang terkontrol. Rangkaian shot yang tepat memberi pilihan saat proses editing.",
-          points: [
-            "Static shot, pan, tilt, dan tracking",
-            "Tripod, monopod, handheld, dan gimbal",
-            "Wide, medium, close-up, dan insert",
-            "Coverage dan variasi sudut pengambilan",
-          ],
-        },
-        {
-          id: "f22",
-          section: "09 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Suara adalah bagian penting dari video",
-          title: "Audio dalam Video",
-          body: "Audio yang jelas membuat pesan lebih mudah dipahami dan meningkatkan kualitas produksi. Suara perlu direncanakan dan dipantau sejak proses perekaman.",
-          points: [
-            "Mikrofon internal, lavalier, shotgun, dan wireless",
-            "Level audio dan mencegah clipping",
-            "Mengurangi noise dan memilih lokasi rekam",
-            "Merekam ambience dan memantau headphone",
-          ],
-        },
-        {
-          id: "f23",
-          section: "10 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Mengolah hasil tanpa merusak kualitas",
-          title: "Pengolahan Hasil Foto & Video",
-          body: "Tahap pascaproduksi menyempurnakan hasil perekaman. Pengolahan harus menjaga detail, warna, suara, dan tujuan awal karya.",
-          points: [
-            "Dasar editing foto: crop, exposure, contrast, dan color",
-            "Dasar editing video: cut, trim, sequence, dan pacing",
-            "Color correction dan pengolahan audio dasar",
-            "Export: resolusi, frame rate, format, dan bitrate",
-          ],
-        },
-        {
-          id: "f24",
-          section: "11 / FOTOGRAFI & VIDEOGRAFI",
-          kicker: "Latihan dari pengaturan kamera hingga hasil akhir",
-          title: "Praktik Fotografi & Videografi",
-          body: "Praktik menggabungkan pemahaman kamera, exposure, fokus, komposisi, dan teknik perekaman untuk menghasilkan foto serta video pendek.",
-          points: [
-            "Buat seri foto dengan exposure yang terkontrol",
-            "Ambil portrait, dokumentasi, dan detail objek",
-            "Produksi video pendek dengan variasi shot dan audio",
-            "Pilih hasil terbaik lalu evaluasi teknis dan visual",
-          ],
-        },
-        {
-          id: "f25",
-          section: "PENUTUP",
-          kicker: "Ilmu dasar menjadi fondasi karya yang berkualitas",
-          title: "Dari Teknik Menuju Karya",
-          body: "Kemampuan visual tumbuh melalui pemahaman konsep, latihan terarah, evaluasi, dan pengulangan. Kuasai dasar terlebih dahulu sebelum mengejar teknik yang lebih kompleks.",
-          points: [
-            "Pahami alasan di balik setiap pengaturan kamera",
-            "Latih mata untuk membaca cahaya dan komposisi",
-            "Rencanakan pengambilan gambar sebelum merekam",
-            "Bangun kebiasaan mengevaluasi hasil karya",
-          ],
-        },
-      ];
-      const mediaEsc = (v) =>
-        String(v ?? "").replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            })[c],
-        );
-      function mediaSetStatus(message, bad = false) {
-        const el = $("mediaSaveStatus");
-        if (el) {
-          el.textContent = message;
-          el.style.color = bad ? "#b42332" : "#8290a2";
-        }
-      }
-      async function mediaLoadSlides() {
-        try {
-          const snap = await getDoc(mediaDocRef);
-          if (
-            snap.exists() &&
-            Array.isArray(snap.data().slides) &&
-            snap.data().curriculumVersion === 2
-          )
-            mediaSlides = snap.data().slides;
-          else {
-            mediaSlides = mediaSeedSlides.map((x) => ({
-              ...x,
-              points: [...x.points],
-            }));
-            await mediaPersistSlides();
-            await setDoc(mediaDocRef, {
-              curriculumVersion: 2,
-              slides: mediaSlides.map((x, i) => ({ ...x, order: i })),
-              updatedAt: new Date().toISOString(),
-              updatedBy: "admin_stit",
-            });
-          }
-          mediaSelectedId = mediaSlides[0]?.id || null;
-          mediaRenderList();
-          mediaLoadEditor(mediaSelectedId);
-          mediaSetStatus("Materi siap. Perubahan akan disimpan ke database.");
-        } catch (err) {
-          console.error("Media slides load", err);
-          mediaSlides = mediaSeedSlides.map((x) => ({
-            ...x,
-            points: [...x.points],
-          }));
-          mediaSelectedId = mediaSlides[0]?.id || null;
-          mediaRenderList();
-          mediaLoadEditor(mediaSelectedId);
-          mediaSetStatus(
-            "Tidak dapat membaca Firestore. Periksa koneksi dan Firestore Rules.",
-            true,
-          );
-        }
-      }
-      function mediaPersistSlides() {
-        const payload = mediaSlides.map((x, i) => ({ ...x, order: i }));
-        mediaSaveQueue = mediaSaveQueue.then(() =>
-          setDoc(mediaDocRef, {
-            slides: payload,
-            updatedAt: new Date().toISOString(),
-            updatedBy: "admin_stit",
-          }),
-        );
-        return mediaSaveQueue;
-      }
-      function mediaRenderList() {
-        const list = $("mediaSlideList");
-        if (!list) return;
-        $("mediaSlideCount").textContent = `${mediaSlides.length} slide`;
-        if (!mediaSlides.length) {
-          list.innerHTML =
-            '<div class="media-empty">Belum ada slide. Klik Tambah Slide untuk mulai.</div>';
-          return;
-        }
-        list.innerHTML = mediaSlides
-          .map(
-            (x, i) =>
-              `<div class="media-slide-item ${x.id === mediaSelectedId ? "selected" : ""}" onclick="mediaSelectSlide('${mediaEsc(x.id)}')"><div class="media-slide-num">${String(i + 1).padStart(2, "0")}</div><div><strong>${mediaEsc(x.title || "Tanpa judul")}</strong><small>${mediaEsc(x.section || "MATERI")} · ${mediaEsc(x.kicker || "")}</small></div><div class="media-slide-tools"><button title="Naik" onclick="event.stopPropagation();mediaMoveSlide(${i},-1)">↑</button><button title="Turun" onclick="event.stopPropagation();mediaMoveSlide(${i},1)">↓</button><button title="Hapus" onclick="event.stopPropagation();mediaDeleteSlide('${mediaEsc(x.id)}')">×</button></div></div>`,
-          )
-          .join("");
-      }
-      function mediaLoadEditor(id) {
-        const x = mediaSlides.find((s) => s.id === id);
-        if (!x) return;
-        mediaSelectedId = id;
-        $("mediaSlideTitle").value = x.title || "";
-        $("mediaSlideKicker").value = x.kicker || "";
-        $("mediaSlideBody").value = x.body || "";
-        $("mediaSlidePoints").value = (x.points || []).join("\n");
-        $("mediaSlideSection").value = x.section || "";
-        $("mediaEditorHeading").textContent =
-          `Slide ${String(mediaSlides.indexOf(x) + 1).padStart(2, "0")} · ${x.title || "Tanpa judul"}`;
-        $("mediaPreviewTitle").textContent =
-          x.title || "Judul slide akan tampil di sini";
-        mediaRenderList();
-      }
-      window.mediaSelectSlide = (id) => mediaLoadEditor(id);
-      window.mediaResetEditor = () => mediaLoadEditor(mediaSelectedId);
-      window.mediaAddSlide = () => {
-        const x = {
-          id: "m" + Date.now(),
-          section: "MATERI BARU",
-          kicker: "",
-          title: "Slide Baru",
-          body: "",
-          points: [],
-        };
-        mediaSlides.push(x);
-        mediaSelectedId = x.id;
-        mediaRenderList();
-        mediaLoadEditor(x.id);
-        $("mediaSlideTitle").focus();
-      };
-      window.mediaSaveSlide = async () => {
-        const x = mediaSlides.find((s) => s.id === mediaSelectedId);
-        if (!x) {
-          alert("Pilih atau tambahkan slide terlebih dahulu.");
-          return;
-        }
-        x.title = $("mediaSlideTitle").value.trim();
-        x.kicker = $("mediaSlideKicker").value.trim();
-        x.body = $("mediaSlideBody").value.trim();
-        x.points = $("mediaSlidePoints")
-          .value.split("\n")
-          .map((v) => v.trim())
-          .filter(Boolean);
-        x.section = $("mediaSlideSection").value.trim();
-        if (!x.title) {
-          alert("Judul slide wajib diisi.");
-          return;
-        }
-        mediaSetStatus("Menyimpan perubahan…");
-        mediaRenderList();
-        mediaLoadEditor(x.id);
-        try {
-          await mediaPersistSlides();
-          mediaSetStatus(
-            "Tersimpan ke Firestore · " +
-              new Date().toLocaleTimeString("id-ID"),
-          );
-        } catch (err) {
-          console.error(err);
-          mediaSetStatus(
-            "Gagal menyimpan. Periksa Firestore Rules/koneksi.",
-            true,
-          );
-          alert("Slide belum berhasil disimpan ke database.");
-        }
-      };
-      window.mediaDeleteSlide = async (id) => {
-        if (!confirm("Hapus slide ini? Tindakan ini tidak dapat dibatalkan."))
-          return;
-        mediaSlides = mediaSlides.filter((x) => x.id !== id);
-        mediaSelectedId = mediaSlides[0]?.id || null;
-        mediaRenderList();
-        if (mediaSelectedId) mediaLoadEditor(mediaSelectedId);
-        else {
-          [
-            "mediaSlideTitle",
-            "mediaSlideKicker",
-            "mediaSlideBody",
-            "mediaSlidePoints",
-            "mediaSlideSection",
-          ].forEach((k) => ($(k).value = ""));
-          $("mediaEditorHeading").textContent = "Belum ada slide";
-        }
-        try {
-          await mediaPersistSlides();
-          mediaSetStatus("Slide dihapus dan perubahan tersimpan.");
-        } catch (e) {
-          mediaSetStatus("Gagal menyimpan penghapusan.", true);
-        }
-      };
-      window.mediaMoveSlide = async (index, delta) => {
-        const next = index + delta;
-        if (next < 0 || next >= mediaSlides.length) return;
-        [mediaSlides[index], mediaSlides[next]] = [
-          mediaSlides[next],
-          mediaSlides[index],
-        ];
-        mediaRenderList();
-        if (mediaSelectedId) mediaLoadEditor(mediaSelectedId);
-        try {
-          await mediaPersistSlides();
-          mediaSetStatus("Urutan slide diperbarui.");
-        } catch (e) {
-          mediaSetStatus("Gagal menyimpan urutan slide.", true);
-        }
-      };
-      function mediaRenderPresentation() {
-        if (!mediaSlides.length) return;
-        const x = mediaSlides[mediaPresentIndex];
-        const content = $("presentContent");
-        content.style.animation = "none";
-        void content.offsetWidth;
-        content.style.animation = "";
-        const title = mediaEsc(x.title || "Materi Media").replace(
-          /\n/g,
-          "<br>",
-        );
-        const points = (x.points || [])
-          .map(
-            (p, i) =>
-              `<div class="present-point" style="animation-delay:${0.12 + i * 0.09}s">${mediaEsc(p)}</div>`,
-          )
-          .join("");
-        content.innerHTML = `<div class="present-kicker">${mediaEsc(x.kicker || "MEDIA DIVISION · STIT AL WAFI")}</div><h1 class="present-title">${title}</h1>${x.body ? `<div class="present-body">${mediaEsc(x.body)}</div>` : ""}${points ? `<div class="present-points">${points}</div>` : ""}`;
-        $("presentSection").textContent = x.section || "MEDIA TRAINING";
-        $("presentCounter").textContent =
-          `${String(mediaPresentIndex + 1).padStart(2, "0")} / ${String(mediaSlides.length).padStart(2, "0")}`;
-        $("presentProgressBar").style.width =
-          `${((mediaPresentIndex + 1) / mediaSlides.length) * 100}%`;
-      }
-      window.mediaStartPresentation = () => {
-        if (!mediaSlides.length) {
-          alert("Belum ada slide untuk dipresentasikan.");
-          return;
-        }
-        const x = mediaSlides.find((s) => s.id === mediaSelectedId);
-        if (x) mediaPresentIndex = mediaSlides.indexOf(x);
-        $("mediaPresenter").classList.add("open");
-        document.body.style.overflow = "hidden";
-        mediaRenderPresentation();
-      };
-      window.mediaStopPresentation = () => {
-        $("mediaPresenter").classList.remove("open");
-        document.body.style.overflow = "";
-      };
-      window.mediaNextSlide = () => {
-        if (mediaPresentIndex < mediaSlides.length - 1) {
-          mediaPresentIndex++;
-          mediaRenderPresentation();
-        }
-      };
-      window.mediaPreviousSlide = () => {
-        if (mediaPresentIndex > 0) {
-          mediaPresentIndex--;
-          mediaRenderPresentation();
-        }
-      };
-      document.addEventListener("keydown", (e) => {
-        if (!$("mediaPresenter")?.classList.contains("open")) return;
-        if (["ArrowRight", " ", "PageDown"].includes(e.key)) {
-          e.preventDefault();
-          mediaNextSlide();
-        } else if (["ArrowLeft", "PageUp"].includes(e.key)) {
-          e.preventDefault();
-          mediaPreviousSlide();
-        } else if (e.key === "Escape") {
-          mediaStopPresentation();
-        }
-      });
-      ["mediaSlideTitle", "mediaSlideKicker"].forEach((id) =>
-        $(id)?.addEventListener("input", () => {
-          $("mediaPreviewTitle").textContent =
-            $("mediaSlideTitle").value || "Judul slide akan tampil di sini";
-        }),
-      );
-      // Memuat konten hanya ketika Super Admin membuka modul.
-      const originalSwitchPage = window.switchPage;
-      window.switchPage = (pageId) => {
-        originalSwitchPage(pageId);
-        if (
-          pageId === "page-materi-media" &&
-          isSuperAdmin &&
-          !window.mediaLoaded
-        ) {
-          window.mediaLoaded = true;
-          mediaLoadSlides();
-        }
       };
 
       // 6. Arsitektur Komunikasi Firestore Server
@@ -4344,6 +3711,195 @@ Jadwal Tausiah tetap tidak berubah.`);
       setInterval(updateCountdown, 1000);
       updateCountdown();
 
+      // 7. Kuesioner publik minat dan potensi mahasiswa
+      const publicQuestionnaireMode =
+        new URLSearchParams(window.location.search).get("page") === "kuesioner";
+      if (publicQuestionnaireMode)
+        document.body.classList.add("public-questionnaire-mode");
+      const findQuestionnaireStudent = () => {
+        const nim = $("pqNim").value.trim();
+        const g = $("pqGroup").value;
+        const idx = nims[g]?.indexOf(nim) ?? -1;
+        const name = idx >= 0 ? students[g][idx] : "";
+        $("pqName").value = name;
+        $("pqIdentityStatus").textContent =
+          !nim || !g
+            ? "Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa."
+            : name
+              ? "Identitas ditemukan dan cocok dengan data mahasiswa."
+              : "NIM tidak ditemukan pada kelompok tersebut. Periksa kembali NIM dan kelompok.";
+        $("pqIdentityStatus").style.color = name
+          ? "#16845b"
+          : nim && g
+            ? "#b42332"
+            : "#7b8797";
+        return { nim, g, name };
+      };
+      if (publicQuestionnaireMode) {
+        $("pqNim").addEventListener("input", findQuestionnaireStudent);
+        $("pqGroup").addEventListener("change", findQuestionnaireStudent);
+        $("mediaQuestionnaireForm").addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const identity = findQuestionnaireStudent();
+          const msg = $("pqMessage");
+          const btn = $("pqSubmit");
+          if (!identity.name) {
+            msg.textContent =
+              "Identitas mahasiswa belum cocok. Periksa NIM dan kelompok.";
+            return;
+          }
+          const form = ev.currentTarget;
+          const fd = new FormData(form);
+          const selected = (key) =>
+            [...form.querySelectorAll(`input[name="${key}"]:checked`)].map(
+              (x) => x.value,
+            );
+          const payload = {
+            nim: identity.nim,
+            group: identity.g,
+            name: identity.name,
+            activities: selected("activity"),
+            availability: fd.get("availability"),
+            interests: selected("interest"),
+            joinIntent: fd.get("joinIntent"),
+            experience: fd.get("experience"),
+            skills: selected("skills"),
+            learningGoal: String(fd.get("learningGoal") || "").trim(),
+            motivation: String(fd.get("motivation") || "").trim(),
+            submittedAt: new Date().toISOString(),
+            formVersion: 1,
+          };
+          btn.disabled = true;
+          btn.textContent = "Mengirim...";
+          msg.textContent = "Sedang menyimpan jawaban...";
+          try {
+            const ref = doc(window.db, "kuesioner_minat_media", identity.nim);
+            const prior = await getDoc(ref);
+            if (prior.exists()) {
+              msg.textContent =
+                "Kuesioner dengan NIM ini sudah pernah dikirim. Jika perlu revisi, hubungi admin.";
+              return;
+            }
+            await setDoc(ref, payload);
+            form.reset();
+            $("pqName").value = "";
+            $("pqIdentityStatus").textContent =
+              "Identitas ditemukan dan cocok dengan data mahasiswa.";
+            msg.textContent =
+              "Alhamdulillah, jawaban berhasil dikirim. Terima kasih atas partisipasimu.";
+            msg.style.color = "#16845b";
+          } catch (err) {
+            console.error(err);
+            msg.textContent =
+              "Jawaban belum berhasil disimpan. Periksa koneksi atau hubungi admin.";
+            msg.style.color = "#b42332";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Kirim Kuesioner";
+          }
+        });
+      }
+      let questionnaireRows = [];
+      window.loadQuestionnaireResults = async () => {
+        if (!isSuperAdmin) {
+          alert("Hanya Super Admin yang dapat melihat hasil kuesioner.");
+          return;
+        }
+        const box = $("questionnaireSummary");
+        const detail = $("questionnaireBreakdown");
+        if (box) box.textContent = "Memuat data...";
+        try {
+          const snap = await getDocs(
+            collection(window.db, "kuesioner_minat_media"),
+          );
+          questionnaireRows = snap.docs.map((d) => d.data());
+          const total = questionnaireRows.length;
+          const count = (v) =>
+            questionnaireRows.filter((r) => r.joinIntent === v).length;
+          const positive = count("Sangat berminat") + count("Berminat");
+          const pct = total ? Math.round((positive / total) * 100) : 0;
+          box.innerHTML = `<div class="pq-stat"><b>${total}</b><span>Total respons</span></div><div class="pq-stat"><b>${pct}%</b><span>Berminat / sangat berminat</span></div><div class="pq-stat"><b>${count("Masih mempertimbangkan")}</b><span>Masih mempertimbangkan</span></div>`;
+          const categories = [
+            "Sangat berminat",
+            "Berminat",
+            "Masih mempertimbangkan",
+            "Kurang berminat",
+            "Tidak berminat saat ini",
+          ];
+          const interests = {};
+          questionnaireRows.forEach((r) =>
+            (r.interests || []).forEach(
+              (v) => (interests[v] = (interests[v] || 0) + 1),
+            ),
+          );
+          detail.innerHTML = `<h3>Distribusi keinginan bergabung</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Kategori</th><th style="text-align:right;padding:9px;border-bottom:1px solid #ddd">Jumlah</th><th style="text-align:right;padding:9px;border-bottom:1px solid #ddd">Persentase</th></tr></thead><tbody>${categories
+            .map((c) => {
+              let n = count(c);
+              return `<tr><td style="padding:9px;border-bottom:1px solid #eee">${c}</td><td style="text-align:right;padding:9px;border-bottom:1px solid #eee">${n}</td><td style="text-align:right;padding:9px;border-bottom:1px solid #eee">${total ? ((n / total) * 100).toFixed(1) : "0.0"}%</td></tr>`;
+            })
+            .join(
+              "",
+            )}</tbody></table><h3>Bidang yang diminati</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><tbody>${
+            Object.entries(interests)
+              .sort((a, b) => b[1] - a[1])
+              .map(
+                ([k, v]) =>
+                  `<tr><td style="padding:8px;border-bottom:1px solid #eee">${k}</td><td style="text-align:right;padding:8px;border-bottom:1px solid #eee">${v} mahasiswa</td></tr>`,
+              )
+              .join("") || "<tr><td>Belum ada data.</td></tr>"
+          }</tbody></table>`;
+        } catch (err) {
+          console.error(err);
+          box.textContent = "Gagal memuat hasil. Periksa Firestore Rules.";
+        }
+      };
+      window.exportQuestionnaireCSV = () => {
+        if (!isSuperAdmin) {
+          alert("Hanya Super Admin yang dapat mengekspor hasil.");
+          return;
+        }
+        if (!questionnaireRows.length) {
+          alert(
+            "Belum ada data untuk diekspor. Klik Perbarui Data terlebih dahulu.",
+          );
+          return;
+        }
+        const cols = [
+          "nim",
+          "name",
+          "group",
+          "joinIntent",
+          "interests",
+          "experience",
+          "skills",
+          "availability",
+          "activities",
+          "learningGoal",
+          "motivation",
+          "submittedAt",
+        ];
+        const esc = (v) =>
+          '"' +
+          String(Array.isArray(v) ? v.join("; ") : (v ?? "")).replace(
+            /"/g,
+            '""',
+          ) +
+          '"';
+        const csv = [
+          cols.join(","),
+          ...questionnaireRows.map((r) => cols.map((c) => esc(r[c])).join(",")),
+        ].join("\r\n");
+        const blob = new Blob(["\ufeff" + csv], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "hasil-kuesioner-minat-media.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
       // CEK OTOMATIS SAAT HALAMAN DIMUAT (REFRESH)
       const savedSession = localStorage.getItem("manar_session");
       if (savedSession) {
@@ -4359,7 +3915,10 @@ Jadwal Tausiah tetap tidak berubah.`);
             // Hanya sesi yang dibuat melalui akses Admin STIT yang mendapat hak Super Admin.
             isSuperAdmin =
               session.role === "admin" && session.isSuperAdmin === true;
-            $("navMateriMedia").classList.toggle("hidden", !isSuperAdmin);
+            $("navQuestionnaireResults").classList.toggle(
+              "hidden",
+              !isSuperAdmin,
+            );
             $("loginOverlay").style.display = "none"; // Lewati form login
             loadDataAndRenderUI(); // Langsung muat data dari Firebase
           } else {
