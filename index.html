@@ -905,6 +905,454 @@
           min-width: 550px;
         }
       }
+
+      /* ===== MATERI MEDIA: EDITOR & PRESENTATION ===== */
+      .media-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .media-panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 8px 28px #0b25400b;
+      }
+      .media-topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .media-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .media-btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 800;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.22s;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .media-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+      }
+      .media-btn.primary {
+        background: linear-gradient(135deg, #092746, #174c79);
+        color: #fff;
+        box-shadow: 0 7px 18px #09274625;
+      }
+      .media-btn.gold {
+        background: linear-gradient(135deg, #c79d3a, #e5bd60);
+        color: #172b43;
+      }
+      .media-btn.soft {
+        background: #edf2f7;
+        color: #17324f;
+      }
+      .media-btn.danger {
+        background: #fff0f0;
+        color: #b42332;
+      }
+      .media-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .media-field label {
+        font-size: 11px;
+        font-weight: 850;
+        color: #52657b;
+        letter-spacing: 0.4px;
+      }
+      .media-field input,
+      .media-field textarea,
+      .media-field select {
+        width: 100%;
+        border: 1px solid #dce4ed;
+        border-radius: 10px;
+        padding: 11px 12px;
+        font: inherit;
+        font-size: 13px;
+        color: #17324f;
+        background: #fbfcfe;
+        outline: none;
+        transition: 0.2s;
+      }
+      .media-field input:focus,
+      .media-field textarea:focus {
+        border-color: #c79d3a;
+        box-shadow: 0 0 0 3px #c79d3a20;
+      }
+      .media-field textarea {
+        min-height: 88px;
+        resize: vertical;
+        line-height: 1.55;
+      }
+      .media-field small {
+        color: #8996a7;
+        font-size: 10px;
+      }
+      .media-slide-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        max-height: 620px;
+        overflow: auto;
+        padding-right: 3px;
+      }
+      .media-slide-item {
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        gap: 11px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid #e5eaf0;
+        border-radius: 13px;
+        background: #fff;
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .media-slide-item:hover {
+        border-color: #c79d3a;
+        transform: translateX(3px);
+      }
+      .media-slide-item.selected {
+        border-color: #c79d3a;
+        background: #fffaf0;
+        box-shadow: inset 3px 0 #c79d3a;
+      }
+      .media-slide-num {
+        height: 38px;
+        width: 38px;
+        border-radius: 11px;
+        background: #0a2747;
+        color: #f3d78d;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .media-slide-item strong {
+        display: block;
+        color: #142b45;
+        font-size: 12px;
+      }
+      .media-slide-item small {
+        display: block;
+        color: #8794a5;
+        font-size: 10px;
+        margin-top: 3px;
+      }
+      .media-slide-tools {
+        display: flex;
+        gap: 4px;
+      }
+      .media-slide-tools button {
+        border: 0;
+        background: #edf2f7;
+        color: #52657b;
+        border-radius: 7px;
+        width: 27px;
+        height: 27px;
+        cursor: pointer;
+        font-weight: 900;
+      }
+      .media-empty {
+        padding: 24px;
+        text-align: center;
+        color: #8290a2;
+        border: 1px dashed #d4dde7;
+        border-radius: 13px;
+        font-size: 12px;
+      }
+      .media-status {
+        font-size: 11px;
+        color: #8290a2;
+        margin-top: 10px;
+        min-height: 16px;
+      }
+      .media-presenter {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        background: #061629;
+        color: white;
+        display: none;
+        overflow: hidden;
+      }
+      .media-presenter.open {
+        display: flex;
+        flex-direction: column;
+        animation: presentFade 0.35s ease;
+      }
+      @keyframes presentFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .present-glow {
+        position: absolute;
+        width: 55vw;
+        height: 55vw;
+        right: -20vw;
+        top: -28vw;
+        border-radius: 50%;
+        background: radial-gradient(circle, #c79d3a30, transparent 68%);
+        pointer-events: none;
+      }
+      .present-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(#ffffff08 1px, transparent 1px),
+          linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+        background-size: 58px 58px;
+        mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
+        opacity: 0.28;
+        pointer-events: none;
+      }
+      .present-head {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 4vw;
+        color: #cbd5e1;
+        font-size: 11px;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+      }
+      .present-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .present-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d8b45a;
+        box-shadow: 0 0 14px #d8b45a;
+      }
+      .present-stage {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 4vh 10vw 8vh;
+        min-height: 0;
+      }
+      .present-content {
+        max-width: 1050px;
+        width: 100%;
+        animation: slideReveal 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes slideReveal {
+        from {
+          opacity: 0;
+          transform: translateY(30px) scale(0.985);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+      .present-kicker {
+        color: #d9b85f;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+      }
+      .present-title {
+        font-size: clamp(36px, 6.3vw, 82px);
+        line-height: 1.02;
+        letter-spacing: -3px;
+        font-weight: 900;
+        max-width: 1000px;
+        margin: 0 0 25px;
+        color: #fff;
+      }
+      .present-title span {
+        color: #d8b45a;
+      }
+      .present-body {
+        font-size: clamp(16px, 2vw, 23px);
+        line-height: 1.65;
+        color: #cbd5e1;
+        max-width: 850px;
+        white-space: pre-line;
+      }
+      .present-points {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 30px;
+        max-width: 900px;
+      }
+      .present-point {
+        border: 1px solid #ffffff20;
+        background: #ffffff09;
+        padding: 15px 17px;
+        border-radius: 12px;
+        color: #e5edf7;
+        font-size: 14px;
+        line-height: 1.45;
+        backdrop-filter: blur(8px);
+        animation: pointIn 0.55s both;
+      }
+      .present-point:before {
+        content: "✦";
+        color: #d8b45a;
+        margin-right: 10px;
+      }
+      @keyframes pointIn {
+        from {
+          opacity: 0;
+          transform: translateX(-12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .present-foot {
+        position: relative;
+        z-index: 3;
+        padding: 0 4vw 22px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .present-progress {
+        height: 3px;
+        background: #ffffff20;
+        flex: 1;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .present-progress span {
+        height: 100%;
+        display: block;
+        background: linear-gradient(90deg, #b68b2f, #f0d88f);
+        transition: width 0.35s;
+      }
+      .present-counter {
+        font-size: 11px;
+        color: #cbd5e1;
+        min-width: 52px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .present-controls {
+        display: flex;
+        gap: 8px;
+      }
+      .present-controls button {
+        height: 36px;
+        min-width: 38px;
+        border: 1px solid #ffffff30;
+        background: #ffffff12;
+        color: #fff;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .present-controls button:hover {
+        background: #ffffff28;
+      }
+      .present-close {
+        font-size: 11px !important;
+        padding: 0 12px !important;
+        letter-spacing: 0.5px;
+      }
+      .media-cover-preview {
+        background: linear-gradient(135deg, #061629, #123b61);
+        color: white;
+        border-radius: 14px;
+        padding: 22px;
+        min-height: 130px;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        overflow: hidden;
+        position: relative;
+      }
+      .media-cover-preview:after {
+        content: "";
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        border: 1px solid #d8b45a55;
+        border-radius: 50%;
+        right: -30px;
+        top: -55px;
+        box-shadow:
+          0 0 0 18px #d8b45a0c,
+          0 0 0 38px #d8b45a08;
+      }
+      .media-cover-preview small {
+        color: #e3c574;
+        letter-spacing: 2px;
+        font-weight: 900;
+        font-size: 9px;
+      }
+      .media-cover-preview strong {
+        font-size: 20px;
+        max-width: 80%;
+        margin-top: 8px;
+        z-index: 1;
+      }
+      @media (max-width: 850px) {
+        .media-shell {
+          grid-template-columns: 1fr;
+        }
+        .present-stage {
+          padding: 4vh 7vw 8vh;
+        }
+        .present-title {
+          letter-spacing: -1.5px;
+        }
+        .present-points {
+          grid-template-columns: 1fr;
+        }
+        .present-head {
+          padding: 16px 6vw;
+        }
+        .present-foot {
+          padding: 0 6vw 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .media-presenter *,
+        .media-slide-item,
+        .media-btn {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1308,28 +1756,181 @@
 
         <!-- PAGE: MATERI MEDIA (KHUSUS SUPER ADMIN) -->
         <div id="page-materi-media" class="page-view">
-          <div class="data-container">
-            <div class="eyebrow">PENGELOLAAN INTERNAL</div>
-            <h2 style="margin: 8px 0; color: var(--navy)">Materi Media</h2>
-            <p style="color: var(--muted); font-size: 13px; line-height: 1.6">
-              Ruang khusus Super Admin untuk menyiapkan materi, slide, dan
-              program pelatihan Media STIT Al Wafi Bogor.
+          <div class="intro">
+            <div class="eyebrow">MEDIA TRAINING · STIT AL WAFI BOGOR</div>
+            <h2>Materi Media</h2>
+            <p>
+              Susun materi, atur urutan slide, lalu presentasikan langsung dari
+              aplikasi.
             </p>
-            <div
-              style="
-                margin-top: 20px;
-                padding: 20px;
-                border: 1px dashed #c79d3a;
-                border-radius: 14px;
-                background: #fffaf0;
-              "
-            >
-              <strong style="color: var(--navy)">Modul Materi Media</strong>
-              <p style="color: var(--muted); font-size: 12px; margin-bottom: 0">
-                Halaman ini sudah disiapkan sebagai pintu masuk modul Materi
-                Media. Fitur penyusunan materi dan slide akan dikembangkan pada
-                tahap berikutnya.
-              </p>
+          </div>
+          <div class="media-topline">
+            <div>
+              <strong style="color: var(--navy); font-size: 14px"
+                >Ruang Editor Presentasi</strong
+              >
+              <div
+                style="font-size: 11px; color: var(--muted); margin-top: 4px"
+              >
+                Perubahan tersimpan ke Firestore pada project aplikasi yang
+                sama.
+              </div>
+            </div>
+            <div class="media-actions">
+              <button class="media-btn soft" onclick="mediaAddSlide()">
+                ＋ Tambah Slide</button
+              ><button
+                class="media-btn gold"
+                onclick="mediaStartPresentation()"
+              >
+                ▶ Mulai Presentasi
+              </button>
+            </div>
+          </div>
+          <div class="media-shell">
+            <section class="media-panel">
+              <div class="media-topline">
+                <div>
+                  <div class="eyebrow">SLIDE EDITOR</div>
+                  <strong
+                    id="mediaEditorHeading"
+                    style="font-size: 16px; color: var(--navy)"
+                    >Slide 01 · Pembukaan</strong
+                  >
+                </div>
+                <div class="media-actions">
+                  <button class="media-btn soft" onclick="mediaResetEditor()">
+                    Reset pilihan</button
+                  ><button class="media-btn primary" onclick="mediaSaveSlide()">
+                    Simpan Slide
+                  </button>
+                </div>
+              </div>
+              <div class="media-field">
+                <label>JUDUL SLIDE</label
+                ><input
+                  id="mediaSlideTitle"
+                  maxlength="100"
+                  placeholder="Contoh: Peran Strategis Divisi Media"
+                />
+              </div>
+              <div class="media-field">
+                <label>SUBJUDUL / KALIMAT PEMBUKA</label
+                ><input
+                  id="mediaSlideKicker"
+                  maxlength="120"
+                  placeholder="Kalimat pendek yang menguatkan pesan"
+                />
+              </div>
+              <div class="media-field">
+                <label>ISI / NARASI</label
+                ><textarea
+                  id="mediaSlideBody"
+                  maxlength="1200"
+                  placeholder="Tulis penjelasan utama slide..."
+                ></textarea
+                ><small>Gunakan baris baru untuk memisahkan paragraf.</small>
+              </div>
+              <div class="media-field">
+                <label>POIN UTAMA (SATU POIN PER BARIS)</label
+                ><textarea
+                  id="mediaSlidePoints"
+                  maxlength="900"
+                  placeholder="Perencanaan konten
+Produksi visual dan video
+Pengelolaan aset digital"
+                ></textarea>
+              </div>
+              <div class="media-field">
+                <label>LABEL BAGIAN</label
+                ><input
+                  id="mediaSlideSection"
+                  maxlength="40"
+                  placeholder="Contoh: 01 / FONDASI"
+                />
+              </div>
+              <div class="media-cover-preview">
+                <small>STIT AL WAFI BOGOR · MEDIA DIVISION</small
+                ><strong id="mediaPreviewTitle"
+                  >Judul slide akan tampil di sini</strong
+                >
+              </div>
+              <div class="media-status" id="mediaSaveStatus" aria-live="polite">
+                Memuat materi dari database…
+              </div>
+            </section>
+            <section class="media-panel">
+              <div class="media-topline">
+                <div>
+                  <div class="eyebrow">DAFTAR MATERI</div>
+                  <strong style="font-size: 16px; color: var(--navy)"
+                    >Urutan Slide</strong
+                  >
+                </div>
+                <span
+                  id="mediaSlideCount"
+                  style="font-size: 11px; color: var(--muted)"
+                  >0 slide</span
+                >
+              </div>
+              <div id="mediaSlideList" class="media-slide-list">
+                <div class="media-empty">Memuat slide…</div>
+              </div>
+              <div
+                style="
+                  margin-top: 16px;
+                  padding: 13px;
+                  background: #f7f9fc;
+                  border-radius: 12px;
+                  color: #718096;
+                  font-size: 11px;
+                  line-height: 1.6;
+                "
+              >
+                Gunakan tombol ↑ dan ↓ untuk mengatur urutan. Pilih slide untuk
+                mengedit. Saat presentasi, gunakan tombol panah kiri/kanan atau
+                spasi pada keyboard.
+              </div>
+            </section>
+          </div>
+        </div>
+        <div
+          id="mediaPresenter"
+          class="media-presenter"
+          aria-label="Mode presentasi"
+        >
+          <div class="present-glow"></div>
+          <div class="present-grid"></div>
+          <div class="present-head">
+            <div class="present-brand">
+              <span class="present-dot"></span> STIT AL WAFI BOGOR
+              <span style="color: #d8b45a">/</span> MEDIA TRAINING
+            </div>
+            <div id="presentSection">01 / PEMBUKAAN</div>
+          </div>
+          <div class="present-stage">
+            <div class="present-content" id="presentContent">
+              <div class="present-kicker">MEDIA DIVISION</div>
+              <h1 class="present-title">
+                Membangun Media<br /><span>yang Berdampak</span>
+              </h1>
+              <div class="present-body">
+                Materi Pelatihan Media STIT Al Wafi Bogor
+              </div>
+            </div>
+          </div>
+          <div class="present-foot">
+            <div class="present-progress">
+              <span id="presentProgressBar" style="width: 0%"></span>
+            </div>
+            <div class="present-counter" id="presentCounter">01 / 08</div>
+            <div class="present-controls">
+              <button onclick="mediaPreviousSlide()" title="Sebelumnya">
+                ←</button
+              ><button onclick="mediaNextSlide()" title="Berikutnya">→</button
+              ><button class="present-close" onclick="mediaStopPresentation()">
+                KELUAR ✕
+              </button>
             </div>
           </div>
         </div>
@@ -1648,6 +2249,601 @@
         document
           .querySelectorAll(".page-view")
           .forEach((p) => p.classList.toggle("active", p.id === pageId));
+      };
+
+      // ===== MODUL MATERI MEDIA: CRUD SLIDE + PRESENTASI =====
+      const mediaDocRef = doc(window.db, "mediaTraining", "fundamental_2026");
+      let mediaSlides = [];
+      let mediaSelectedId = null;
+      let mediaPresentIndex = 0;
+      let mediaSaveQueue = Promise.resolve();
+      const mediaSeedSlides = [
+        {
+          id: "f01",
+          section: "PEMBUKAAN",
+          kicker: "Dari memahami gambar hingga mampu membangun cerita visual",
+          title: "Dasar-Dasar Sinematografi, Fotografi & Videografi",
+          body: "Pelatihan ini dimulai dari fondasi pengetahuan visual dan penguasaan kamera. Peserta akan mempelajari bagaimana gambar dibentuk, direkam, dan disusun menjadi pesan yang kuat.",
+          points: [
+            "Modul 1 — Sinematografi",
+            "Modul 2 — Fotografi dan Videografi",
+            "Belajar konsep, teknik, lalu praktik",
+          ],
+        },
+        {
+          id: "f02",
+          section: "MODUL 01 / SINEMATOGRAFI",
+          kicker: "Memahami bahasa visual dalam gambar bergerak",
+          title: "Sinematografi",
+          body: "Sinematografi adalah seni dan teknik merancang tampilan visual sebuah karya audiovisual. Bukan hanya merekam objek, tetapi menentukan bagaimana penonton melihat, merasakan, dan memahami adegan.",
+          points: [
+            "Bahasa visual dan tujuan pengambilan gambar",
+            "Kamera, cahaya, komposisi, gerak, dan warna",
+            "Kesinambungan visual antar-shot",
+          ],
+        },
+        {
+          id: "f03",
+          section: "01 / SINEMATOGRAFI",
+          kicker: "Mengenal dasar dan ruang lingkup sinematografi",
+          title: "Pengantar Sinematografi",
+          body: "Sinematografi menggabungkan keputusan teknis dan artistik untuk membentuk pengalaman visual. Setiap pilihan kamera memiliki alasan dan pengaruh terhadap cerita.",
+          points: [
+            "Perbedaan merekam gambar dan merancang gambar",
+            "Hubungan sinematografi dengan cerita dan emosi",
+            "Peran kamera, lensa, cahaya, gerak, dan warna",
+            "Mengenali jenis shot dan fungsi visualnya",
+          ],
+        },
+        {
+          id: "f04",
+          section: "02 / SINEMATOGRAFI",
+          kicker: "Menyampaikan cerita tanpa harus banyak kata",
+          title: "Visual Storytelling",
+          body: "Visual storytelling adalah cara menyampaikan informasi, suasana, dan emosi melalui rangkaian gambar. Penonton diarahkan memahami cerita dari apa yang terlihat.",
+          points: [
+            "Menentukan pesan dan sudut pandang adegan",
+            "Membangun establishing, detail, dan reaksi",
+            "Memilih visual yang mendukung emosi",
+            "Menyusun urutan gambar agar mudah dipahami",
+          ],
+        },
+        {
+          id: "f05",
+          section: "03 / SINEMATOGRAFI",
+          kicker: "Ukuran gambar dan sudut pandang kamera",
+          title: "Shot Size & Camera Angle",
+          body: "Ukuran shot menentukan seberapa banyak ruang dan informasi yang terlihat. Sudut kamera memengaruhi persepsi penonton terhadap subjek dan situasi.",
+          points: [
+            "Extreme wide, wide, medium, close-up, extreme close-up",
+            "Eye level, high angle, low angle, bird's-eye, worm's-eye",
+            "Memilih shot berdasarkan fungsi adegan",
+            "Menjaga konsistensi arah pandang dan ukuran shot",
+          ],
+        },
+        {
+          id: "f06",
+          section: "04 / SINEMATOGRAFI",
+          kicker: "Menggerakkan kamera dengan tujuan",
+          title: "Camera Movement",
+          body: "Gerakan kamera sebaiknya membantu penonton mengikuti aksi atau memahami ruang. Gerakan yang tidak memiliki tujuan dapat mengganggu perhatian.",
+          points: [
+            "Pan dan tilt",
+            "Dolly in/out dan tracking",
+            "Handheld, gimbal, crane, dan static shot",
+            "Kecepatan, arah, motivasi, dan kestabilan gerak",
+          ],
+        },
+        {
+          id: "f07",
+          section: "05 / SINEMATOGRAFI",
+          kicker: "Menyusun elemen dalam bingkai",
+          title: "Komposisi Visual",
+          body: "Komposisi adalah cara menempatkan subjek dan elemen pendukung di dalam frame. Komposisi yang baik membantu fokus penonton dan memperjelas pesan.",
+          points: [
+            "Rule of thirds dan symmetry",
+            "Leading lines, framing, dan depth",
+            "Headroom, look room, serta ruang gerak",
+            "Foreground, midground, dan background",
+          ],
+        },
+        {
+          id: "f08",
+          section: "06 / SINEMATOGRAFI",
+          kicker: "Membentuk suasana melalui cahaya",
+          title: "Pencahayaan Sinematik",
+          body: "Cahaya menentukan bentuk, tekstur, dimensi, dan suasana. Pengaturan cahaya dapat membuat adegan terasa lembut, dramatis, natural, atau misterius.",
+          points: [
+            "Hard light dan soft light",
+            "Arah cahaya: front, side, back, dan top light",
+            "Three-point lighting: key, fill, backlight",
+            "Praktik memanfaatkan cahaya alami dan lampu",
+          ],
+        },
+        {
+          id: "f09",
+          section: "07 / SINEMATOGRAFI",
+          kicker: "Mengendalikan temperatur dan nuansa warna",
+          title: "Warna & Mood",
+          body: "Warna membantu membangun suasana dan menjaga konsistensi visual. Pemahaman white balance dan temperatur warna penting sebelum proses color grading.",
+          points: [
+            "Color temperature dan white balance",
+            "Warm tone dan cool tone",
+            "Color palette dan hubungan antarwarna",
+            "Membangun mood tanpa mengorbankan warna kulit",
+          ],
+        },
+        {
+          id: "f11",
+          section: "08 / SINEMATOGRAFI",
+          kicker: "Menyiapkan adegan sebelum kamera merekam",
+          title: "Perencanaan Adegan",
+          body: "Adegan yang terencana membuat proses produksi lebih efisien. Ide diterjemahkan menjadi rancangan visual yang dapat dipahami seluruh kru produksi.",
+          points: [
+            "Membaca naskah dan menentukan tujuan adegan",
+            "Membuat storyboard dan shot list",
+            "Blocking subjek dan pergerakan kamera",
+            "Menentukan lokasi, properti, dan kebutuhan cahaya",
+          ],
+        },
+        {
+          id: "f12",
+          section: "09 / SINEMATOGRAFI",
+          kicker: "Menerapkan seluruh dasar dalam satu karya",
+          title: "Praktik Produksi Sinematografi",
+          body: "Peserta menerapkan ukuran shot, komposisi, pencahayaan, dan gerakan kamera untuk menghasilkan rangkaian adegan pendek yang memiliki alur visual.",
+          points: [
+            "Buat konsep adegan sederhana berdurasi 30–60 detik",
+            "Susun storyboard dan shot list",
+            "Rekam variasi wide, medium, close-up, dan detail",
+            "Evaluasi komposisi, exposure, fokus, dan continuity",
+          ],
+        },
+        {
+          id: "f13",
+          section: "MODUL 02 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Menguasai kamera untuk menghasilkan foto dan video",
+          title: "Fotografi dan Videografi",
+          body: "Modul ini membahas cara kerja kamera dan pengaturan teknis yang menentukan kualitas gambar diam maupun bergerak. Peserta belajar mengendalikan kamera, bukan sekadar menggunakan mode otomatis.",
+          points: [
+            "Fotografi: menangkap momen dalam satu frame",
+            "Videografi: merekam rangkaian gambar dan suara",
+            "Penguasaan exposure, fokus, warna, dan gerak",
+          ],
+        },
+        {
+          id: "f14",
+          section: "01 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Mengenal perangkat dan cara kerja kamera",
+          title: "Dasar-Dasar Kamera",
+          body: "Kamera bekerja dengan menerima cahaya melalui lensa dan merekamnya pada sensor. Memahami komponen utama membantu memilih pengaturan yang tepat.",
+          points: [
+            "Jenis kamera: DSLR, mirrorless, kamera saku, dan smartphone",
+            "Sensor dan ukuran sensor",
+            "Lensa, focal length, dan field of view",
+            "Mode kamera dan pengaturan dasar",
+          ],
+        },
+        {
+          id: "f15",
+          section: "02 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Tiga pengaturan utama pencahayaan",
+          title: "Exposure Triangle",
+          body: "Exposure adalah tingkat terang-gelap hasil foto atau video. Aperture, shutter speed, dan ISO saling berkaitan dalam menentukan exposure dan karakter gambar.",
+          points: [
+            "Aperture: bukaan lensa dan pengaruhnya pada depth of field",
+            "Shutter speed: durasi sensor menerima cahaya dan efek gerak",
+            "ISO: sensitivitas dan konsekuensi noise",
+            "Menyeimbangkan ketiganya sesuai kondisi pemotretan",
+          ],
+        },
+        {
+          id: "f16",
+          section: "03 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Menentukan bagian gambar yang tajam",
+          title: "Fokus & Depth of Field",
+          body: "Fokus menentukan bagian subjek yang terlihat tajam. Depth of field mengatur seberapa luas area di depan dan belakang titik fokus yang tetap tampak tajam.",
+          points: [
+            "Autofocus dan manual focus",
+            "Single AF, continuous AF, dan face/eye detection",
+            "Depth of field dan bokeh",
+            "Faktor aperture, jarak subjek, dan focal length",
+          ],
+        },
+        {
+          id: "f17",
+          section: "04 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Menjaga warna tetap akurat dan konsisten",
+          title: "White Balance & Warna",
+          body: "White balance menyesuaikan warna gambar terhadap sumber cahaya. Pengaturan yang tepat mencegah warna terlihat terlalu kuning, biru, atau tidak natural.",
+          points: [
+            "Kelvin dan preset white balance",
+            "Auto white balance dan custom white balance",
+            "Perbedaan sumber cahaya",
+            "Konsistensi warna antar-foto dan klip video",
+          ],
+        },
+        {
+          id: "f18",
+          section: "05 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Mengarahkan perhatian melalui susunan objek",
+          title: "Komposisi Fotografi",
+          body: "Komposisi membantu fotografer menentukan apa yang dilihat terlebih dahulu oleh penonton. Prinsip komposisi dapat diterapkan pada foto maupun video.",
+          points: [
+            "Rule of thirds dan keseimbangan visual",
+            "Leading lines, pattern, dan negative space",
+            "Perspektif, framing, dan sudut pengambilan",
+            "Background bersih dan pemisahan subjek",
+          ],
+        },
+        {
+          id: "f19",
+          section: "06 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Teknik memotret berdasarkan kebutuhan",
+          title: "Teknik Fotografi",
+          body: "Setiap jenis fotografi memiliki tujuan dan pendekatan berbeda. Pengaturan kamera, cahaya, lensa, dan komposisi perlu disesuaikan dengan subjek.",
+          points: [
+            "Portrait dan dokumentasi manusia",
+            "Landscape dan arsitektur",
+            "Produk dan detail objek",
+            "Fotografi kegiatan, acara, dan candid",
+          ],
+        },
+        {
+          id: "f20",
+          section: "07 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Memahami standar teknis gambar bergerak",
+          title: "Dasar Videografi",
+          body: "Video tersusun dari frame yang ditampilkan berurutan. Resolusi, frame rate, shutter, dan format perekaman menentukan detail serta karakter gerakan.",
+          points: [
+            "Resolusi: HD, Full HD, 4K",
+            "Frame rate: 24, 25, 30, 50, dan 60 fps",
+            "Shutter speed dan motion blur",
+            "Codec, format, dan orientasi video",
+          ],
+        },
+        {
+          id: "f21",
+          section: "08 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Merekam gambar yang stabil dan bervariasi",
+          title: "Teknik Pengambilan Video",
+          body: "Video yang baik membutuhkan variasi gambar dan gerakan yang terkontrol. Rangkaian shot yang tepat memberi pilihan saat proses editing.",
+          points: [
+            "Static shot, pan, tilt, dan tracking",
+            "Tripod, monopod, handheld, dan gimbal",
+            "Wide, medium, close-up, dan insert",
+            "Coverage dan variasi sudut pengambilan",
+          ],
+        },
+        {
+          id: "f22",
+          section: "09 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Suara adalah bagian penting dari video",
+          title: "Audio dalam Video",
+          body: "Audio yang jelas membuat pesan lebih mudah dipahami dan meningkatkan kualitas produksi. Suara perlu direncanakan dan dipantau sejak proses perekaman.",
+          points: [
+            "Mikrofon internal, lavalier, shotgun, dan wireless",
+            "Level audio dan mencegah clipping",
+            "Mengurangi noise dan memilih lokasi rekam",
+            "Merekam ambience dan memantau headphone",
+          ],
+        },
+        {
+          id: "f23",
+          section: "10 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Mengolah hasil tanpa merusak kualitas",
+          title: "Pengolahan Hasil Foto & Video",
+          body: "Tahap pascaproduksi menyempurnakan hasil perekaman. Pengolahan harus menjaga detail, warna, suara, dan tujuan awal karya.",
+          points: [
+            "Dasar editing foto: crop, exposure, contrast, dan color",
+            "Dasar editing video: cut, trim, sequence, dan pacing",
+            "Color correction dan pengolahan audio dasar",
+            "Export: resolusi, frame rate, format, dan bitrate",
+          ],
+        },
+        {
+          id: "f24",
+          section: "11 / FOTOGRAFI & VIDEOGRAFI",
+          kicker: "Latihan dari pengaturan kamera hingga hasil akhir",
+          title: "Praktik Fotografi & Videografi",
+          body: "Praktik menggabungkan pemahaman kamera, exposure, fokus, komposisi, dan teknik perekaman untuk menghasilkan foto serta video pendek.",
+          points: [
+            "Buat seri foto dengan exposure yang terkontrol",
+            "Ambil portrait, dokumentasi, dan detail objek",
+            "Produksi video pendek dengan variasi shot dan audio",
+            "Pilih hasil terbaik lalu evaluasi teknis dan visual",
+          ],
+        },
+        {
+          id: "f25",
+          section: "PENUTUP",
+          kicker: "Ilmu dasar menjadi fondasi karya yang berkualitas",
+          title: "Dari Teknik Menuju Karya",
+          body: "Kemampuan visual tumbuh melalui pemahaman konsep, latihan terarah, evaluasi, dan pengulangan. Kuasai dasar terlebih dahulu sebelum mengejar teknik yang lebih kompleks.",
+          points: [
+            "Pahami alasan di balik setiap pengaturan kamera",
+            "Latih mata untuk membaca cahaya dan komposisi",
+            "Rencanakan pengambilan gambar sebelum merekam",
+            "Bangun kebiasaan mengevaluasi hasil karya",
+          ],
+        },
+      ];
+      const mediaEsc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function mediaSetStatus(message, bad = false) {
+        const el = $("mediaSaveStatus");
+        if (el) {
+          el.textContent = message;
+          el.style.color = bad ? "#b42332" : "#8290a2";
+        }
+      }
+      async function mediaLoadSlides() {
+        try {
+          const snap = await getDoc(mediaDocRef);
+          if (
+            snap.exists() &&
+            Array.isArray(snap.data().slides) &&
+            snap.data().curriculumVersion === 2
+          )
+            mediaSlides = snap.data().slides;
+          else {
+            mediaSlides = mediaSeedSlides.map((x) => ({
+              ...x,
+              points: [...x.points],
+            }));
+            await mediaPersistSlides();
+            await setDoc(mediaDocRef, {
+              curriculumVersion: 2,
+              slides: mediaSlides.map((x, i) => ({ ...x, order: i })),
+              updatedAt: new Date().toISOString(),
+              updatedBy: "admin_stit",
+            });
+          }
+          mediaSelectedId = mediaSlides[0]?.id || null;
+          mediaRenderList();
+          mediaLoadEditor(mediaSelectedId);
+          mediaSetStatus("Materi siap. Perubahan akan disimpan ke database.");
+        } catch (err) {
+          console.error("Media slides load", err);
+          mediaSlides = mediaSeedSlides.map((x) => ({
+            ...x,
+            points: [...x.points],
+          }));
+          mediaSelectedId = mediaSlides[0]?.id || null;
+          mediaRenderList();
+          mediaLoadEditor(mediaSelectedId);
+          mediaSetStatus(
+            "Tidak dapat membaca Firestore. Periksa koneksi dan Firestore Rules.",
+            true,
+          );
+        }
+      }
+      function mediaPersistSlides() {
+        const payload = mediaSlides.map((x, i) => ({ ...x, order: i }));
+        mediaSaveQueue = mediaSaveQueue.then(() =>
+          setDoc(mediaDocRef, {
+            slides: payload,
+            updatedAt: new Date().toISOString(),
+            updatedBy: "admin_stit",
+          }),
+        );
+        return mediaSaveQueue;
+      }
+      function mediaRenderList() {
+        const list = $("mediaSlideList");
+        if (!list) return;
+        $("mediaSlideCount").textContent = `${mediaSlides.length} slide`;
+        if (!mediaSlides.length) {
+          list.innerHTML =
+            '<div class="media-empty">Belum ada slide. Klik Tambah Slide untuk mulai.</div>';
+          return;
+        }
+        list.innerHTML = mediaSlides
+          .map(
+            (x, i) =>
+              `<div class="media-slide-item ${x.id === mediaSelectedId ? "selected" : ""}" onclick="mediaSelectSlide('${mediaEsc(x.id)}')"><div class="media-slide-num">${String(i + 1).padStart(2, "0")}</div><div><strong>${mediaEsc(x.title || "Tanpa judul")}</strong><small>${mediaEsc(x.section || "MATERI")} · ${mediaEsc(x.kicker || "")}</small></div><div class="media-slide-tools"><button title="Naik" onclick="event.stopPropagation();mediaMoveSlide(${i},-1)">↑</button><button title="Turun" onclick="event.stopPropagation();mediaMoveSlide(${i},1)">↓</button><button title="Hapus" onclick="event.stopPropagation();mediaDeleteSlide('${mediaEsc(x.id)}')">×</button></div></div>`,
+          )
+          .join("");
+      }
+      function mediaLoadEditor(id) {
+        const x = mediaSlides.find((s) => s.id === id);
+        if (!x) return;
+        mediaSelectedId = id;
+        $("mediaSlideTitle").value = x.title || "";
+        $("mediaSlideKicker").value = x.kicker || "";
+        $("mediaSlideBody").value = x.body || "";
+        $("mediaSlidePoints").value = (x.points || []).join("\n");
+        $("mediaSlideSection").value = x.section || "";
+        $("mediaEditorHeading").textContent =
+          `Slide ${String(mediaSlides.indexOf(x) + 1).padStart(2, "0")} · ${x.title || "Tanpa judul"}`;
+        $("mediaPreviewTitle").textContent =
+          x.title || "Judul slide akan tampil di sini";
+        mediaRenderList();
+      }
+      window.mediaSelectSlide = (id) => mediaLoadEditor(id);
+      window.mediaResetEditor = () => mediaLoadEditor(mediaSelectedId);
+      window.mediaAddSlide = () => {
+        const x = {
+          id: "m" + Date.now(),
+          section: "MATERI BARU",
+          kicker: "",
+          title: "Slide Baru",
+          body: "",
+          points: [],
+        };
+        mediaSlides.push(x);
+        mediaSelectedId = x.id;
+        mediaRenderList();
+        mediaLoadEditor(x.id);
+        $("mediaSlideTitle").focus();
+      };
+      window.mediaSaveSlide = async () => {
+        const x = mediaSlides.find((s) => s.id === mediaSelectedId);
+        if (!x) {
+          alert("Pilih atau tambahkan slide terlebih dahulu.");
+          return;
+        }
+        x.title = $("mediaSlideTitle").value.trim();
+        x.kicker = $("mediaSlideKicker").value.trim();
+        x.body = $("mediaSlideBody").value.trim();
+        x.points = $("mediaSlidePoints")
+          .value.split("\n")
+          .map((v) => v.trim())
+          .filter(Boolean);
+        x.section = $("mediaSlideSection").value.trim();
+        if (!x.title) {
+          alert("Judul slide wajib diisi.");
+          return;
+        }
+        mediaSetStatus("Menyimpan perubahan…");
+        mediaRenderList();
+        mediaLoadEditor(x.id);
+        try {
+          await mediaPersistSlides();
+          mediaSetStatus(
+            "Tersimpan ke Firestore · " +
+              new Date().toLocaleTimeString("id-ID"),
+          );
+        } catch (err) {
+          console.error(err);
+          mediaSetStatus(
+            "Gagal menyimpan. Periksa Firestore Rules/koneksi.",
+            true,
+          );
+          alert("Slide belum berhasil disimpan ke database.");
+        }
+      };
+      window.mediaDeleteSlide = async (id) => {
+        if (!confirm("Hapus slide ini? Tindakan ini tidak dapat dibatalkan."))
+          return;
+        mediaSlides = mediaSlides.filter((x) => x.id !== id);
+        mediaSelectedId = mediaSlides[0]?.id || null;
+        mediaRenderList();
+        if (mediaSelectedId) mediaLoadEditor(mediaSelectedId);
+        else {
+          [
+            "mediaSlideTitle",
+            "mediaSlideKicker",
+            "mediaSlideBody",
+            "mediaSlidePoints",
+            "mediaSlideSection",
+          ].forEach((k) => ($(k).value = ""));
+          $("mediaEditorHeading").textContent = "Belum ada slide";
+        }
+        try {
+          await mediaPersistSlides();
+          mediaSetStatus("Slide dihapus dan perubahan tersimpan.");
+        } catch (e) {
+          mediaSetStatus("Gagal menyimpan penghapusan.", true);
+        }
+      };
+      window.mediaMoveSlide = async (index, delta) => {
+        const next = index + delta;
+        if (next < 0 || next >= mediaSlides.length) return;
+        [mediaSlides[index], mediaSlides[next]] = [
+          mediaSlides[next],
+          mediaSlides[index],
+        ];
+        mediaRenderList();
+        if (mediaSelectedId) mediaLoadEditor(mediaSelectedId);
+        try {
+          await mediaPersistSlides();
+          mediaSetStatus("Urutan slide diperbarui.");
+        } catch (e) {
+          mediaSetStatus("Gagal menyimpan urutan slide.", true);
+        }
+      };
+      function mediaRenderPresentation() {
+        if (!mediaSlides.length) return;
+        const x = mediaSlides[mediaPresentIndex];
+        const content = $("presentContent");
+        content.style.animation = "none";
+        void content.offsetWidth;
+        content.style.animation = "";
+        const title = mediaEsc(x.title || "Materi Media").replace(
+          /\n/g,
+          "<br>",
+        );
+        const points = (x.points || [])
+          .map(
+            (p, i) =>
+              `<div class="present-point" style="animation-delay:${0.12 + i * 0.09}s">${mediaEsc(p)}</div>`,
+          )
+          .join("");
+        content.innerHTML = `<div class="present-kicker">${mediaEsc(x.kicker || "MEDIA DIVISION · STIT AL WAFI")}</div><h1 class="present-title">${title}</h1>${x.body ? `<div class="present-body">${mediaEsc(x.body)}</div>` : ""}${points ? `<div class="present-points">${points}</div>` : ""}`;
+        $("presentSection").textContent = x.section || "MEDIA TRAINING";
+        $("presentCounter").textContent =
+          `${String(mediaPresentIndex + 1).padStart(2, "0")} / ${String(mediaSlides.length).padStart(2, "0")}`;
+        $("presentProgressBar").style.width =
+          `${((mediaPresentIndex + 1) / mediaSlides.length) * 100}%`;
+      }
+      window.mediaStartPresentation = () => {
+        if (!mediaSlides.length) {
+          alert("Belum ada slide untuk dipresentasikan.");
+          return;
+        }
+        const x = mediaSlides.find((s) => s.id === mediaSelectedId);
+        if (x) mediaPresentIndex = mediaSlides.indexOf(x);
+        $("mediaPresenter").classList.add("open");
+        document.body.style.overflow = "hidden";
+        mediaRenderPresentation();
+      };
+      window.mediaStopPresentation = () => {
+        $("mediaPresenter").classList.remove("open");
+        document.body.style.overflow = "";
+      };
+      window.mediaNextSlide = () => {
+        if (mediaPresentIndex < mediaSlides.length - 1) {
+          mediaPresentIndex++;
+          mediaRenderPresentation();
+        }
+      };
+      window.mediaPreviousSlide = () => {
+        if (mediaPresentIndex > 0) {
+          mediaPresentIndex--;
+          mediaRenderPresentation();
+        }
+      };
+      document.addEventListener("keydown", (e) => {
+        if (!$("mediaPresenter")?.classList.contains("open")) return;
+        if (["ArrowRight", " ", "PageDown"].includes(e.key)) {
+          e.preventDefault();
+          mediaNextSlide();
+        } else if (["ArrowLeft", "PageUp"].includes(e.key)) {
+          e.preventDefault();
+          mediaPreviousSlide();
+        } else if (e.key === "Escape") {
+          mediaStopPresentation();
+        }
+      });
+      ["mediaSlideTitle", "mediaSlideKicker"].forEach((id) =>
+        $(id)?.addEventListener("input", () => {
+          $("mediaPreviewTitle").textContent =
+            $("mediaSlideTitle").value || "Judul slide akan tampil di sini";
+        }),
+      );
+      // Memuat konten hanya ketika Super Admin membuka modul.
+      const originalSwitchPage = window.switchPage;
+      window.switchPage = (pageId) => {
+        originalSwitchPage(pageId);
+        if (
+          pageId === "page-materi-media" &&
+          isSuperAdmin &&
+          !window.mediaLoaded
+        ) {
+          window.mediaLoaded = true;
+          mediaLoadSlides();
+        }
       };
 
       // 6. Arsitektur Komunikasi Firestore Server
