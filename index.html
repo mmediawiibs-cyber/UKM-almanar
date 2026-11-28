@@ -1081,6 +1081,15 @@
           >
             Menu Data
           </button>
+          <button
+            class="nav-btn hidden"
+            id="navMateriMedia"
+            data-target="page-materi-media"
+            onclick="switchPage('page-materi-media')"
+            aria-label="Materi Media khusus Super Admin"
+          >
+            Materi Media
+          </button>
         </div>
 
         <!-- PAGE: DASHBOARD -->
@@ -1296,6 +1305,34 @@
             <div id="studentDataGrid" class="data-grid"></div>
           </div>
         </div>
+
+        <!-- PAGE: MATERI MEDIA (KHUSUS SUPER ADMIN) -->
+        <div id="page-materi-media" class="page-view">
+          <div class="data-container">
+            <div class="eyebrow">PENGELOLAAN INTERNAL</div>
+            <h2 style="margin: 8px 0; color: var(--navy)">Materi Media</h2>
+            <p style="color: var(--muted); font-size: 13px; line-height: 1.6">
+              Ruang khusus Super Admin untuk menyiapkan materi, slide, dan
+              program pelatihan Media STIT Al Wafi Bogor.
+            </p>
+            <div
+              style="
+                margin-top: 20px;
+                padding: 20px;
+                border: 1px dashed #c79d3a;
+                border-radius: 14px;
+                background: #fffaf0;
+              "
+            >
+              <strong style="color: var(--navy)">Modul Materi Media</strong>
+              <p style="color: var(--muted); font-size: 12px; margin-bottom: 0">
+                Halaman ini sudah disiapkan sebagai pintu masuk modul Materi
+                Media. Fitur penyusunan materi dan slide akan dikembangkan pada
+                tahap berikutnya.
+              </p>
+            </div>
+          </div>
+        </div>
       </main>
       <footer>
         Jadwal bulanan: Kamis, Jumat, dan Sabtu · Dzuhur dan Ashar
@@ -1470,7 +1507,8 @@
 
       // 3. State & Cache System
       let role = "admin",
-        group = "ikhwan";
+        group = "ikhwan",
+        isSuperAdmin = false;
       let monthOffset = 0,
         dashWeekOffset = 0;
       const $ = (id) => document.getElementById(id);
@@ -1566,11 +1604,13 @@
             ? "admin"
             : akses.replace("user_", "");
           group = akses.includes("akhwat") ? "akhwat" : "ikhwan";
+          isSuperAdmin = akses === "admin_stit";
+          $("navMateriMedia").classList.toggle("hidden", !isSuperAdmin);
 
-          // Simpan sesi ke browser agar tidak perlu login ulang saat refresh
+          // Simpan sesi termasuk flag Super Admin untuk pemulihan sesi.
           localStorage.setItem(
             "manar_session",
-            JSON.stringify({ role, group }),
+            JSON.stringify({ role, group, isSuperAdmin }),
           );
 
           $("loginOverlay").style.display = "none";
@@ -1585,6 +1625,9 @@
         if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
           localStorage.removeItem("manar_session");
           stopRealtimeListeners();
+          isSuperAdmin = false;
+          $("navMateriMedia").classList.add("hidden");
+          switchPage("page-dashboard");
           $("loginOverlay").style.display = "flex";
           window.monthCache = {};
           window.inactiveCache = new Set();
@@ -1593,6 +1636,10 @@
       };
 
       window.switchPage = (pageId) => {
+        if (pageId === "page-materi-media" && !isSuperAdmin) {
+          alert("Halaman Materi Media hanya dapat diakses oleh Super Admin.");
+          return;
+        }
         document
           .querySelectorAll(".nav-btn")
           .forEach((b) =>
@@ -3113,6 +3160,10 @@ Jadwal Tausiah tetap tidak berubah.`);
           ) {
             role = session.role;
             group = session.group;
+            // Hanya sesi yang dibuat melalui akses Admin STIT yang mendapat hak Super Admin.
+            isSuperAdmin =
+              session.role === "admin" && session.isSuperAdmin === true;
+            $("navMateriMedia").classList.toggle("hidden", !isSuperAdmin);
             $("loginOverlay").style.display = "none"; // Lewati form login
             loadDataAndRenderUI(); // Langsung muat data dari Firebase
           } else {
