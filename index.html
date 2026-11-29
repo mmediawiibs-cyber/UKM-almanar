@@ -961,6 +961,15 @@
                 <option value="akhwat">Akhwat</option>
               </select></label
             >
+            <label
+              >Status Perkuliahan<select name="studyMode" required>
+                <option value="">Pilih status perkuliahan</option>
+                <option value="Mahasiswa Offline">Mahasiswa Offline</option>
+                <option value="Mahasiswa Online-Offline">
+                  Mahasiswa Online-Offline
+                </option>
+              </select></label
+            >
             <label class="pq-full"
               >Nama terdaftar<input
                 id="pqName"
@@ -985,9 +994,6 @@
             </legend>
             <div class="pq-options">
               <label
-                ><input type="checkbox" name="activity" value="Kuliah" />
-                Kuliah</label
-              ><label
                 ><input type="checkbox" name="activity" value="Organisasi" />
                 Organisasi</label
               ><label
@@ -3828,6 +3834,7 @@ Jadwal Tausiah tetap tidak berubah.`);
             nim: identity.nim,
             group: identity.g,
             name: identity.name,
+            studyMode: fd.get("studyMode"),
             activities: selected("activity"),
             availability: fd.get("availability"),
             interests: selected("interest"),
