@@ -1241,7 +1241,23 @@
         </footer>
       </div>
     </section>
+    <div class="pq-success-overlay" id="pqSuccessModal" role="dialog" aria-modal="true" aria-labelledby="pqSuccessTitle">
+      <div class="pq-success-card">
+        <div class="pq-success-icon">✓</div>
+        <h2 id="pqSuccessTitle">Syukran wa jazakallahu khairan</h2>
+        <p>Telah meluangkan waktu untuk berpartisipasi dalam mengisi kuesioner ini. Semoga Allah membalas kebaikan antum.</p>
+        <button type="button" id="pqSuccessClose">Selesai</button>
+      </div>
+    </div>
     <style>
+      .pq-success-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,20,39,.68);display:none;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+      .pq-success-overlay.show{display:grid}
+      .pq-success-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:pqPop .25s ease-out}
+      .pq-success-icon{width:62px;height:62px;border-radius:50%;margin:0 auto 16px;background:#e8f5ee;color:#16845b;display:grid;place-items:center;font-size:30px;font-weight:800}
+      .pq-success-card h2{margin:0 0 10px;color:#09294b;font-size:22px}
+      .pq-success-card p{margin:0;color:#52647a;line-height:1.7;font-size:14px}
+      .pq-success-card button{margin-top:22px;border:0;border-radius:10px;background:#09294b;color:#fff;padding:12px 22px;font-weight:700;cursor:pointer}
+      @keyframes pqPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
       html.public-questionnaire-requested #publicQuestionnaire {
         display: block !important;
       }
@@ -3874,9 +3890,10 @@ Jadwal Tausiah tetap tidak berubah.`);
             $("pqName").value = "";
             $("pqIdentityStatus").textContent =
               "Identitas ditemukan dan cocok dengan data mahasiswa.";
-            msg.textContent =
-              "Alhamdulillah, jawaban berhasil dikirim. Terima kasih atas partisipasimu.";
+            msg.textContent = "Jawaban berhasil disimpan.";
             msg.style.color = "#16845b";
+            $("pqSuccessModal").classList.add("show");
+            $("pqSuccessClose").focus();
           } catch (err) {
             console.error(err);
             msg.textContent =
@@ -3888,6 +3905,10 @@ Jadwal Tausiah tetap tidak berubah.`);
           }
         });
       }
+      const closeQuestionnaireSuccess = () => $("pqSuccessModal")?.classList.remove("show");
+      $("pqSuccessClose")?.addEventListener("click", closeQuestionnaireSuccess);
+      $("pqSuccessModal")?.addEventListener("click", (ev) => { if (ev.target.id === "pqSuccessModal") closeQuestionnaireSuccess(); });
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeQuestionnaireSuccess(); });
       let questionnaireRows = [];
       let activeInterestFilter = "";
       const qEscape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

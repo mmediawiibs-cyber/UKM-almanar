@@ -1,18 +1,731 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kuesioner Minat Media — STIT Al Wafi Bogor</title>
-<meta name="description" content="Kuesioner Pemetaan Minat dan Potensi Mahasiswa untuk Student Media Team STIT Al Wafi Bogor.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Kuesioner Minat Media — STIT Al Wafi Bogor">
-<meta property="og:description" content="Isi kuesioner pemetaan minat, pengalaman, dan potensi mahasiswa STIT Al Wafi Bogor.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kuesioner Minat Media — STIT Al Wafi Bogor">
-<meta name="twitter:description" content="Pemetaan Minat & Potensi Mahasiswa — Student Media Team STIT Al Wafi Bogor.">
-<meta http-equiv="refresh" content="0;url=/?page=kuesioner">
-<script>location.replace('/?page=kuesioner');</script>
-</head>
-<body><p>Membuka Kuesioner Minat Media STIT Al Wafi... <a href="/?page=kuesioner">Klik di sini jika tidak dialihkan.</a></p></body>
-</html>
+<meta name="description" content="Kuesioner pemetaan minat dan potensi mahasiswa STIT Al Wafi Bogor.">
+<meta property="og:type" content="website"><meta property="og:title" content="Kuesioner Minat Media — STIT Al Wafi Bogor">
+<meta property="og:description" content="Kenali minat dan potensi diri. Isi kuesioner pemetaan minat mahasiswa STIT Al Wafi Bogor.">
+<meta property="og:url" content="https://ukm-almanar.vercel.app/kuesioner.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Kuesioner Minat Media — STIT Al Wafi Bogor"><meta name="twitter:description" content="Kuesioner pemetaan minat dan potensi mahasiswa STIT Al Wafi Bogor.">
+<style>
+      #publicQuestionnaire {
+        display: none;
+        min-height: 100vh;
+        background: #f3f5f8;
+        color: #142b45;
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        padding: 24px 16px 48px;
+      }
+      .pq-shell {
+        max-width: 850px;
+        margin: auto;
+      }
+      .pq-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px 0 34px;
+        color: #092647;
+      }
+      .pq-brand img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+      }
+      .pq-brand b,
+      .pq-brand small {
+        display: block;
+      }
+      .pq-brand small {
+        font-size: 11px;
+        color: #758397;
+        margin-top: 3px;
+      }
+      .pq-hero {
+        background: linear-gradient(125deg, #061b35, #173c63);
+        color: white;
+        padding: 36px;
+        border-radius: 20px;
+        margin-bottom: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .pq-hero:after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border: 1px solid #d3ad5860;
+        border-radius: 50%;
+        right: -70px;
+        top: -90px;
+        box-shadow:
+          0 0 0 24px #d3ad5810,
+          0 0 0 48px #d3ad5808;
+      }
+      .pq-kicker {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #e2bf70;
+        font-weight: 800;
+      }
+      .pq-hero h1 {
+        font-size: clamp(30px, 5vw, 44px);
+        line-height: 1.08;
+        margin: 14px 0;
+      }
+      .pq-hero p {
+        max-width: 580px;
+        color: #d3deea;
+        line-height: 1.7;
+        margin: 0;
+        font-size: 14px;
+      }
+      .pq-card {
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        border-radius: 18px;
+        padding: clamp(18px, 4vw, 34px);
+        box-shadow: 0 12px 35px #142b450c;
+      }
+      .pq-section {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin: 30px 0 18px;
+        padding-top: 22px;
+        border-top: 1px solid #edf0f4;
+      }
+      .pq-section:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border: 0;
+      }
+      .pq-section > span {
+        background: #f7f0df;
+        color: #9a7429;
+        border-radius: 9px;
+        padding: 8px 10px;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .pq-section h2 {
+        margin: 0 0 5px;
+        font-size: 18px;
+        color: #102c4c;
+      }
+      .pq-section p {
+        margin: 0;
+        color: #7b8797;
+        font-size: 12px;
+      }
+      .pq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .pq-grid label,
+      .pq-block {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #33465d;
+      }
+      .pq-full {
+        grid-column: 1/-1;
+      }
+      .pq-card input:not([type="checkbox"]):not([type="radio"]),
+      .pq-card select,
+      .pq-card textarea {
+        display: block;
+        width: 100%;
+        margin-top: 7px;
+        border: 1px solid #dce3eb;
+        border-radius: 9px;
+        padding: 12px;
+        background: #fff;
+        color: #1a2d42;
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+      .pq-card input:focus,
+      .pq-card select:focus,
+      .pq-card textarea:focus {
+        border-color: #c79d3a;
+        box-shadow: 0 0 0 3px #c79d3a20;
+      }
+      .pq-hint {
+        font-size: 12px;
+        color: #7b8797;
+        margin: 9px 0 0;
+      }
+      .pq-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 12px;
+      }
+      .pq-options label,
+      .pq-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        border: 1px solid #e7ebf0;
+        padding: 11px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #42546a;
+        cursor: pointer;
+      }
+      .pq-options input,
+      .pq-consent input {
+        accent-color: #b68b32;
+        margin-top: 2px;
+      }
+      .pq-stack {
+        grid-template-columns: 1fr;
+      }
+      .pq-block {
+        margin-top: 18px;
+      }
+      .pq-block .pq-options {
+        font-weight: 400;
+      }
+      .pq-consent {
+        margin-top: 24px;
+        background: #faf8f2;
+      }
+      .pq-submit {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(110deg, #0a2544, #173f68);
+        color: #fff;
+        padding: 15px;
+        font-weight: 800;
+        margin-top: 18px;
+        cursor: pointer;
+      }
+      .pq-submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .pq-footer {
+        text-align: center;
+        color: #8994a2;
+        font-size: 11px;
+        margin: 24px;
+      }
+      .pq-stat {
+        background: #f8fafc;
+        border: 1px solid #e4eaf1;
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .pq-stat b {
+        font-size: 23px;
+        color: #0c2c4e;
+        display: block;
+      }
+      .pq-stat span {
+        font-size: 11px;
+        color: #718096;
+      }
+      @media (max-width: 600px) {
+        .pq-grid,
+        .pq-options {
+          grid-template-columns: 1fr;
+        }
+        .pq-hero {
+          padding: 26px 22px;
+        }
+        .pq-card {
+          padding: 20px;
+        }
+      }
+    
+      #publicQuestionnaire { display:block !important; }
+      .pq-success-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,20,39,.68);display:none;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+      .pq-success-overlay.show{display:grid}
+      .pq-success-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:pqPop .25s ease-out}
+      .pq-success-icon{width:62px;height:62px;border-radius:50%;margin:0 auto 16px;background:#e8f5ee;color:#16845b;display:grid;place-items:center;font-size:30px;font-weight:800}
+      .pq-success-card h2{margin:0 0 10px;color:#09294b;font-size:22px}
+      .pq-success-card p{margin:0;color:#52647a;line-height:1.7;font-size:14px}
+      .pq-success-card button{margin-top:22px;border:0;border-radius:10px;background:#09294b;color:#fff;padding:12px 22px;font-weight:700;cursor:pointer}
+      @keyframes pqPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+      .pq-hint.error{color:#b42332!important}
+      .pq-hint.success{color:#16845b!important}
+    </style>
+</head><body>
+<section id="publicQuestionnaire" aria-label="Kuesioner Minat Media">
+      <div class="pq-shell">
+        <div class="pq-brand">
+          <img
+            src="logo-only.png"
+            alt="Logo STIT Al Wafi"
+            onerror="this.style.display = 'none'"
+          />
+          <div>
+            <b>STIT AL WAFI BOGOR</b
+            ><small>Pemetaan Minat & Potensi Mahasiswa</small>
+          </div>
+        </div>
+        <div class="pq-hero">
+          <span class="pq-kicker">KUESIONER MAHASISWA</span>
+          <h1>Kenali Minat dan Potensimu.</h1>
+          <p>
+            Kuesioner ini membantu memetakan ketertarikan, pengalaman, dan
+            kesiapan mahasiswa untuk berkontribusi dalam kegiatan media kampus.
+          </p>
+        </div>
+        <form id="mediaQuestionnaireForm" class="pq-card">
+          <div class="pq-section">
+            <span>01</span>
+            <div>
+              <h2>Identitas Mahasiswa</h2>
+              <p>Gunakan NIM yang terdaftar pada sistem.</p>
+            </div>
+          </div>
+          <div class="pq-grid">
+            <label
+              >NIM<input
+                id="pqNim"
+                inputmode="numeric"
+                required
+                placeholder="Masukkan NIM"
+            /></label>
+            <label
+              >Kelompok<select id="pqGroup" required>
+                <option value="">Pilih kelompok</option>
+                <option value="ikhwan">Ikhwan</option>
+                <option value="akhwat">Akhwat</option>
+              </select></label
+            >
+            <label
+              >Status Perkuliahan<select name="studyMode" required>
+                <option value="">Pilih status perkuliahan</option>
+                <option value="Mahasiswa Offline">Mahasiswa Offline</option>
+                <option value="Mahasiswa Online-Offline">Mahasiswa Online-Offline</option>
+              </select></label>
+            <label class="pq-full"
+              >Nama terdaftar<input
+                id="pqName"
+                readonly
+                placeholder="Nama akan terisi setelah NIM diverifikasi"
+            /></label>
+          </div>
+          <p id="pqIdentityStatus" class="pq-hint">
+            Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa.
+          </p>
+          <div class="pq-section">
+            <span>02</span>
+            <div>
+              <h2>Aktivitas & Ketersediaan</h2>
+              <p>Ceritakan kondisi aktivitasmu saat ini.</p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>
+              Apa aktivitas utama yang sedang kamu jalani? (Boleh pilih lebih
+              dari satu)
+            </legend>
+            <div class="pq-options">
+              <label
+                ><input type="checkbox" name="activity" value="Organisasi" />
+                Organisasi</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Bekerja atau mengajar"
+                />
+                Bekerja / mengajar</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Aktivitas keluarga"
+                />
+                Aktivitas keluarga</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Hobi dan pengembangan diri"
+                />
+                Hobi / pengembangan diri</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="activity"
+                  value="Membuat konten"
+                />
+                Membuat konten</label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>
+              Saat ini kamu aktif di media sosial atau platform digital apa saja?
+              (Boleh pilih lebih dari satu)
+            </legend>
+            <div class="pq-options">
+              <label><input type="checkbox" name="platform" value="Instagram" /> Instagram</label>
+              <label><input type="checkbox" name="platform" value="YouTube / YouTube Shorts" /> YouTube / YouTube Shorts</label>
+              <label><input type="checkbox" name="platform" value="TikTok" /> TikTok</label>
+              <label><input type="checkbox" name="platform" value="Threads" /> Threads</label>
+              <label><input type="checkbox" name="platform" value="Facebook" /> Facebook</label>
+            </div>
+          </fieldset>
+          <label class="pq-block"
+            >Berapa waktu yang realistis bisa kamu sediakan setiap
+            minggu?<select name="availability" required>
+              <option value="">Pilih ketersediaan</option>
+              <option>1–2 jam</option>
+              <option>3–5 jam</option>
+              <option>6–8 jam</option>
+              <option>Lebih dari 8 jam</option>
+              <option>Belum bisa memastikan</option>
+            </select></label
+          >
+          <div class="pq-section">
+            <span>03</span>
+            <div>
+              <h2>Minat & Ketertarikan</h2>
+              <p>Pilih bidang yang paling menarik bagimu.</p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>
+              Bidang apa yang ingin kamu coba atau pelajari? (Boleh pilih lebih
+              dari satu)
+            </legend>
+            <div class="pq-options">
+              <label
+                ><input type="checkbox" name="interest" value="Fotografi" />
+                Fotografi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Videografi" />
+                Videografi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Sinematografi" />
+                Sinematografi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Editing video" />
+                Editing video</label
+              ><label
+                ><input type="checkbox" name="interest" value="Desain grafis" />
+                Desain grafis</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="interest"
+                  value="Penulisan berita"
+                />
+                Penulisan berita</label
+              ><label
+                ><input type="checkbox" name="interest" value="Media sosial" />
+                Pengelolaan media sosial</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="interest"
+                  value="Humas dan komunikasi"
+                />
+                Humas / komunikasi</label
+              ><label
+                ><input type="checkbox" name="interest" value="Konten dakwah" />
+                Konten dakwah</label
+              ><label
+                ><input type="checkbox" name="interest" value="Belum tahu" />
+                Belum tahu, ingin eksplorasi</label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>
+              Seberapa besar keinginanmu untuk bergabung dan berkontribusi?
+            </legend>
+            <div class="pq-options pq-stack">
+              <label
+                ><input
+                  type="radio"
+                  name="joinIntent"
+                  value="Sangat berminat"
+                  required
+                />
+                Sangat berminat — ingin terlibat aktif</label
+              ><label
+                ><input type="radio" name="joinIntent" value="Berminat" />
+                Berminat — ingin mencoba dan belajar</label
+              ><label
+                ><input
+                  type="radio"
+                  name="joinIntent"
+                  value="Masih mempertimbangkan"
+                />
+                Masih mempertimbangkan</label
+              ><label
+                ><input
+                  type="radio"
+                  name="joinIntent"
+                  value="Kurang berminat"
+                />
+                Kurang berminat</label
+              ><label
+                ><input type="radio" name="joinIntent" value="Tidak berminat" />
+                Tidak berminat saat ini</label
+              >
+            </div>
+          </fieldset>
+          <div class="pq-section">
+            <span>04</span>
+            <div>
+              <h2>Pengalaman & Pengembangan Diri</h2>
+              <p>Tidak masalah jika kamu belum pernah mencoba.</p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Bagaimana pengalamanmu di bidang kreatif/media?</legend>
+            <div class="pq-options pq-stack">
+              <label
+                ><input
+                  type="radio"
+                  name="experience"
+                  value="Belum pernah"
+                  required
+                />
+                Belum pernah</label
+              ><label
+                ><input type="radio" name="experience" value="Pernah mencoba" />
+                Pernah mencoba</label
+              ><label
+                ><input
+                  type="radio"
+                  name="experience"
+                  value="Cukup berpengalaman"
+                />
+                Cukup berpengalaman</label
+              >
+            </div>
+          </fieldset>
+          <label class="pq-block"
+            >Keterampilan apa yang sudah pernah kamu lakukan? (Boleh pilih lebih
+            dari satu)<span class="pq-options"
+              ><label
+                ><input
+                  type="checkbox"
+                  name="skills"
+                  value="Mengoperasikan kamera"
+                />
+                Mengoperasikan kamera</label
+              ><label
+                ><input type="checkbox" name="skills" value="Fotografi" />
+                Fotografi</label
+              ><label
+                ><input type="checkbox" name="skills" value="Videografi" />
+                Videografi</label
+              ><label
+                ><input type="checkbox" name="skills" value="Editing" />
+                Editing</label
+              ><label
+                ><input type="checkbox" name="skills" value="Desain grafis" />
+                Desain grafis</label
+              ><label
+                ><input type="checkbox" name="skills" value="Menulis" />
+                Menulis</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="skills"
+                  value="Mengelola media sosial"
+                />
+                Mengelola media sosial</label
+              ><label
+                ><input type="checkbox" name="skills" value="Belum ada" /> Belum
+                ada</label
+              ></span
+            ></label
+          >
+          <label class="pq-block"
+            >Apa yang paling ingin kamu pelajari?<textarea
+              name="learningGoal"
+              rows="3"
+              placeholder="Tuliskan keterampilan yang ingin kamu kuasai..."
+            ></textarea>
+          </label>
+          <label class="pq-block"
+            >Apa alasan atau motivasimu tertarik pada kegiatan media
+            kampus?<textarea
+              name="motivation"
+              rows="4"
+              required
+              placeholder="Ceritakan secara singkat..."
+            ></textarea>
+          </label>
+          <label class="pq-consent"
+            ><input type="checkbox" id="pqConsent" required /> Saya mengisi
+            kuesioner ini dengan jujur dan bersedia jawaban saya digunakan untuk
+            pemetaan minat mahasiswa.</label
+          >
+          <button class="pq-submit" type="submit" id="pqSubmit">
+            Kirim Kuesioner
+          </button>
+          <p id="pqMessage" class="pq-hint" role="status"></p>
+        </form>
+        <footer class="pq-footer">
+          STIT Al Wafi Bogor · Pemetaan Minat & Potensi Mahasiswa
+        </footer>
+      </div>
+    </section>
+<div class="pq-success-overlay" id="pqSuccessModal" role="dialog" aria-modal="true" aria-labelledby="pqSuccessTitle">
+  <div class="pq-success-card"><div class="pq-success-icon">✓</div><h2 id="pqSuccessTitle">Syukran wa jazakallahu khairan</h2>
+  <p>Telah meluangkan waktu untuk berpartisipasi dalam mengisi kuesioner ini. Semoga Allah membalas kebaikan antum.</p>
+  <button type="button" id="pqSuccessClose">Selesai</button></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyDRm_Q4ECqxfFeEzkkfhSunImp36jRrus4",
+ authDomain: "ukm-almanar.firebaseapp.com",
+ projectId: "ukm-almanar",
+ storageBucket: "ukm-almanar.firebasestorage.app",
+ messagingSenderId: "943949560633",
+ appId: "1:943949560633:web:6eee3e2373508d8a44c6e8"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+      const students = {
+        ikhwan: [
+          "ABDUL QOWI FAWWAZ AL-ATSARI",
+          "ABDULLAH IBNUL MUBARAK",
+          "AFIF AHMAD MUFLIH EL HASSAN",
+          "AHMAD HASSAAN SUGITAHARI",
+          "AHMAD ZAID ABDUR ROUF",
+          "DRASTHYA RAFA ADHITIAWAN",
+          "MUHAMMAD CAESAR ALMAYDA WIRA",
+          "MUHAMMAD ERSADY RIVAI",
+          "MUHAMMAD LUTFIR AMIN RAHMAN",
+          "WINARNOKO",
+          "FERDINAN FAWWAZ IMANULLAH",
+          "FARRELINO ACHMAD DARIEF",
+          "RAFIF MUAFA ADDARUQUTHNI",
+          "IHSAN AL MUNIR BL",
+          "MUHAMMAD IZZARDA IZHARULHAQ",
+          "MUHAMMAD IRSYAD",
+          "MUHAMMAD AFFAN",
+          "IQBAL ABDUL GHANI",
+          "SAEPUL MUNAWAR RIZAL",
+          "MUHAMMAD FADHIL IZZAZ DZAKIRAH",
+        ],
+        akhwat: [
+          "BALQIS ZERLINDA CIPUTRI",
+          "INDAH PURNAMA SARI",
+          "KHONSA' ABDURROCHMAN",
+          "MIFTAH NUR AZIZAH",
+          "MUDRIKAH ZAIN",
+          "MUTHIA NABILA HUSNA",
+          "OCTAVIA ZULKARNAEN",
+          "RAYYA RIFKAH FALIHAH",
+          "SITI NAMIRA UQBA HASANAH",
+          "ALYA LUTFIA MUMTAZ",
+          "ANNISA UL KARIMAH",
+          "MUFIDAH",
+          "NADZMINA AL KHALIFI HUMAIRA",
+          "HALIZA SOFIE AMALIA",
+          "TALITA HASNA AZIZAH SALSABILA",
+          "SHAFA KHALIDA",
+          "SYAHIDAH RABIYATUN NISA",
+          "LIA APRIYANI",
+          "AISYAH",
+          "YULI EKA OKTAFIANI",
+        ],
+      };
+      const nims = {
+        ikhwan: [
+          "252130101001",
+          "252130101002",
+          "252130101003",
+          "252130101004",
+          "252130101005",
+          "252130101013",
+          "252130101026",
+          "252130101027",
+          "252130101029",
+          "252130101038",
+          "252130101048",
+          "252130101057",
+          "26213010203",
+          "26213010204",
+          "26213010202",
+          "26213010207",
+          "26213010216",
+          "26213010212",
+          "26213010215",
+          "26213010213",
+        ],
+        akhwat: [
+          "252130101011",
+          "252130101016",
+          "252130101021",
+          "252130101023",
+          "252130101024",
+          "252130101031",
+          "252130101035",
+          "252130101036",
+          "252130101037",
+          "252130101043",
+          "252130101047",
+          "252130101050",
+          "252130101060",
+          "26213010216",
+          "26213010211",
+          "26213010205",
+          "26213010206",
+          "26213010209",
+          "26213010208",
+          "26213010217",
+        ],
+      };
+const $ = id => document.getElementById(id);
+const findStudent = () => {
+ const nim=$("pqNim").value.trim(), group=$("pqGroup").value;
+ const idx=nims[group]?.indexOf(nim) ?? -1;
+ const name=idx>=0 ? students[group][idx] : "";
+ $("pqName").value=name;
+ $("pqIdentityStatus").textContent=!nim||!group?"Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa.":name?"Identitas ditemukan dan cocok dengan data mahasiswa.":"NIM tidak ditemukan pada kelompok tersebut. Periksa kembali NIM dan kelompok.";
+ $("pqIdentityStatus").style.color=name?"#16845b":(nim&&group?"#b42332":"#7b8797");
+ return {nim,group,name};
+};
+$("pqNim").addEventListener("input",findStudent);
+$("pqGroup").addEventListener("change",findStudent);
+const closeSuccess=()=>$("pqSuccessModal").classList.remove("show");
+$("pqSuccessClose").addEventListener("click",closeSuccess);
+$("pqSuccessModal").addEventListener("click",e=>{if(e.target.id==="pqSuccessModal")closeSuccess();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSuccess();});
+$("mediaQuestionnaireForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const form=ev.currentTarget, identity=findStudent(), msg=$("pqMessage"), btn=$("pqSubmit");
+ msg.classList.remove("error","success");
+ if(!identity.name){msg.textContent="Identitas mahasiswa belum cocok. Periksa NIM dan kelompok.";msg.classList.add("error");return;}
+ const fd=new FormData(form), selected=key=>[...form.querySelectorAll(`input[name="${key}"]:checked`)].map(x=>x.value);
+ const payload={nim:identity.nim,group:identity.group,name:identity.name,studyMode:fd.get("studyMode"),activities:selected("activity"),platforms:selected("platform"),availability:fd.get("availability"),interests:selected("interest"),joinIntent:fd.get("joinIntent"),experience:fd.get("experience"),skills:selected("skills"),learningGoal:String(fd.get("learningGoal")||"").trim(),motivation:String(fd.get("motivation")||"").trim(),submittedAt:new Date().toISOString(),formVersion:3};
+ btn.disabled=true;btn.textContent="Mengirim...";msg.textContent="Sedang menyimpan jawaban...";
+ try{
+  const ref=doc(db,"kuesioner_minat_media",identity.nim), prior=await getDoc(ref);
+  if(prior.exists()){msg.textContent="Kuesioner dengan NIM ini sudah pernah dikirim. Jika perlu revisi, hubungi admin.";msg.classList.add("error");return;}
+  await setDoc(ref,payload);
+  form.reset();$("pqName").value="";$("pqIdentityStatus").textContent="Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa.";$("pqIdentityStatus").style.color="#7b8797";
+  msg.textContent="Jawaban berhasil disimpan.";msg.classList.add("success");
+  $("pqSuccessModal").classList.add("show");$("pqSuccessClose").focus();
+ }catch(err){console.error(err);msg.textContent="Jawaban belum berhasil disimpan. Periksa koneksi atau hubungi admin.";msg.classList.add("error");}
+ finally{btn.disabled=false;btn.textContent="Kirim Kuesioner";}
+});
+</script></body></html>
