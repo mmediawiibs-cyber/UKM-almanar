@@ -965,11 +965,8 @@
               >Status Perkuliahan<select name="studyMode" required>
                 <option value="">Pilih status perkuliahan</option>
                 <option value="Mahasiswa Offline">Mahasiswa Offline</option>
-                <option value="Mahasiswa Online-Offline">
-                  Mahasiswa Online-Offline
-                </option>
-              </select></label
-            >
+                <option value="Mahasiswa Online-Offline">Mahasiswa Online-Offline</option>
+              </select></label>
             <label class="pq-full"
               >Nama terdaftar<input
                 id="pqName"
@@ -1025,6 +1022,19 @@
                 />
                 Membuat konten</label
               >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>
+              Saat ini kamu aktif di media sosial atau platform digital apa saja?
+              (Boleh pilih lebih dari satu)
+            </legend>
+            <div class="pq-options">
+              <label><input type="checkbox" name="platform" value="Instagram" /> Instagram</label>
+              <label><input type="checkbox" name="platform" value="YouTube / YouTube Shorts" /> YouTube / YouTube Shorts</label>
+              <label><input type="checkbox" name="platform" value="TikTok" /> TikTok</label>
+              <label><input type="checkbox" name="platform" value="Threads" /> Threads</label>
+              <label><input type="checkbox" name="platform" value="Facebook" /> Facebook</label>
             </div>
           </fieldset>
           <label class="pq-block"
@@ -3836,6 +3846,7 @@ Jadwal Tausiah tetap tidak berubah.`);
             name: identity.name,
             studyMode: fd.get("studyMode"),
             activities: selected("activity"),
+            platforms: selected("platform"),
             availability: fd.get("availability"),
             interests: selected("interest"),
             joinIntent: fd.get("joinIntent"),
@@ -3844,7 +3855,7 @@ Jadwal Tausiah tetap tidak berubah.`);
             learningGoal: String(fd.get("learningGoal") || "").trim(),
             motivation: String(fd.get("motivation") || "").trim(),
             submittedAt: new Date().toISOString(),
-            formVersion: 1,
+            formVersion: 2,
           };
           btn.disabled = true;
           btn.textContent = "Mengirim...";
@@ -3951,6 +3962,7 @@ Jadwal Tausiah tetap tidak berubah.`);
           "skills",
           "availability",
           "activities",
+          "platforms",
           "learningGoal",
           "motivation",
           "submittedAt",
