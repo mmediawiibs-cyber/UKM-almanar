@@ -1064,46 +1064,17 @@
               dari satu)
             </legend>
             <div class="pq-options">
-              <label
-                ><input type="checkbox" name="interest" value="Fotografi" />
-                Fotografi</label
-              ><label
-                ><input type="checkbox" name="interest" value="Videografi" />
-                Videografi</label
-              ><label
-                ><input type="checkbox" name="interest" value="Sinematografi" />
-                Sinematografi</label
-              ><label
-                ><input type="checkbox" name="interest" value="Editing video" />
-                Editing video</label
-              ><label
-                ><input type="checkbox" name="interest" value="Desain grafis" />
-                Desain grafis</label
-              ><label
-                ><input
-                  type="checkbox"
-                  name="interest"
-                  value="Penulisan berita"
-                />
-                Penulisan berita</label
-              ><label
-                ><input type="checkbox" name="interest" value="Media sosial" />
-                Pengelolaan media sosial</label
-              ><label
-                ><input
-                  type="checkbox"
-                  name="interest"
-                  value="Humas dan komunikasi"
-                />
-                Humas / komunikasi</label
-              ><label
-                ><input type="checkbox" name="interest" value="Konten dakwah" />
-                Konten dakwah</label
-              ><label
-                ><input type="checkbox" name="interest" value="Belum tahu" />
-                Belum tahu, ingin eksplorasi</label
-              >
-            </div>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Fotografi" /> <span>Fotografi</span><button type="button" class="pq-help-btn" data-interest-help="Fotografi" aria-label="Penjelasan Fotografi" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Videografi" /> <span>Videografi</span><button type="button" class="pq-help-btn" data-interest-help="Videografi" aria-label="Penjelasan Videografi" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Sinematografi" /> <span>Sinematografi</span><button type="button" class="pq-help-btn" data-interest-help="Sinematografi" aria-label="Penjelasan Sinematografi" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Editing video" /> <span>Editing video</span><button type="button" class="pq-help-btn" data-interest-help="Editing video" aria-label="Penjelasan Editing video" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Desain grafis" /> <span>Desain grafis</span><button type="button" class="pq-help-btn" data-interest-help="Desain grafis" aria-label="Penjelasan Desain grafis" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Penulisan berita" /> <span>Penulisan berita</span><button type="button" class="pq-help-btn" data-interest-help="Penulisan berita" aria-label="Penjelasan Penulisan berita" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Media sosial" /> <span>Pengelolaan media sosial</span><button type="button" class="pq-help-btn" data-interest-help="Media sosial" aria-label="Penjelasan Pengelolaan media sosial" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Humas dan komunikasi" /> <span>Humas / komunikasi</span><button type="button" class="pq-help-btn" data-interest-help="Humas dan komunikasi" aria-label="Penjelasan Humas / komunikasi" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Konten dakwah" /> <span>Konten dakwah</span><button type="button" class="pq-help-btn" data-interest-help="Konten dakwah" aria-label="Penjelasan Konten dakwah" title="Lihat penjelasan bidang">?</button></label>
+<label class="pq-interest-option"><input type="checkbox" name="interest" value="Belum tahu" /> <span>Belum tahu, ingin eksplorasi</span><button type="button" class="pq-help-btn" data-interest-help="Belum tahu" aria-label="Penjelasan Belum tahu, ingin eksplorasi" title="Lihat penjelasan bidang">?</button></label>
+</div>
           </fieldset>
           <fieldset>
             <legend>
@@ -1241,6 +1212,12 @@
         </footer>
       </div>
     </section>
+    <div class="pq-interest-help-overlay" id="pqInterestHelpModal" role="dialog" aria-modal="true" aria-labelledby="pqInterestHelpTitle" hidden>
+      <div class="pq-interest-help-card">
+        <div class="pq-interest-help-head"><div><span class="pq-interest-help-kicker">PENJELASAN BIDANG</span><h2 id="pqInterestHelpTitle">Bidang minat</h2></div><button type="button" id="pqInterestHelpClose" aria-label="Tutup penjelasan">×</button></div>
+        <p id="pqInterestHelpDescription"></p><button type="button" class="pq-interest-help-done" id="pqInterestHelpDone">Mengerti</button>
+      </div>
+    </div>
     <div class="pq-success-overlay" id="pqSuccessModal" role="dialog" aria-modal="true" aria-labelledby="pqSuccessTitle">
       <div class="pq-success-card">
         <div class="pq-success-icon">✓</div>
@@ -1250,6 +1227,19 @@
       </div>
     </div>
     <style>
+      .pq-interest-option{display:flex!important;align-items:center;gap:9px}
+      .pq-interest-option span{flex:1}
+      .pq-help-btn{flex:0 0 23px;width:23px;height:23px;padding:0;border:1px solid #b9c7d7;border-radius:50%;background:#fff;color:#24496e;font-weight:800;font-size:13px;line-height:21px;cursor:pointer}
+      .pq-help-btn:hover,.pq-help-btn:focus-visible{background:#09294b;color:#fff;border-color:#09294b;outline:2px solid #d3ad58;outline-offset:2px}
+      .pq-interest-help-overlay{position:fixed;inset:0;z-index:10001;background:rgba(5,20,39,.68);display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+      .pq-interest-help-overlay[hidden]{display:none}
+      .pq-interest-help-card{width:min(440px,100%);background:#fff;border-radius:18px;padding:23px;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:pqPop .2s ease-out}
+      .pq-interest-help-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid #e8edf2;padding-bottom:13px;margin-bottom:14px}
+      .pq-interest-help-kicker{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#a17a2d}
+      .pq-interest-help-head h2{margin:5px 0 0;color:#09294b;font-size:21px}
+      .pq-interest-help-head button{border:0;border-radius:9px;background:#f1f5f9;color:#334b65;font-size:23px;width:34px;height:34px;cursor:pointer}
+      .pq-interest-help-card p{color:#52647a;font-size:14px;line-height:1.75;margin:0}
+      .pq-interest-help-done{margin-top:20px;border:0;border-radius:10px;background:#09294b;color:#fff;padding:11px 20px;font-weight:700;cursor:pointer}
       .pq-success-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,20,39,.68);display:none;place-items:center;padding:20px;backdrop-filter:blur(5px)}
       .pq-success-overlay.show{display:grid}
       .pq-success-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:pqPop .25s ease-out}
@@ -3813,6 +3803,34 @@ Jadwal Tausiah tetap tidak berubah.`);
       }
       setInterval(updateCountdown, 1000);
       updateCountdown();
+
+      const interestHelpDescriptions = {
+        "Fotografi": "Bertugas mengambil foto atau melakukan pemotretan untuk memenuhi kebutuhan dokumentasi Tim Mahasiswa Media Kampus, seperti kegiatan akademik, acara kampus, profil, dan publikasi institusi.",
+        "Videografi": "Bertugas merekam video kegiatan dan aktivitas kampus, menyiapkan pengambilan gambar, merekam momen penting, serta mengumpulkan footage untuk kebutuhan konten dan dokumentasi.",
+        "Sinematografi": "Berfokus pada cara menyampaikan cerita melalui gambar bergerak. Membantu merancang visual video, komposisi gambar, pergerakan kamera, pencahayaan, dan suasana agar video lebih terarah dan sinematik.",
+        "Editing video": "Bertugas mengolah hasil rekaman menjadi video siap tayang, mulai dari memilih footage, menyusun alur, memotong klip, menambahkan audio dan teks, hingga penyelesaian akhir.",
+        "Desain grafis": "Bertugas membuat kebutuhan visual publikasi, seperti poster, flyer, carousel, banner, infografis, dan materi desain lain dengan mengikuti identitas visual STIT Al Wafi.",
+        "Penulisan berita": "Bertugas menyusun informasi kegiatan atau kabar kampus menjadi tulisan yang jelas dan terstruktur, termasuk mencari informasi, melakukan wawancara sederhana, memeriksa fakta, dan menulis naskah publikasi.",
+        "Media sosial": "Bertugas membantu pengelolaan akun media sosial, menyiapkan caption dan jadwal unggahan, mengunggah konten, memantau interaksi, serta menjaga komunikasi dan konsistensi informasi.",
+        "Humas dan komunikasi": "Bertugas membantu komunikasi dengan pihak internal maupun eksternal, menyampaikan informasi kegiatan, mendukung koordinasi publikasi, serta membangun hubungan baik dan citra positif institusi.",
+        "Konten dakwah": "Bertugas membantu merancang dan menyiapkan konten edukasi serta dakwah yang sesuai dengan nilai dan pedoman syar'i institusi, mulai dari mencari tema, menyusun naskah, hingga berkoordinasi dalam proses produksi.",
+        "Belum tahu": "Pilihan ini cocok jika kamu belum menentukan bidang yang diminati. Kamu tetap dapat mengisi kuesioner; tim dapat membantu mengenalkan beberapa bidang agar kamu bisa mengeksplorasi minat dan potensi terlebih dahulu."
+      };
+      const interestHelpModal = $("pqInterestHelpModal");
+      const closeInterestHelp = () => { if (interestHelpModal) interestHelpModal.hidden = true; };
+      document.querySelectorAll("[data-interest-help]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const key = button.dataset.interestHelp;
+          $("pqInterestHelpTitle").textContent = key === "Media sosial" ? "Pengelolaan media sosial" : key === "Belum tahu" ? "Belum tahu, ingin eksplorasi" : key;
+          $("pqInterestHelpDescription").textContent = interestHelpDescriptions[key] || "";
+          interestHelpModal.hidden = false;
+          $("pqInterestHelpClose").focus();
+        });
+      });
+      $("pqInterestHelpClose")?.addEventListener("click", closeInterestHelp);
+      $("pqInterestHelpDone")?.addEventListener("click", closeInterestHelp);
+      interestHelpModal?.addEventListener("click", (ev) => { if (ev.target === interestHelpModal) closeInterestHelp(); });
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeInterestHelp(); });
 
       // 7. Kuesioner publik minat dan potensi mahasiswa
       const publicQuestionnaireMode =
