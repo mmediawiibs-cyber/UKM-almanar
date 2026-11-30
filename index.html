@@ -905,6 +905,9 @@
           min-width: 550px;
         }
       }
+
+      .qadmin-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.qadmin-actions{display:flex;gap:8px;flex-wrap:wrap}.qadmin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0 20px}.qadmin-stat{background:#f8fafc;border:1px solid #e4eaf1;border-radius:13px;padding:16px}.qadmin-stat span{display:block;color:#718096;font-size:11px;font-weight:700}.qadmin-stat b{display:block;color:#09294b;font-size:27px;margin:5px 0}.qadmin-stat small{color:#718096;font-size:11px}.qadmin-panel{border:1px solid #e5eaf0;border-radius:14px;padding:16px;margin:15px 0;background:#fff}.qadmin-panel h3{margin:0 0 12px;color:#09294b;font-size:16px}.qadmin-sub{font-size:12px;color:#718096;margin:-5px 0 12px}.qadmin-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}.qadmin-filters input,.qadmin-filters select{min-width:0;width:100%;border:1px solid #dbe3ec;border-radius:9px;padding:11px;background:#fff;color:#20364e;font:inherit;font-size:12px}.qadmin-filter-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#718096;font-size:11px}.qadmin-clear{border:0;background:transparent;color:#9a7020;font-weight:800;cursor:pointer}.qadmin-interest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.qadmin-interest{border:1px solid #e4eaf1;background:#f8fafc;border-radius:10px;padding:12px;text-align:left;cursor:pointer;color:#263d56}.qadmin-interest.active{border-color:#c79d3a;background:#fff9e9}.qadmin-interest b{display:block;font-size:22px;color:#09294b}.qadmin-interest span{font-size:11px}.qadmin-table-wrap{overflow:auto}.qadmin-table{width:100%;border-collapse:collapse;min-width:900px;font-size:12px}.qadmin-table th{background:#f3f6fa;color:#53647a;text-align:left;padding:11px 9px;white-space:nowrap}.qadmin-table td{padding:10px 9px;border-bottom:1px solid #edf0f4;vertical-align:top}.qadmin-table small{display:block;color:#718096;margin-top:3px}.qadmin-chip{display:inline-block;background:#eef3f9;color:#344b68;border-radius:20px;padding:4px 7px;margin:2px;font-size:10px}.qadmin-detail-btn{border:1px solid #d9e2ec;background:#fff;border-radius:8px;padding:7px 10px;color:#09294b;font-weight:750;cursor:pointer}.qadmin-modal{position:fixed;inset:0;z-index:9999;background:#081a2dcc;display:grid;place-items:center;padding:18px}.qadmin-modal[hidden]{display:none}.qadmin-modal-card{width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0004}.qadmin-modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf0;padding-bottom:12px;margin-bottom:14px}.qadmin-modal-head h3{margin:0;color:#09294b}.qadmin-modal-head button{border:0;background:#f1f5f9;border-radius:8px;padding:8px 11px;cursor:pointer}.qadmin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qadmin-detail-item{background:#f8fafc;border-radius:9px;padding:12px}.qadmin-detail-item b{display:block;font-size:11px;color:#718096;margin-bottom:5px}.qadmin-detail-item div{font-size:13px;color:#20364e;white-space:pre-wrap;overflow-wrap:anywhere}.qadmin-empty{padding:22px;text-align:center;color:#718096;font-size:13px}@media(max-width:600px){.qadmin-detail-grid{grid-template-columns:1fr}.qadmin-heading{align-items:flex-start}}
+
     </style>
     <script>
       if (new URLSearchParams(location.search).get("page") === "kuesioner") {
@@ -1952,28 +1955,25 @@
 
         <div id="page-questionnaire-results" class="page-view">
           <div class="data-container">
-            <h2 style="color: var(--navy); margin-top: 0">
-              Analisis Kuesioner Minat Media
-            </h2>
-            <p style="color: var(--muted); font-size: 13px">
-              Ringkasan minat mahasiswa berdasarkan jawaban yang masuk.
-            </p>
-            <div
-              id="questionnaireSummary"
-              class="data-grid"
-              style="margin: 16px 0"
-            ></div>
-            <div
-              style="display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0"
-            >
-              <button class="primary-btn" onclick="loadQuestionnaireResults()">
-                Perbarui Data
-              </button>
-              <button class="primary-btn" onclick="exportQuestionnaireCSV()">
-                Ekspor CSV / Excel
-              </button>
+            <div class="qadmin-heading">
+              <div><h2 style="color:var(--navy);margin:0">Analisis Kuesioner Minat Media</h2>
+              <p style="color:var(--muted);font-size:13px;margin:6px 0 0">Dashboard respons Student Media Team STIT Al Wafi.</p></div>
+              <div class="qadmin-actions"><button class="primary-btn" onclick="loadQuestionnaireResults()">↻ Perbarui Data</button><button class="primary-btn" onclick="exportQuestionnaireCSV()">Ekspor CSV / Excel</button></div>
             </div>
-            <div id="questionnaireBreakdown" style="overflow: auto"></div>
+            <div id="questionnaireSummary" class="qadmin-stats"></div>
+            <section class="qadmin-panel"><h3>Filter respons mahasiswa</h3>
+              <div class="qadmin-filters">
+                <input id="qfSearch" type="search" placeholder="Cari nama atau NIM..." oninput="renderQuestionnaireDashboard()">
+                <select id="qfStudy" onchange="renderQuestionnaireDashboard()"><option value="">Semua status perkuliahan</option><option>Mahasiswa Offline</option><option>Mahasiswa Online-Offline</option></select>
+                <select id="qfIntent" onchange="renderQuestionnaireDashboard()"><option value="">Semua tingkat kesediaan</option><option>Sangat berminat</option><option>Berminat</option><option>Masih mempertimbangkan</option><option>Kurang berminat</option><option>Tidak berminat saat ini</option></select>
+                <select id="qfInterest" onchange="renderQuestionnaireDashboard()"><option value="">Semua bidang minat</option></select>
+                <select id="qfGroup" onchange="renderQuestionnaireDashboard()"><option value="">Ikhwan & Akhwat</option><option value="ikhwan">Ikhwan</option><option value="akhwat">Akhwat</option></select>
+              </div>
+              <div class="qadmin-filter-foot"><span id="qfResultCount">0 mahasiswa</span><button type="button" class="qadmin-clear" onclick="resetQuestionnaireFilters()">Reset filter</button></div>
+            </section>
+            <section class="qadmin-panel"><h3>Pemetaan bidang minat</h3><p class="qadmin-sub">Jumlah mahasiswa yang memilih setiap bidang. Klik nama bidang untuk memfilter daftar.</p><div id="questionnaireInterestMap" class="qadmin-interest-grid"></div></section>
+            <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Detail</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
+            <div id="questionnaireDetailModal" class="qadmin-modal" hidden><div class="qadmin-modal-card" role="dialog" aria-modal="true" aria-labelledby="qDetailTitle"><div class="qadmin-modal-head"><h3 id="qDetailTitle">Detail Jawaban Mahasiswa</h3><button type="button" onclick="closeQuestionnaireDetail()" aria-label="Tutup">✕</button></div><div id="questionnaireDetailBody"></div></div></div>
           </div>
         </div>
       </main>
@@ -3888,106 +3888,74 @@ Jadwal Tausiah tetap tidak berubah.`);
         });
       }
       let questionnaireRows = [];
+      let activeInterestFilter = "";
+      const qEscape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const qArray = (v) => Array.isArray(v) ? v : (v ? [v] : []);
+      const qGroupLabel = (v) => String(v || "").toLowerCase() === "akhwat" ? "Akhwat" : String(v || "").toLowerCase() === "ikhwan" ? "Ikhwan" : (v || "—");
+      const qInterestOptions = ["Fotografi","Videografi","Sinematografi","Editing video","Desain grafis","Penulisan berita","Media sosial","Humas / komunikasi","Konten dakwah","Belum tahu"];
       window.loadQuestionnaireResults = async () => {
-        if (!isSuperAdmin) {
-          alert("Hanya Super Admin yang dapat melihat hasil kuesioner.");
-          return;
-        }
+        if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat melihat hasil kuesioner."); return; }
         const box = $("questionnaireSummary");
-        const detail = $("questionnaireBreakdown");
-        if (box) box.textContent = "Memuat data...";
+        if (box) box.innerHTML = '<div class="qadmin-empty">Memuat data kuesioner...</div>';
         try {
-          const snap = await getDocs(
-            collection(window.db, "kuesioner_minat_media"),
-          );
-          questionnaireRows = snap.docs.map((d) => d.data());
-          const total = questionnaireRows.length;
-          const count = (v) =>
-            questionnaireRows.filter((r) => r.joinIntent === v).length;
-          const positive = count("Sangat berminat") + count("Berminat");
-          const pct = total ? Math.round((positive / total) * 100) : 0;
-          box.innerHTML = `<div class="pq-stat"><b>${total}</b><span>Total respons</span></div><div class="pq-stat"><b>${pct}%</b><span>Berminat / sangat berminat</span></div><div class="pq-stat"><b>${count("Masih mempertimbangkan")}</b><span>Masih mempertimbangkan</span></div>`;
-          const categories = [
-            "Sangat berminat",
-            "Berminat",
-            "Masih mempertimbangkan",
-            "Kurang berminat",
-            "Tidak berminat saat ini",
-          ];
-          const interests = {};
-          questionnaireRows.forEach((r) =>
-            (r.interests || []).forEach(
-              (v) => (interests[v] = (interests[v] || 0) + 1),
-            ),
-          );
-          detail.innerHTML = `<h3>Distribusi keinginan bergabung</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Kategori</th><th style="text-align:right;padding:9px;border-bottom:1px solid #ddd">Jumlah</th><th style="text-align:right;padding:9px;border-bottom:1px solid #ddd">Persentase</th></tr></thead><tbody>${categories
-            .map((c) => {
-              let n = count(c);
-              return `<tr><td style="padding:9px;border-bottom:1px solid #eee">${c}</td><td style="text-align:right;padding:9px;border-bottom:1px solid #eee">${n}</td><td style="text-align:right;padding:9px;border-bottom:1px solid #eee">${total ? ((n / total) * 100).toFixed(1) : "0.0"}%</td></tr>`;
-            })
-            .join(
-              "",
-            )}</tbody></table><h3>Bidang yang diminati</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><tbody>${
-            Object.entries(interests)
-              .sort((a, b) => b[1] - a[1])
-              .map(
-                ([k, v]) =>
-                  `<tr><td style="padding:8px;border-bottom:1px solid #eee">${k}</td><td style="text-align:right;padding:8px;border-bottom:1px solid #eee">${v} mahasiswa</td></tr>`,
-              )
-              .join("") || "<tr><td>Belum ada data.</td></tr>"
-          }</tbody></table>`;
+          const snap = await getDocs(collection(window.db, "kuesioner_minat_media"));
+          questionnaireRows = snap.docs.map((d) => ({...d.data(), nim: d.data().nim || d.id}));
+          const interestSelect = $("qfInterest");
+          if (interestSelect) {
+            const selected = interestSelect.value;
+            interestSelect.innerHTML = '<option value="">Semua bidang minat</option>' + qInterestOptions.map(v => `<option value="${qEscape(v)}">${qEscape(v)}</option>`).join("");
+            interestSelect.value = selected;
+          }
+          renderQuestionnaireDashboard();
         } catch (err) {
           console.error(err);
-          box.textContent = "Gagal memuat hasil. Periksa Firestore Rules.";
+          if (box) box.innerHTML = '<div class="qadmin-empty">Gagal memuat data. Periksa koneksi dan Firestore Rules.</div>';
         }
       };
+      window.renderQuestionnaireDashboard = () => {
+        const rows = questionnaireRows;
+        const total = rows.length;
+        const willing = rows.filter(r => ["Sangat berminat","Berminat"].includes(r.joinIntent)).length;
+        const offline = rows.filter(r => r.studyMode === "Mahasiswa Offline").length;
+        const onlineOffline = rows.filter(r => r.studyMode === "Mahasiswa Online-Offline").length;
+        const stat = (label,value,sub="") => `<div class="qadmin-stat"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
+        $("questionnaireSummary").innerHTML = stat("Total mahasiswa mengisi",total,"Respons tersimpan di Firestore") + stat("Berminat bergabung",willing,total ? `${(willing/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Offline",offline,total ? `${(offline/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Online-Offline",onlineOffline,total ? `${(onlineOffline/total*100).toFixed(1)}% dari seluruh respons` : "0%");
+        const counts = {};
+        rows.forEach(r => qArray(r.interests).forEach(v => counts[v]=(counts[v]||0)+1));
+        $("questionnaireInterestMap").innerHTML = qInterestOptions.map(v => `<button type="button" class="qadmin-interest ${activeInterestFilter===v?'active':''}" onclick="setQuestionnaireInterest('${qEscape(v)}')"><b>${counts[v]||0}</b><span>${qEscape(v)}</span></button>`).join("");
+        const search = ($("qfSearch")?.value || "").trim().toLowerCase();
+        const study = $("qfStudy")?.value || "";
+        const intent = $("qfIntent")?.value || "";
+        const interest = activeInterestFilter || $("qfInterest")?.value || "";
+        const group = $("qfGroup")?.value || "";
+        const filtered = rows.filter(r => {
+          const hay = `${r.name||""} ${r.nim||""}`.toLowerCase();
+          return (!search || hay.includes(search)) && (!study || r.studyMode===study) && (!intent || r.joinIntent===intent) && (!interest || qArray(r.interests).includes(interest)) && (!group || String(r.group||"").toLowerCase()===group);
+        }).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"id"));
+        $("qfResultCount").textContent = `${filtered.length} dari ${total} mahasiswa`;
+        $("questionnaireStudentRows").innerHTML = filtered.length ? filtered.map((r,i) => `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td><button class="qadmin-detail-btn" onclick="showQuestionnaireDetail(${rows.indexOf(r)})">Detail</button></td></tr>`).join("") : '<tr><td colspan="8" class="qadmin-empty">Tidak ada respons yang sesuai dengan filter.</td></tr>';
+      };
+      window.setQuestionnaireInterest = (value) => { activeInterestFilter = activeInterestFilter===value ? "" : value; if ($("qfInterest")) $("qfInterest").value=""; renderQuestionnaireDashboard(); };
+      window.resetQuestionnaireFilters = () => { ["qfSearch","qfStudy","qfIntent","qfInterest","qfGroup"].forEach(id=>{if($(id)) $(id).value="";}); activeInterestFilter=""; renderQuestionnaireDashboard(); };
+      window.showQuestionnaireDetail = (index) => {
+        const r = questionnaireRows[index]; if (!r) return;
+        const fields = [["Nama",r.name],["NIM",r.nim],["Kelompok",qGroupLabel(r.group)],["Status perkuliahan",r.studyMode],["Aktivitas",qArray(r.activities).join(", ")],["Ketersediaan waktu",r.availability],["Kesediaan bergabung",r.joinIntent],["Bidang minat",qArray(r.interests).join(", ")],["Platform media sosial",qArray(r.platforms).join(", ")],["Pengalaman",r.experience],["Keterampilan",qArray(r.skills).join(", ")],["Tujuan belajar",r.learningGoal],["Motivasi",r.motivation],["Waktu pengisian",r.submittedAt]];
+        $("qDetailTitle").textContent = `Detail: ${r.name || r.nim || "Mahasiswa"}`;
+        $("questionnaireDetailBody").innerHTML = '<div class="qadmin-detail-grid">'+fields.map(([k,v])=>`<div class="qadmin-detail-item"><b>${qEscape(k)}</b><div>${qEscape(Array.isArray(v)?v.join(", "):v||"—")}</div></div>`).join("")+'</div>';
+        $("questionnaireDetailModal").hidden=false;
+      };
+      window.closeQuestionnaireDetail = () => { $("questionnaireDetailModal").hidden=true; };
       window.exportQuestionnaireCSV = () => {
-        if (!isSuperAdmin) {
-          alert("Hanya Super Admin yang dapat mengekspor hasil.");
-          return;
-        }
-        if (!questionnaireRows.length) {
-          alert(
-            "Belum ada data untuk diekspor. Klik Perbarui Data terlebih dahulu.",
-          );
-          return;
-        }
-        const cols = [
-          "nim",
-          "name",
-          "group",
-          "joinIntent",
-          "interests",
-          "experience",
-          "skills",
-          "availability",
-          "activities",
-          "platforms",
-          "learningGoal",
-          "motivation",
-          "submittedAt",
-        ];
-        const esc = (v) =>
-          '"' +
-          String(Array.isArray(v) ? v.join("; ") : (v ?? "")).replace(
-            /"/g,
-            '""',
-          ) +
-          '"';
-        const csv = [
-          cols.join(","),
-          ...questionnaireRows.map((r) => cols.map((c) => esc(r[c])).join(",")),
-        ].join("\r\n");
-        const blob = new Blob(["\ufeff" + csv], {
-          type: "text/csv;charset=utf-8;",
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "hasil-kuesioner-minat-media.csv";
-        a.click();
-        URL.revokeObjectURL(url);
+        if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat mengekspor hasil."); return; }
+        if (!questionnaireRows.length) { alert("Belum ada data untuk diekspor. Klik Perbarui Data terlebih dahulu."); return; }
+        const cols = ["nim","name","group","studyMode","activities","availability","joinIntent","interests","platforms","experience","skills","learningGoal","motivation","submittedAt"];
+        const esc = v => '"'+String(Array.isArray(v)?v.join("; "):(v??"")).replace(/"/g,'""')+'"';
+        const csv = [cols.join(","),...questionnaireRows.map(r=>cols.map(c=>esc(r[c])).join(","))].join("\r\n");
+        const blob = new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
+        const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="hasil-kuesioner-minat-media.csv"; a.click(); URL.revokeObjectURL(url);
       };
+      $("questionnaireDetailModal")?.addEventListener("click", ev => { if(ev.target.id==="questionnaireDetailModal") closeQuestionnaireDetail(); });
+
 
       // CEK OTOMATIS SAAT HALAMAN DIMUAT (REFRESH)
       const savedSession = localStorage.getItem("manar_session");
