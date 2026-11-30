@@ -394,7 +394,42 @@
 
       .pq-hint.error{color:#b42332!important}
       .pq-hint.success{color:#16845b!important}
-    </style>
+    
+      .pq-admin-secondary,.pq-admin-exit{border:1px solid #dbe3ec;border-radius:9px;background:#fff;color:#183957;padding:10px 13px;font-weight:750;font-size:12px;cursor:pointer}
+      .pq-admin-exit{background:#fff1f2;color:#b42332;border-color:#fecdd3}
+      .pq-admin-dashboard{margin:18px 0;padding:20px;background:#f8fafc;border:1px solid #e3eaf1;border-radius:17px}
+      .pq-admin-dashboard[hidden],.qadmin-modal[hidden]{display:none!important}
+      .pq-admin-dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:15px}
+      .pq-admin-dashboard-head h2{margin:5px 0;color:#09294b;font-size:24px}
+      .pq-admin-dashboard-head p{margin:0;color:#718096;font-size:12px}
+      .pq-admin-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+      .pq-admin-message{font-size:12px;color:#718096;margin:8px 0}
+      .pq-admin-kicker{font-size:10px;letter-spacing:1.4px;font-weight:850;color:#a17a2d}
+      .qadmin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+      .qadmin-stat{background:#fff;border:1px solid #e4eaf1;border-radius:12px;padding:14px}
+      .qadmin-stat span{display:block;color:#718096;font-size:11px;font-weight:700}
+      .qadmin-stat b{display:block;color:#09294b;font-size:26px;margin:5px 0}
+      .qadmin-stat small{color:#718096;font-size:10px}
+      .qadmin-panel{border:1px solid #e5eaf0;border-radius:13px;padding:14px;margin:12px 0;background:#fff}
+      .qadmin-panel h3{margin:0 0 10px;color:#09294b;font-size:15px}
+      .qadmin-sub{font-size:12px;color:#718096;margin:-4px 0 12px}
+      .qadmin-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}
+      .qadmin-filters input,.qadmin-filters select{min-width:0;width:100%;border:1px solid #dbe3ec;border-radius:9px;padding:10px;background:#fff;color:#20364e;font:inherit;font-size:12px}
+      .qadmin-filter-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#718096;font-size:11px}
+      .qadmin-clear{border:0;background:transparent;color:#9a7020;font-weight:800;cursor:pointer}
+      .qadmin-interest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+      .qadmin-interest{border:1px solid #e4eaf1;background:#f8fafc;border-radius:10px;padding:10px;text-align:left;cursor:pointer;color:#263d56}
+      .qadmin-interest.active{border-color:#c79d3a;background:#fff9e9}
+      .qadmin-interest b{display:block;font-size:21px;color:#09294b}.qadmin-interest span{font-size:11px}
+      .qadmin-table-wrap{overflow:auto}.qadmin-table{width:100%;border-collapse:collapse;min-width:850px;font-size:11px}
+      .qadmin-table th{background:#f3f6fa;color:#53647a;text-align:left;padding:10px 8px;white-space:nowrap}.qadmin-table td{padding:9px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}.qadmin-table small{display:block;color:#718096;margin-top:3px}
+      .qadmin-chip{display:inline-block;background:#eef3f9;color:#344b68;border-radius:20px;padding:4px 7px;margin:2px;font-size:10px}
+      .qadmin-detail-btn{border:1px solid #d9e2ec;background:#fff;border-radius:8px;padding:7px 9px;color:#09294b;font-weight:750;cursor:pointer;font-size:11px}
+      .qadmin-modal{position:fixed;inset:0;z-index:10030;background:#081a2dcc;display:grid;place-items:center;padding:18px}.qadmin-modal-card{width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0004}
+      .qadmin-modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf0;padding-bottom:12px;margin-bottom:14px}.qadmin-modal-head h3{margin:0;color:#09294b}.qadmin-modal-head button{border:0;background:#f1f5f9;border-radius:8px;padding:8px 11px;cursor:pointer}
+      .qadmin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qadmin-detail-item{background:#f8fafc;border-radius:9px;padding:11px}.qadmin-detail-item b{display:block;font-size:10px;color:#718096;margin-bottom:5px}.qadmin-detail-item div{font-size:12px;color:#20364e;white-space:pre-wrap;overflow-wrap:anywhere}.qadmin-empty{padding:22px;text-align:center;color:#718096;font-size:12px}
+      @media(max-width:600px){.pq-admin-dashboard{padding:13px}.pq-admin-dashboard-head h2{font-size:20px}.pq-admin-head-actions{width:100%}.pq-admin-head-actions button{flex:1}.qadmin-detail-grid{grid-template-columns:1fr}}
+</style>
 </head><body>
 <section id="publicQuestionnaire" aria-label="Kuesioner Minat Media">
       <div class="pq-shell">
@@ -417,7 +452,7 @@
             kesiapan mahasiswa untuk berkontribusi dalam kegiatan media kampus.
           </p>
         </div>
-        <form id="mediaQuestionnaireForm" class="pq-card">
+<form id="mediaQuestionnaireForm" class="pq-card">
           <div class="pq-section">
             <span>01</span>
             <div>
@@ -743,6 +778,36 @@
           </button>
           <p id="pqMessage" class="pq-hint" role="status"></p>
         </form>
+        <section id="pqAdminDashboard" class="pq-admin-dashboard" hidden aria-label="Dashboard hasil kuesioner">
+          <div class="pq-admin-dashboard-head">
+            <div>
+              <span class="pq-admin-kicker">AREA SUPER ADMIN</span>
+              <h2>Hasil Kuesioner Minat Media</h2>
+              <p>Data respons dari mahasiswa yang tersimpan di Firebase Al-Manar.</p>
+            </div>
+            <div class="pq-admin-head-actions">
+              <button type="button" id="pqAdminRefresh" class="pq-admin-secondary">↻ Perbarui</button>
+              <button type="button" id="pqAdminExport" class="pq-admin-secondary">Ekspor CSV</button>
+              <button type="button" id="pqAdminExit" class="pq-admin-exit">Keluar</button>
+            </div>
+          </div>
+          <div id="pqAdminMessage" class="pq-admin-message" role="status"></div>
+          <div id="questionnaireSummary" class="qadmin-stats"></div>
+          <section class="qadmin-panel">
+            <h3>Filter respons mahasiswa</h3>
+            <div class="qadmin-filters">
+              <input id="qfSearch" type="search" placeholder="Cari nama atau NIM...">
+              <select id="qfStudy"><option value="">Semua status perkuliahan</option><option>Mahasiswa Offline</option><option>Mahasiswa Online-Offline</option></select>
+              <select id="qfIntent"><option value="">Semua tingkat kesediaan</option><option>Sangat berminat</option><option>Berminat</option><option>Masih mempertimbangkan</option><option>Kurang berminat</option><option>Tidak berminat saat ini</option></select>
+              <select id="qfInterest"><option value="">Semua bidang minat</option></select>
+              <select id="qfGroup"><option value="">Ikhwan & Akhwat</option><option value="ikhwan">Ikhwan</option><option value="akhwat">Akhwat</option></select>
+            </div>
+            <div class="qadmin-filter-foot"><span id="qfResultCount">0 mahasiswa</span><button type="button" class="qadmin-clear" id="pqResetFilters">Reset filter</button></div>
+          </section>
+          <section class="qadmin-panel"><h3>Pemetaan bidang minat</h3><p class="qadmin-sub">Jumlah mahasiswa yang memilih setiap bidang. Klik bidang untuk memfilter daftar.</p><div id="questionnaireInterestMap" class="qadmin-interest-grid"></div></section>
+          <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
+          <div id="questionnaireDetailModal" class="qadmin-modal" hidden><div class="qadmin-modal-card" role="dialog" aria-modal="true" aria-labelledby="qDetailTitle"><div class="qadmin-modal-head"><h3 id="qDetailTitle">Detail Jawaban Mahasiswa</h3><button type="button" id="pqDetailClose" aria-label="Tutup">✕</button></div><div id="questionnaireDetailBody"></div></div></div>
+        </section>
         <footer class="pq-footer">
           STIT Al Wafi Bogor · Pemetaan Minat & Potensi Mahasiswa
         </footer>
@@ -768,8 +833,9 @@
   <button type="button" id="pqSuccessClose">Selesai</button></div>
 </div>
 <script type="module">
+import { students, nims } from "./student-data.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 const firebaseConfig = {
  apiKey: "AIzaSyDRm_Q4ECqxfFeEzkkfhSunImp36jRrus4",
  authDomain: "ukm-almanar.firebaseapp.com",
@@ -779,99 +845,7 @@ const firebaseConfig = {
  appId: "1:943949560633:web:6eee3e2373508d8a44c6e8"
 };
 const db = getFirestore(initializeApp(firebaseConfig));
-      const students = {
-        ikhwan: [
-          "ABDUL QOWI FAWWAZ AL-ATSARI",
-          "ABDULLAH IBNUL MUBARAK",
-          "AFIF AHMAD MUFLIH EL HASSAN",
-          "AHMAD HASSAAN SUGITAHARI",
-          "AHMAD ZAID ABDUR ROUF",
-          "DRASTHYA RAFA ADHITIAWAN",
-          "MUHAMMAD CAESAR ALMAYDA WIRA",
-          "MUHAMMAD ERSADY RIVAI",
-          "MUHAMMAD LUTFIR AMIN RAHMAN",
-          "WINARNOKO",
-          "FERDINAN FAWWAZ IMANULLAH",
-          "FARRELINO ACHMAD DARIEF",
-          "RAFIF MUAFA ADDARUQUTHNI",
-          "IHSAN AL MUNIR BL",
-          "MUHAMMAD IZZARDA IZHARULHAQ",
-          "MUHAMMAD IRSYAD",
-          "MUHAMMAD AFFAN",
-          "IQBAL ABDUL GHANI",
-          "SAEPUL MUNAWAR RIZAL",
-          "MUHAMMAD FADHIL IZZAZ DZAKIRAH",
-        ],
-        akhwat: [
-          "BALQIS ZERLINDA CIPUTRI",
-          "INDAH PURNAMA SARI",
-          "KHONSA' ABDURROCHMAN",
-          "MIFTAH NUR AZIZAH",
-          "MUDRIKAH ZAIN",
-          "MUTHIA NABILA HUSNA",
-          "OCTAVIA ZULKARNAEN",
-          "RAYYA RIFKAH FALIHAH",
-          "SITI NAMIRA UQBA HASANAH",
-          "ALYA LUTFIA MUMTAZ",
-          "ANNISA UL KARIMAH",
-          "MUFIDAH",
-          "NADZMINA AL KHALIFI HUMAIRA",
-          "HALIZA SOFIE AMALIA",
-          "TALITA HASNA AZIZAH SALSABILA",
-          "SHAFA KHALIDA",
-          "SYAHIDAH RABIYATUN NISA",
-          "LIA APRIYANI",
-          "AISYAH",
-          "YULI EKA OKTAFIANI",
-        ],
-      };
-      const nims = {
-        ikhwan: [
-          "252130101001",
-          "252130101002",
-          "252130101003",
-          "252130101004",
-          "252130101005",
-          "252130101013",
-          "252130101026",
-          "252130101027",
-          "252130101029",
-          "252130101038",
-          "252130101048",
-          "252130101057",
-          "26213010203",
-          "26213010204",
-          "26213010202",
-          "26213010207",
-          "26213010216",
-          "26213010212",
-          "26213010215",
-          "26213010213",
-        ],
-        akhwat: [
-          "252130101011",
-          "252130101016",
-          "252130101021",
-          "252130101023",
-          "252130101024",
-          "252130101031",
-          "252130101035",
-          "252130101036",
-          "252130101037",
-          "252130101043",
-          "252130101047",
-          "252130101050",
-          "252130101060",
-          "26213010216",
-          "26213010211",
-          "26213010205",
-          "26213010206",
-          "26213010209",
-          "26213010208",
-          "26213010217",
-        ],
-      };
-const $ = id => document.getElementById(id);
+      const $ = id => document.getElementById(id);
 
 // Penjelasan bidang: event handler dipasang pada halaman kuesioner mandiri.
 const interestHelpDescriptions = {
@@ -939,13 +913,158 @@ $("mediaQuestionnaireForm").addEventListener("submit",async ev=>{
  const payload={nim:identity.nim,group:identity.group,name:identity.name,studyMode:fd.get("studyMode"),activities:selected("activity"),platforms:selected("platform"),availability:fd.get("availability"),interests:selected("interest"),joinIntent:fd.get("joinIntent"),experience:fd.get("experience"),skills:selected("skills"),learningGoal:String(fd.get("learningGoal")||"").trim(),motivation:String(fd.get("motivation")||"").trim(),submittedAt:new Date().toISOString(),formVersion:3};
  btn.disabled=true;btn.textContent="Mengirim...";msg.textContent="Sedang menyimpan jawaban...";
  try{
-  const ref=doc(db,"kuesioner_minat_media",identity.nim), prior=await getDoc(ref);
-  if(prior.exists()){msg.textContent="Kuesioner dengan NIM ini sudah pernah dikirim. Jika perlu revisi, hubungi admin.";msg.classList.add("error");return;}
+  // Simpan sebagai dokumen baru. Firestore Rules harus membatasi koleksi ini
+  // agar publik hanya boleh membuat dokumen, bukan membaca/mengubah/menghapus.
+  const ref=doc(db,"kuesioner_minat_media",identity.nim);
   await setDoc(ref,payload);
   form.reset();$("pqName").value="";$("pqIdentityStatus").textContent="Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa.";$("pqIdentityStatus").style.color="#7b8797";
   msg.textContent="Jawaban berhasil disimpan.";msg.classList.add("success");
   $("pqSuccessModal").classList.add("show");$("pqSuccessClose").focus();
- }catch(err){console.error(err);msg.textContent="Jawaban belum berhasil disimpan. Periksa koneksi atau hubungi admin.";msg.classList.add("error");}
+ }catch(err){console.error(err);
+  msg.textContent = err?.code === "permission-denied"
+    ? "NIM ini mungkin sudah pernah mengisi, atau izin penyimpanan belum sesuai. Bila merasa belum mengisi, hubungi admin."
+    : "Jawaban belum berhasil disimpan. Periksa koneksi atau hubungi admin.";
+  msg.classList.add("error");
+ }
  finally{btn.disabled=false;btn.textContent="Kirim Kuesioner";}
 });
+
+
+// ========================
+// AREA SUPER ADMIN KUESIONER
+// ========================
+let questionnaireRows = [];
+let activeInterestFilter = "";
+const qInterestOptions = ["Fotografi","Videografi","Sinematografi","Editing video","Desain grafis","Penulisan berita","Media sosial","Humas / komunikasi","Konten dakwah","Belum tahu"];
+const qEscape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const qArray = (value) => Array.isArray(value) ? value : (value ? [value] : []);
+const qGroupLabel = (value) => String(value || "").toLowerCase() === "akhwat" ? "Akhwat" : String(value || "").toLowerCase() === "ikhwan" ? "Ikhwan" : (value || "—");
+
+// Akses admin memakai sesi login Super Admin dari index Jadwal Imam & Muadzin.
+function hasAlmanarSuperAdminSession() {
+  try {
+    const session = JSON.parse(localStorage.getItem("manar_session") || "null");
+    return !!session && session.role === "admin" && session.isSuperAdmin === true && ["ikhwan", "akhwat"].includes(session.group);
+  } catch (error) {
+    console.warn("Sesi Al-Manar tidak dapat dibaca:", error);
+    return false;
+  }
+}
+
+const isAdminResultsRoute = new URLSearchParams(location.search).get("mode") === "admin";
+const publicForm = $("mediaQuestionnaireForm");
+const adminDashboard = $("pqAdminDashboard");
+if (isAdminResultsRoute) {
+  if (!hasAlmanarSuperAdminSession()) {
+    location.replace("kuesioner.html");
+  } else {
+    document.title = "Hasil Kuesioner — Super Admin | STIT Al Wafi";
+    document.querySelector(".pq-hero")?.setAttribute("hidden", "");
+    publicForm.hidden = true;
+    adminDashboard.hidden = false;
+    const brand = document.querySelector(".pq-brand");
+    if (brand) {
+      const back = document.createElement("a");
+      back.href = "index.html";
+      back.textContent = "← Kembali ke Jadwal Imam & Muadzin";
+      back.style.cssText = "display:inline-block;margin:0 0 14px;color:#173f68;font-weight:700;font-size:12px;text-decoration:none";
+      brand.insertAdjacentElement("afterend", back);
+    }
+    loadQuestionnaireResults();
+  }
+}
+
+// Jika Super Admin logout dari index pada tab lain, mode hasil ikut ditutup.
+window.addEventListener("storage", (event) => {
+  if (isAdminResultsRoute && event.key === "manar_session" && !hasAlmanarSuperAdminSession()) location.replace("kuesioner.html");
+});
+
+async function loadQuestionnaireResults() {
+  const box = $("questionnaireSummary");
+  box.innerHTML = '<div class="qadmin-empty">Memuat data kuesioner...</div>';
+  $("pqAdminMessage").textContent = "Mengambil respons dari database Al-Manar...";
+  try {
+    if (!hasAlmanarSuperAdminSession()) throw new Error("Sesi Super Admin tidak ditemukan. Silakan masuk kembali melalui index Al-Manar.");
+    const snap = await getDocs(collection(db, "kuesioner_minat_media"));
+    questionnaireRows = snap.docs.map(d => ({ ...d.data(), _docId: d.id, nim: d.data().nim || d.id }));
+    const interestSelect = $("qfInterest");
+    const previous = interestSelect.value;
+    interestSelect.innerHTML = '<option value="">Semua bidang minat</option>' + qInterestOptions.map(v => `<option value="${qEscape(v)}">${qEscape(v)}</option>`).join("");
+    interestSelect.value = previous;
+    renderQuestionnaireDashboard();
+    $("pqAdminMessage").textContent = `${questionnaireRows.length} respons berhasil dimuat.`;
+  } catch (err) {
+    console.error(err);
+    box.innerHTML = `<div class="qadmin-empty">${qEscape(err.message)}<br>Periksa Firestore Rules untuk koleksi kuesioner_minat_media.</div>`;
+    $("pqAdminMessage").textContent = "Data belum dapat dimuat.";
+  }
+}
+
+function renderQuestionnaireDashboard() {
+  const rows = questionnaireRows;
+  const total = rows.length;
+  const willing = rows.filter(r => ["Sangat berminat", "Berminat"].includes(r.joinIntent)).length;
+  const offline = rows.filter(r => r.studyMode === "Mahasiswa Offline").length;
+  const onlineOffline = rows.filter(r => r.studyMode === "Mahasiswa Online-Offline").length;
+  const stat = (label, value, sub = "") => `<div class="qadmin-stat"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
+  $("questionnaireSummary").innerHTML = stat("Total respons", total, "Data tersimpan di Firebase Al-Manar") + stat("Berminat bergabung", willing, total ? `${(willing/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Offline", offline, total ? `${(offline/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Online-Offline", onlineOffline, total ? `${(onlineOffline/total*100).toFixed(1)}% dari seluruh respons` : "0%");
+  const counts = {}; rows.forEach(r => qArray(r.interests).forEach(v => counts[v] = (counts[v] || 0) + 1));
+  $("questionnaireInterestMap").innerHTML = qInterestOptions.map(v => `<button type="button" class="qadmin-interest ${activeInterestFilter===v?'active':''}" data-interest-filter="${qEscape(v)}"><b>${counts[v]||0}</b><span>${qEscape(v)}</span></button>`).join("");
+  const search = ($("qfSearch").value || "").trim().toLowerCase();
+  const study = $("qfStudy").value; const intent = $("qfIntent").value;
+  const interest = activeInterestFilter || $("qfInterest").value; const group = $("qfGroup").value;
+  const filtered = rows.filter(r => {
+    const hay = `${r.name||""} ${r.nim||""}`.toLowerCase();
+    return (!search || hay.includes(search)) && (!study || r.studyMode === study) && (!intent || r.joinIntent === intent) && (!interest || qArray(r.interests).includes(interest)) && (!group || String(r.group||"").toLowerCase() === group);
+  }).sort((a,b) => String(a.name||"").localeCompare(String(b.name||""), "id"));
+  $("qfResultCount").textContent = `${filtered.length} dari ${total} respons`;
+  $("questionnaireStudentRows").innerHTML = filtered.length ? filtered.map(r => {
+    const index = rows.indexOf(r); const docId = r._docId || r.nim;
+    return `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||docId||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td><button class="qadmin-detail-btn" data-detail-index="${index}">Detail</button></td><td><button class="qadmin-detail-btn" data-delete-index="${index}" style="background:#fff1f2;color:#b42332;border-color:#fecdd3">Hapus</button></td></tr>`;
+  }).join("") : '<tr><td colspan="9" class="qadmin-empty">Belum ada respons atau tidak ada data yang sesuai dengan filter.</td></tr>';
+}
+
+$("pqAdminRefresh").addEventListener("click", loadQuestionnaireResults);
+["qfSearch", "qfStudy", "qfIntent", "qfInterest", "qfGroup"].forEach(id => $(id).addEventListener(id === "qfSearch" ? "input" : "change", renderQuestionnaireDashboard));
+$("pqResetFilters").addEventListener("click", () => { ["qfSearch","qfStudy","qfIntent","qfInterest","qfGroup"].forEach(id => $(id).value = ""); activeInterestFilter = ""; renderQuestionnaireDashboard(); });
+$("questionnaireInterestMap").addEventListener("click", (event) => { const button = event.target.closest("[data-interest-filter]"); if (!button) return; const value = button.dataset.interestFilter; activeInterestFilter = activeInterestFilter === value ? "" : value; $("qfInterest").value = ""; renderQuestionnaireDashboard(); });
+$("questionnaireStudentRows").addEventListener("click", async (event) => {
+  const detail = event.target.closest("[data-detail-index]");
+  const del = event.target.closest("[data-delete-index]");
+  if (detail) showQuestionnaireDetail(Number(detail.dataset.detailIndex));
+  if (del) await deleteQuestionnaireResponse(Number(del.dataset.deleteIndex));
+});
+function showQuestionnaireDetail(index) {
+  const row = questionnaireRows[index]; if (!row) return;
+  const fields = [["Nama",row.name],["NIM",row.nim],["Kelompok",qGroupLabel(row.group)],["Status perkuliahan",row.studyMode],["Aktivitas",qArray(row.activities).join(", ")],["Platform media sosial",qArray(row.platforms).join(", ")],["Ketersediaan waktu",row.availability],["Kesediaan bergabung",row.joinIntent],["Bidang minat",qArray(row.interests).join(", ")],["Pengalaman",row.experience],["Keterampilan",qArray(row.skills).join(", ")],["Tujuan belajar",row.learningGoal],["Motivasi",row.motivation],["Waktu pengisian",row.submittedAt]];
+  $("qDetailTitle").textContent = `Detail: ${row.name || row.nim || "Mahasiswa"}`;
+  $("questionnaireDetailBody").innerHTML = '<div class="qadmin-detail-grid">' + fields.map(([key,value]) => `<div class="qadmin-detail-item"><b>${qEscape(key)}</b><div>${qEscape(Array.isArray(value) ? value.join(", ") : (value || "—"))}</div></div>`).join("") + '</div>';
+  $("questionnaireDetailModal").hidden = false;
+}
+function closeQuestionnaireDetail() { $("questionnaireDetailModal").hidden = true; }
+$("pqDetailClose").addEventListener("click", closeQuestionnaireDetail);
+$("questionnaireDetailModal").addEventListener("click", event => { if (event.target.id === "questionnaireDetailModal") closeQuestionnaireDetail(); });
+async function deleteQuestionnaireResponse(index) {
+  if (!hasAlmanarSuperAdminSession()) { alert("Sesi Super Admin sudah tidak aktif. Silakan masuk kembali melalui index Al-Manar."); location.replace("kuesioner.html"); return; }
+  const row = questionnaireRows[index]; if (!row) return;
+  const docId = row._docId || row.nim;
+  if (!docId) { alert("ID dokumen tidak ditemukan; data tidak dihapus."); return; }
+  if (!confirm(`Hapus permanen jawaban milik ${row.name || docId} (NIM: ${row.nim || docId})?\n\nData yang dihapus tidak dapat dipulihkan.`)) return;
+  try {
+    await deleteDoc(doc(db, "kuesioner_minat_media", String(docId)));
+    questionnaireRows = questionnaireRows.filter((_, i) => i !== index);
+    renderQuestionnaireDashboard();
+    $("pqAdminMessage").textContent = "Respons berhasil dihapus.";
+  } catch (err) { console.error(err); alert(`Gagal menghapus data: ${err.message}`); }
+}
+$("pqAdminExport").addEventListener("click", () => {
+  if (!questionnaireRows.length) { alert("Belum ada data untuk diekspor."); return; }
+  const cols = ["nim","name","group","studyMode","activities","availability","joinIntent","interests","platforms","experience","skills","learningGoal","motivation","submittedAt"];
+  const esc = value => '"' + String(Array.isArray(value) ? value.join("; ") : (value ?? "")).replace(/"/g, '""') + '"';
+  const csv = [cols.join(","), ...questionnaireRows.map(row => cols.map(col => esc(row[col])).join(","))].join("\r\n");
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "hasil-kuesioner-minat-media.csv"; link.click(); URL.revokeObjectURL(url);
+});
+$("pqAdminExit").addEventListener("click", () => { location.href = "index.html"; });
+
 </script></body></html>

@@ -911,6 +911,366 @@
     </style>
   </head>
   <body>
+    <!-- Overlay Login -->
+    
+    
+    <style>
+      .pq-success-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,20,39,.68);display:none;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+      .pq-success-overlay.show{display:grid}
+      .pq-success-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:pqPop .25s ease-out}
+      .pq-success-icon{width:62px;height:62px;border-radius:50%;margin:0 auto 16px;background:#e8f5ee;color:#16845b;display:grid;place-items:center;font-size:30px;font-weight:800}
+      .pq-success-card h2{margin:0 0 10px;color:#09294b;font-size:22px}
+      .pq-success-card p{margin:0;color:#52647a;line-height:1.7;font-size:14px}
+      .pq-success-card button{margin-top:22px;border:0;border-radius:10px;background:#09294b;color:#fff;padding:12px 22px;font-weight:700;cursor:pointer}
+      @keyframes pqPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+      html.public-questionnaire-requested #publicQuestionnaire {
+        display: block !important;
+      }
+      html.public-questionnaire-requested
+        body
+        > *:not(#publicQuestionnaire):not(script) {
+        display: none !important;
+      }
+      #publicQuestionnaire {
+        display: none;
+        min-height: 100vh;
+        background: #f3f5f8;
+        color: #142b45;
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        padding: 24px 16px 48px;
+      }
+      body.public-questionnaire-mode > *:not(#publicQuestionnaire):not(script) {
+        display: none !important;
+      }
+      body.public-questionnaire-mode #publicQuestionnaire {
+        display: block !important;
+      }
+      .pq-shell {
+        max-width: 850px;
+        margin: auto;
+      }
+      .pq-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px 0 34px;
+        color: #092647;
+      }
+      .pq-brand img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+      }
+      .pq-brand b,
+      .pq-brand small {
+        display: block;
+      }
+      .pq-brand small {
+        font-size: 11px;
+        color: #758397;
+        margin-top: 3px;
+      }
+      .pq-hero {
+        background: linear-gradient(125deg, #061b35, #173c63);
+        color: white;
+        padding: 36px;
+        border-radius: 20px;
+        margin-bottom: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .pq-hero:after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border: 1px solid #d3ad5860;
+        border-radius: 50%;
+        right: -70px;
+        top: -90px;
+        box-shadow:
+          0 0 0 24px #d3ad5810,
+          0 0 0 48px #d3ad5808;
+      }
+      .pq-kicker {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #e2bf70;
+        font-weight: 800;
+      }
+      .pq-hero h1 {
+        font-size: clamp(30px, 5vw, 44px);
+        line-height: 1.08;
+        margin: 14px 0;
+      }
+      .pq-hero p {
+        max-width: 580px;
+        color: #d3deea;
+        line-height: 1.7;
+        margin: 0;
+        font-size: 14px;
+      }
+      .pq-card {
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        border-radius: 18px;
+        padding: clamp(18px, 4vw, 34px);
+        box-shadow: 0 12px 35px #142b450c;
+      }
+      .pq-section {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin: 30px 0 18px;
+        padding-top: 22px;
+        border-top: 1px solid #edf0f4;
+      }
+      .pq-section:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border: 0;
+      }
+      .pq-section > span {
+        background: #f7f0df;
+        color: #9a7429;
+        border-radius: 9px;
+        padding: 8px 10px;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .pq-section h2 {
+        margin: 0 0 5px;
+        font-size: 18px;
+        color: #102c4c;
+      }
+      .pq-section p {
+        margin: 0;
+        color: #7b8797;
+        font-size: 12px;
+      }
+      .pq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .pq-grid label,
+      .pq-block {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #33465d;
+      }
+      .pq-full {
+        grid-column: 1/-1;
+      }
+      .pq-card input:not([type="checkbox"]):not([type="radio"]),
+      .pq-card select,
+      .pq-card textarea {
+        display: block;
+        width: 100%;
+        margin-top: 7px;
+        border: 1px solid #dce3eb;
+        border-radius: 9px;
+        padding: 12px;
+        background: #fff;
+        color: #1a2d42;
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+      .pq-card input:focus,
+      .pq-card select:focus,
+      .pq-card textarea:focus {
+        border-color: #c79d3a;
+        box-shadow: 0 0 0 3px #c79d3a20;
+      }
+      .pq-hint {
+        font-size: 12px;
+        color: #7b8797;
+        margin: 9px 0 0;
+      }
+      .pq-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 12px;
+      }
+      .pq-options label,
+      .pq-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        border: 1px solid #e7ebf0;
+        padding: 11px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #42546a;
+        cursor: pointer;
+      }
+      .pq-options input,
+      .pq-consent input {
+        accent-color: #b68b32;
+        margin-top: 2px;
+      }
+      .pq-stack {
+        grid-template-columns: 1fr;
+      }
+      .pq-block {
+        margin-top: 18px;
+      }
+      .pq-block .pq-options {
+        font-weight: 400;
+      }
+      .pq-consent {
+        margin-top: 24px;
+        background: #faf8f2;
+      }
+      .pq-submit {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(110deg, #0a2544, #173f68);
+        color: #fff;
+        padding: 15px;
+        font-weight: 800;
+        margin-top: 18px;
+        cursor: pointer;
+      }
+      .pq-submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .pq-footer {
+        text-align: center;
+        color: #8994a2;
+        font-size: 11px;
+        margin: 24px;
+      }
+      .pq-stat {
+        background: #f8fafc;
+        border: 1px solid #e4eaf1;
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .pq-stat b {
+        font-size: 23px;
+        color: #0c2c4e;
+        display: block;
+      }
+      .pq-stat span {
+        font-size: 11px;
+        color: #718096;
+      }
+      @media (max-width: 600px) {
+        .pq-grid,
+        .pq-options {
+          grid-template-columns: 1fr;
+        }
+        .pq-hero {
+          padding: 26px 22px;
+        }
+        .pq-card {
+          padding: 20px;
+        }
+      }
+    </style>
+    <div
+      id="loginOverlay"
+      style="
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      "
+    >
+      <div
+        style="
+          background: white;
+          padding: 32px;
+          border-radius: 24px;
+          box-shadow: 0 12px 40px rgba(11, 37, 64, 0.1);
+          width: 100%;
+          max-width: 400px;
+          text-align: center;
+        "
+      >
+        <div class="logo" style="margin: 0 auto 20px; height: 70px">
+          <img src="logo-only.png" alt="Logo STIT Al Wafi" />
+        </div>
+        <h2 style="margin: 0 0 8px; color: var(--navy); font-size: 22px">
+          Sistem Penjadwalan
+        </h2>
+        <p style="color: var(--muted); font-size: 13px; margin: 0 0 24px">
+          Silakan pilih peran dan masuk ke aplikasi.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <select
+            id="loginAkses"
+            style="
+              width: 100%;
+              padding: 14px;
+              border-radius: 12px;
+              border: 1px solid var(--line);
+              background: #f8fafc;
+              color: var(--navy);
+              font-weight: 700;
+              font-size: 14px;
+              cursor: pointer;
+            "
+          >
+            <option value="admin_stit">Admin STIT</option>
+            <!-- Opsi Baru -->
+            <option value="admin_ikhwan">Admin Ikhwan</option>
+            <option value="admin_akhwat">Admin Akhwat</option>
+            <option value="user_ikhwan">User Ikhwan</option>
+            <option value="user_akhwat">User Akhwat</option>
+          </select>
+          <input
+            type="password"
+            id="loginPass"
+            placeholder="Kata Sandi"
+            style="
+              width: 100%;
+              padding: 14px;
+              border-radius: 12px;
+              border: 1px solid var(--line);
+              background: #f8fafc;
+              color: var(--ink);
+              font-family: inherit;
+              font-size: 14px;
+            "
+          />
+          <button
+            type="button"
+            onclick="doLogin()"
+            style="
+              width: 100%;
+              padding: 14px;
+              border-radius: 12px;
+              background: linear-gradient(135deg, #0a192f, #1e3a8a);
+              color: white;
+              border: none;
+              font-weight: 800;
+              font-size: 14px;
+              cursor: pointer;
+              margin-top: 8px;
+            "
+          >
+            Masuk Aplikasi
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Tampilan Loading Fetch Data Firebase -->
     <div
       id="loadingOverlay"
@@ -991,14 +1351,6 @@
           >
             Menu Data
           </button>
-          <button
-            class="nav-btn hidden"
-            id="navQuestionnaireResults"
-            data-target="page-questionnaire-results"
-            onclick="switchPage('page-questionnaire-results')"
-          >
-            Hasil Kuesioner
-          </button>
           <a
             class="nav-btn"
             id="navPublicQuestionnaire"
@@ -1008,7 +1360,16 @@
               display: inline-flex;
               align-items: center;
             "
-            >Halaman Kuesioner Mahasiswa ↗</a
+            >Kuesioner Mahasiswa ↗</a
+          >
+          <a
+            class="nav-btn"
+            id="navQuestionnaireResults"
+            href="kuesioner.html?mode=admin"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration:none;display:none;align-items:center;"
+            >Hasil Kuesioner ↗</a
           >
         </div>
 
@@ -1040,11 +1401,10 @@
                 KUESIONER MINAT & POTENSI MAHASISWA
               </div>
               <div style="font-size: 18px; font-weight: 800; margin-top: 5px">
-                Bagikan halaman kuesioner kepada mahasiswa
+                Kuesioner Minat & Potensi Mahasiswa
               </div>
               <div style="font-size: 12px; color: #d3deea; margin-top: 4px">
-                Mahasiswa mengisi melalui halaman publik; admin melihat hasilnya
-                dari menu Hasil Kuesioner.
+                Mahasiswa mengisi melalui halaman publik; Super Admin membuka pengisian dan pengelolaan hasil melalui halaman khusus.
               </div>
             </div>
             <a
@@ -1059,7 +1419,7 @@
                 font-weight: 800;
                 font-size: 13px;
               "
-              >Buka Halaman Kuesioner ↗</a
+              >Buka Kuesioner ↗</a
             >
           </div>
           <div class="dashboard-grid">
@@ -1274,29 +1634,7 @@
           </div>
         </div>
 
-        <div id="page-questionnaire-results" class="page-view">
-          <div class="data-container">
-            <div class="qadmin-heading">
-              <div><h2 style="color:var(--navy);margin:0">Analisis Kuesioner Minat Media</h2>
-              <p style="color:var(--muted);font-size:13px;margin:6px 0 0">Dashboard respons Student Media Team STIT Al Wafi.</p></div>
-              <div class="qadmin-actions"><button class="primary-btn" onclick="loadQuestionnaireResults()">↻ Perbarui Data</button><button class="primary-btn" onclick="exportQuestionnaireCSV()">Ekspor CSV / Excel</button></div>
-            </div>
-            <div id="questionnaireSummary" class="qadmin-stats"></div>
-            <section class="qadmin-panel"><h3>Filter respons mahasiswa</h3>
-              <div class="qadmin-filters">
-                <input id="qfSearch" type="search" placeholder="Cari nama atau NIM..." oninput="renderQuestionnaireDashboard()">
-                <select id="qfStudy" onchange="renderQuestionnaireDashboard()"><option value="">Semua status perkuliahan</option><option>Mahasiswa Offline</option><option>Mahasiswa Online-Offline</option></select>
-                <select id="qfIntent" onchange="renderQuestionnaireDashboard()"><option value="">Semua tingkat kesediaan</option><option>Sangat berminat</option><option>Berminat</option><option>Masih mempertimbangkan</option><option>Kurang berminat</option><option>Tidak berminat saat ini</option></select>
-                <select id="qfInterest" onchange="renderQuestionnaireDashboard()"><option value="">Semua bidang minat</option></select>
-                <select id="qfGroup" onchange="renderQuestionnaireDashboard()"><option value="">Ikhwan & Akhwat</option><option value="ikhwan">Ikhwan</option><option value="akhwat">Akhwat</option></select>
-              </div>
-              <div class="qadmin-filter-foot"><span id="qfResultCount">0 mahasiswa</span><button type="button" class="qadmin-clear" onclick="resetQuestionnaireFilters()">Reset filter</button></div>
-            </section>
-            <section class="qadmin-panel"><h3>Pemetaan bidang minat</h3><p class="qadmin-sub">Jumlah mahasiswa yang memilih setiap bidang. Klik nama bidang untuk memfilter daftar.</p><div id="questionnaireInterestMap" class="qadmin-interest-grid"></div></section>
-            <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
-            <div id="questionnaireDetailModal" class="qadmin-modal" hidden><div class="qadmin-modal-card" role="dialog" aria-modal="true" aria-labelledby="qDetailTitle"><div class="qadmin-modal-head"><h3 id="qDetailTitle">Detail Jawaban Mahasiswa</h3><button type="button" onclick="closeQuestionnaireDetail()" aria-label="Tutup">✕</button></div><div id="questionnaireDetailBody"></div></div></div>
-          </div>
-        </div>
+        
       </main>
       <footer>
         Jadwal bulanan: Kamis, Jumat, dan Sabtu · Dzuhur dan Ashar
@@ -1305,6 +1643,7 @@
 
     <!-- SCRIPT UTAMA BERBASIS FIREBASE -->
     <script type="module">
+      import { students, nims } from "./student-data.js";
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
       import {
         getFirestore,
@@ -1342,98 +1681,6 @@
       };
 
       // 2. Data Referensi Statis
-      const students = {
-        ikhwan: [
-          "ABDUL QOWI FAWWAZ AL-ATSARI",
-          "ABDULLAH IBNUL MUBARAK",
-          "AFIF AHMAD MUFLIH EL HASSAN",
-          "AHMAD HASSAAN SUGITAHARI",
-          "AHMAD ZAID ABDUR ROUF",
-          "DRASTHYA RAFA ADHITIAWAN",
-          "MUHAMMAD CAESAR ALMAYDA WIRA",
-          "MUHAMMAD ERSADY RIVAI",
-          "MUHAMMAD LUTFIR AMIN RAHMAN",
-          "WINARNOKO",
-          "FERDINAN FAWWAZ IMANULLAH",
-          "FARRELINO ACHMAD DARIEF",
-          "RAFIF MUAFA ADDARUQUTHNI",
-          "IHSAN AL MUNIR BL",
-          "MUHAMMAD IZZARDA IZHARULHAQ",
-          "MUHAMMAD IRSYAD",
-          "MUHAMMAD AFFAN",
-          "IQBAL ABDUL GHANI",
-          "SAEPUL MUNAWAR RIZAL",
-          "MUHAMMAD FADHIL IZZAZ DZAKIRAH",
-        ],
-        akhwat: [
-          "BALQIS ZERLINDA CIPUTRI",
-          "INDAH PURNAMA SARI",
-          "KHONSA' ABDURROCHMAN",
-          "MIFTAH NUR AZIZAH",
-          "MUDRIKAH ZAIN",
-          "MUTHIA NABILA HUSNA",
-          "OCTAVIA ZULKARNAEN",
-          "RAYYA RIFKAH FALIHAH",
-          "SITI NAMIRA UQBA HASANAH",
-          "ALYA LUTFIA MUMTAZ",
-          "ANNISA UL KARIMAH",
-          "MUFIDAH",
-          "NADZMINA AL KHALIFI HUMAIRA",
-          "HALIZA SOFIE AMALIA",
-          "TALITA HASNA AZIZAH SALSABILA",
-          "SHAFA KHALIDA",
-          "SYAHIDAH RABIYATUN NISA",
-          "LIA APRIYANI",
-          "AISYAH",
-          "YULI EKA OKTAFIANI",
-        ],
-      };
-      const nims = {
-        ikhwan: [
-          "252130101001",
-          "252130101002",
-          "252130101003",
-          "252130101004",
-          "252130101005",
-          "252130101013",
-          "252130101026",
-          "252130101027",
-          "252130101029",
-          "252130101038",
-          "252130101048",
-          "252130101057",
-          "26213010203",
-          "26213010204",
-          "26213010202",
-          "26213010207",
-          "26213010216",
-          "26213010212",
-          "26213010215",
-          "26213010213",
-        ],
-        akhwat: [
-          "252130101011",
-          "252130101016",
-          "252130101021",
-          "252130101023",
-          "252130101024",
-          "252130101031",
-          "252130101035",
-          "252130101036",
-          "252130101037",
-          "252130101043",
-          "252130101047",
-          "252130101050",
-          "252130101060",
-          "26213010216",
-          "26213010211",
-          "26213010205",
-          "26213010206",
-          "26213010209",
-          "26213010208",
-          "26213010217",
-        ],
-      };
       const cohortSplit = { ikhwan: 12, akhwat: 13 };
       const scheduleTemplate = {
         ikhwan: [
@@ -1572,11 +1819,6 @@
             : akses.replace("user_", "");
           group = akses.includes("akhwat") ? "akhwat" : "ikhwan";
           isSuperAdmin = akses === "admin_stit";
-          $("navQuestionnaireResults").classList.toggle(
-            "hidden",
-            !isSuperAdmin,
-          );
-
           // Simpan sesi termasuk flag Super Admin untuk pemulihan sesi.
           localStorage.setItem(
             "manar_session",
@@ -1596,7 +1838,6 @@
           localStorage.removeItem("manar_session");
           stopRealtimeListeners();
           isSuperAdmin = false;
-          $("navQuestionnaireResults").classList.add("hidden");
           switchPage("page-dashboard");
           $("loginOverlay").style.display = "flex";
           window.monthCache = {};
@@ -1606,11 +1847,6 @@
       };
 
       window.switchPage = (pageId) => {
-        if (pageId === "page-questionnaire-results" && !isSuperAdmin) {
-          alert("Hasil kuesioner hanya dapat diakses oleh Super Admin.");
-          return;
-        }
-        if (pageId === "page-questionnaire-results") loadQuestionnaireResults();
         document
           .querySelectorAll(".nav-btn")
           .forEach((b) =>
@@ -2194,6 +2430,10 @@ Jadwal Tausiah tetap tidak berubah.`);
 
         document.querySelector(".page-nav").style.display =
           role === "admin" ? "flex" : "none";
+        const questionnaireResultsLink = $("navQuestionnaireResults");
+        if (questionnaireResultsLink) {
+          questionnaireResultsLink.style.display = isSuperAdmin ? "inline-flex" : "none";
+        }
         $("dashboardExportActions").classList.toggle(
           "hidden",
           role !== "admin",
@@ -3119,95 +3359,6 @@ Jadwal Tausiah tetap tidak berubah.`);
       setInterval(updateCountdown, 1000);
       updateCountdown();
 
-      // Kuesioner mahasiswa memakai halaman independen: https://ukm-almanar.vercel.app/kuesioner.html
-      let questionnaireRows = [];
-      let activeInterestFilter = "";
-      const qEscape = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-      const qArray = (v) => Array.isArray(v) ? v : (v ? [v] : []);
-      const qGroupLabel = (v) => String(v || "").toLowerCase() === "akhwat" ? "Akhwat" : String(v || "").toLowerCase() === "ikhwan" ? "Ikhwan" : (v || "—");
-      const qInterestOptions = ["Fotografi","Videografi","Sinematografi","Editing video","Desain grafis","Penulisan berita","Media sosial","Humas / komunikasi","Konten dakwah","Belum tahu"];
-      window.loadQuestionnaireResults = async () => {
-        if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat melihat hasil kuesioner."); return; }
-        const box = $("questionnaireSummary");
-        if (box) box.innerHTML = '<div class="qadmin-empty">Memuat data kuesioner...</div>';
-        try {
-          const snap = await getDocs(collection(window.db, "kuesioner_minat_media"));
-          questionnaireRows = snap.docs.map((d) => ({...d.data(), nim: d.data().nim || d.id}));
-          const interestSelect = $("qfInterest");
-          if (interestSelect) {
-            const selected = interestSelect.value;
-            interestSelect.innerHTML = '<option value="">Semua bidang minat</option>' + qInterestOptions.map(v => `<option value="${qEscape(v)}">${qEscape(v)}</option>`).join("");
-            interestSelect.value = selected;
-          }
-          renderQuestionnaireDashboard();
-        } catch (err) {
-          console.error(err);
-          if (box) box.innerHTML = '<div class="qadmin-empty">Gagal memuat data. Periksa koneksi dan Firestore Rules.</div>';
-        }
-      };
-      window.renderQuestionnaireDashboard = () => {
-        const rows = questionnaireRows;
-        const total = rows.length;
-        const willing = rows.filter(r => ["Sangat berminat","Berminat"].includes(r.joinIntent)).length;
-        const offline = rows.filter(r => r.studyMode === "Mahasiswa Offline").length;
-        const onlineOffline = rows.filter(r => r.studyMode === "Mahasiswa Online-Offline").length;
-        const stat = (label,value,sub="") => `<div class="qadmin-stat"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
-        $("questionnaireSummary").innerHTML = stat("Total mahasiswa mengisi",total,"Respons tersimpan di Firestore") + stat("Berminat bergabung",willing,total ? `${(willing/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Offline",offline,total ? `${(offline/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Online-Offline",onlineOffline,total ? `${(onlineOffline/total*100).toFixed(1)}% dari seluruh respons` : "0%");
-        const counts = {};
-        rows.forEach(r => qArray(r.interests).forEach(v => counts[v]=(counts[v]||0)+1));
-        $("questionnaireInterestMap").innerHTML = qInterestOptions.map(v => `<button type="button" class="qadmin-interest ${activeInterestFilter===v?'active':''}" onclick="setQuestionnaireInterest('${qEscape(v)}')"><b>${counts[v]||0}</b><span>${qEscape(v)}</span></button>`).join("");
-        const search = ($("qfSearch")?.value || "").trim().toLowerCase();
-        const study = $("qfStudy")?.value || "";
-        const intent = $("qfIntent")?.value || "";
-        const interest = activeInterestFilter || $("qfInterest")?.value || "";
-        const group = $("qfGroup")?.value || "";
-        const filtered = rows.filter(r => {
-          const hay = `${r.name||""} ${r.nim||""}`.toLowerCase();
-          return (!search || hay.includes(search)) && (!study || r.studyMode===study) && (!intent || r.joinIntent===intent) && (!interest || qArray(r.interests).includes(interest)) && (!group || String(r.group||"").toLowerCase()===group);
-        }).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"id"));
-        $("qfResultCount").textContent = `${filtered.length} dari ${total} mahasiswa`;
-        $("questionnaireStudentRows").innerHTML = filtered.length ? filtered.map((r,i) => `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td><button class="qadmin-detail-btn" onclick="showQuestionnaireDetail(${rows.indexOf(r)})">Detail</button></td><td><button class="qadmin-detail-btn" style="background:#fff1f2;color:#b42332;border:1px solid #fecdd3" onclick="deleteQuestionnaireResponse(${rows.indexOf(r)})">Hapus</button></td></tr>`).join("") : '<tr><td colspan="9" class="qadmin-empty">Tidak ada respons yang sesuai dengan filter.</td></tr>';
-      };
-      window.setQuestionnaireInterest = (value) => { activeInterestFilter = activeInterestFilter===value ? "" : value; if ($("qfInterest")) $("qfInterest").value=""; renderQuestionnaireDashboard(); };
-      window.resetQuestionnaireFilters = () => { ["qfSearch","qfStudy","qfIntent","qfInterest","qfGroup"].forEach(id=>{if($(id)) $(id).value="";}); activeInterestFilter=""; renderQuestionnaireDashboard(); };
-      window.showQuestionnaireDetail = (index) => {
-        const r = questionnaireRows[index]; if (!r) return;
-        const fields = [["Nama",r.name],["NIM",r.nim],["Kelompok",qGroupLabel(r.group)],["Status perkuliahan",r.studyMode],["Aktivitas",qArray(r.activities).join(", ")],["Ketersediaan waktu",r.availability],["Kesediaan bergabung",r.joinIntent],["Bidang minat",qArray(r.interests).join(", ")],["Platform media sosial",qArray(r.platforms).join(", ")],["Pengalaman",r.experience],["Keterampilan",qArray(r.skills).join(", ")],["Tujuan belajar",r.learningGoal],["Motivasi",r.motivation],["Waktu pengisian",r.submittedAt]];
-        $("qDetailTitle").textContent = `Detail: ${r.name || r.nim || "Mahasiswa"}`;
-        $("questionnaireDetailBody").innerHTML = '<div class="qadmin-detail-grid">'+fields.map(([k,v])=>`<div class="qadmin-detail-item"><b>${qEscape(k)}</b><div>${qEscape(Array.isArray(v)?v.join(", "):v||"—")}</div></div>`).join("")+'</div>';
-        $("questionnaireDetailModal").hidden=false;
-      };
-      window.closeQuestionnaireDetail = () => { $("questionnaireDetailModal").hidden=true; };
-      window.deleteQuestionnaireResponse = async (index) => {
-        if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat menghapus respons."); return; }
-        const row = questionnaireRows[index];
-        if (!row) return;
-        const identity = row.nim || row.id;
-        if (!identity) { alert("NIM tidak ditemukan. Data tidak dapat dihapus otomatis."); return; }
-        const confirmed = confirm(`Hapus permanen jawaban kuesioner milik ${row.name || identity} (NIM: ${identity})?\n\nData yang dihapus tidak dapat dipulihkan.`);
-        if (!confirmed) return;
-        try {
-          await deleteDoc(doc(window.db, "kuesioner_minat_media", String(identity)));
-          questionnaireRows = questionnaireRows.filter((r) => String(r.nim || r.id) !== String(identity));
-          renderQuestionnaireDashboard();
-          alert("Respons kuesioner berhasil dihapus.");
-        } catch (err) {
-          console.error(err);
-          alert("Gagal menghapus respons. Periksa Firestore Rules dan koneksi.");
-        }
-      };
-      window.exportQuestionnaireCSV = () => {
-        if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat mengekspor hasil."); return; }
-        if (!questionnaireRows.length) { alert("Belum ada data untuk diekspor. Klik Perbarui Data terlebih dahulu."); return; }
-        const cols = ["nim","name","group","studyMode","activities","availability","joinIntent","interests","platforms","experience","skills","learningGoal","motivation","submittedAt"];
-        const esc = v => '"'+String(Array.isArray(v)?v.join("; "):(v??"")).replace(/"/g,'""')+'"';
-        const csv = [cols.join(","),...questionnaireRows.map(r=>cols.map(c=>esc(r[c])).join(","))].join("\r\n");
-        const blob = new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
-        const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="hasil-kuesioner-minat-media.csv"; a.click(); URL.revokeObjectURL(url);
-      };
-      $("questionnaireDetailModal")?.addEventListener("click", ev => { if(ev.target.id==="questionnaireDetailModal") closeQuestionnaireDetail(); });
-
-
       // CEK OTOMATIS SAAT HALAMAN DIMUAT (REFRESH)
       const savedSession = localStorage.getItem("manar_session");
       if (savedSession) {
@@ -3223,10 +3374,6 @@ Jadwal Tausiah tetap tidak berubah.`);
             // Hanya sesi yang dibuat melalui akses Admin STIT yang mendapat hak Super Admin.
             isSuperAdmin =
               session.role === "admin" && session.isSuperAdmin === true;
-            $("navQuestionnaireResults").classList.toggle(
-              "hidden",
-              !isSuperAdmin,
-            );
             $("loginOverlay").style.display = "none"; // Lewati form login
             loadDataAndRenderUI(); // Langsung muat data dari Firebase
           } else {
