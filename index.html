@@ -1972,7 +1972,7 @@
               <div class="qadmin-filter-foot"><span id="qfResultCount">0 mahasiswa</span><button type="button" class="qadmin-clear" onclick="resetQuestionnaireFilters()">Reset filter</button></div>
             </section>
             <section class="qadmin-panel"><h3>Pemetaan bidang minat</h3><p class="qadmin-sub">Jumlah mahasiswa yang memilih setiap bidang. Klik nama bidang untuk memfilter daftar.</p><div id="questionnaireInterestMap" class="qadmin-interest-grid"></div></section>
-            <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Detail</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
+            <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
             <div id="questionnaireDetailModal" class="qadmin-modal" hidden><div class="qadmin-modal-card" role="dialog" aria-modal="true" aria-labelledby="qDetailTitle"><div class="qadmin-modal-head"><h3 id="qDetailTitle">Detail Jawaban Mahasiswa</h3><button type="button" onclick="closeQuestionnaireDetail()" aria-label="Tutup">✕</button></div><div id="questionnaireDetailBody"></div></div></div>
           </div>
         </div>
@@ -1992,6 +1992,7 @@
         doc,
         getDoc,
         setDoc,
+        deleteDoc,
         writeBatch,
         onSnapshot,
       } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -3933,7 +3934,7 @@ Jadwal Tausiah tetap tidak berubah.`);
           return (!search || hay.includes(search)) && (!study || r.studyMode===study) && (!intent || r.joinIntent===intent) && (!interest || qArray(r.interests).includes(interest)) && (!group || String(r.group||"").toLowerCase()===group);
         }).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"id"));
         $("qfResultCount").textContent = `${filtered.length} dari ${total} mahasiswa`;
-        $("questionnaireStudentRows").innerHTML = filtered.length ? filtered.map((r,i) => `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td><button class="qadmin-detail-btn" onclick="showQuestionnaireDetail(${rows.indexOf(r)})">Detail</button></td></tr>`).join("") : '<tr><td colspan="8" class="qadmin-empty">Tidak ada respons yang sesuai dengan filter.</td></tr>';
+        $("questionnaireStudentRows").innerHTML = filtered.length ? filtered.map((r,i) => `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td><button class="qadmin-detail-btn" onclick="showQuestionnaireDetail(${rows.indexOf(r)})">Detail</button></td><td><button class="qadmin-detail-btn" style="background:#fff1f2;color:#b42332;border:1px solid #fecdd3" onclick="deleteQuestionnaireResponse(${rows.indexOf(r)})">Hapus</button></td></tr>`).join("") : '<tr><td colspan="9" class="qadmin-empty">Tidak ada respons yang sesuai dengan filter.</td></tr>';
       };
       window.setQuestionnaireInterest = (value) => { activeInterestFilter = activeInterestFilter===value ? "" : value; if ($("qfInterest")) $("qfInterest").value=""; renderQuestionnaireDashboard(); };
       window.resetQuestionnaireFilters = () => { ["qfSearch","qfStudy","qfIntent","qfInterest","qfGroup"].forEach(id=>{if($(id)) $(id).value="";}); activeInterestFilter=""; renderQuestionnaireDashboard(); };
@@ -3945,6 +3946,24 @@ Jadwal Tausiah tetap tidak berubah.`);
         $("questionnaireDetailModal").hidden=false;
       };
       window.closeQuestionnaireDetail = () => { $("questionnaireDetailModal").hidden=true; };
+      window.deleteQuestionnaireResponse = async (index) => {
+        if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat menghapus respons."); return; }
+        const row = questionnaireRows[index];
+        if (!row) return;
+        const identity = row.nim || row.id;
+        if (!identity) { alert("NIM tidak ditemukan. Data tidak dapat dihapus otomatis."); return; }
+        const confirmed = confirm(`Hapus permanen jawaban kuesioner milik ${row.name || identity} (NIM: ${identity})?\n\nData yang dihapus tidak dapat dipulihkan.`);
+        if (!confirmed) return;
+        try {
+          await deleteDoc(doc(window.db, "kuesioner_minat_media", String(identity)));
+          questionnaireRows = questionnaireRows.filter((r) => String(r.nim || r.id) !== String(identity));
+          renderQuestionnaireDashboard();
+          alert("Respons kuesioner berhasil dihapus.");
+        } catch (err) {
+          console.error(err);
+          alert("Gagal menghapus respons. Periksa Firestore Rules dan koneksi.");
+        }
+      };
       window.exportQuestionnaireCSV = () => {
         if (!isSuperAdmin) { alert("Hanya Super Admin yang dapat mengekspor hasil."); return; }
         if (!questionnaireRows.length) { alert("Belum ada data untuk diekspor. Klik Perbarui Data terlebih dahulu."); return; }
