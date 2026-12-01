@@ -714,6 +714,23 @@
               >
             </div>
           </fieldset>
+          <label class="pq-block">
+            Ceritakan pengalamanmu di bidang kreatif/media
+            <textarea
+              name="experienceDetails"
+              rows="4"
+              placeholder="Contoh: pernah menjadi fotografer acara, membuat desain poster, mengedit video, mengelola media sosial, atau tuliskan 'Belum ada pengalaman'."
+            ></textarea>
+            <small class="pq-hint">Kolom ini opsional. Ceritakan pengalaman, peran, kegiatan, atau aplikasi dan peralatan yang pernah kamu gunakan.</small>
+          </label>
+          <fieldset>
+            <legend>Apakah kamu siap mengikuti sayembara desain logo Media Kampus (Channel/TV/Organisasi Media)?</legend>
+            <div class="pq-options pq-stack">
+              <label><input type="radio" name="logoContestIntent" value="Ya, siap mengikuti" required /> Ya, saya siap mengikuti</label>
+              <label><input type="radio" name="logoContestIntent" value="Masih mempertimbangkan" /> Masih ingin mengetahui informasi lebih lanjut</label>
+              <label><input type="radio" name="logoContestIntent" value="Belum siap saat ini" /> Belum siap mengikuti saat ini</label>
+            </div>
+          </fieldset>
           <label class="pq-block"
             >Keterampilan apa yang sudah pernah kamu lakukan? (Boleh pilih lebih
             dari satu)<span class="pq-options"
@@ -805,7 +822,7 @@
             <div class="qadmin-filter-foot"><span id="qfResultCount">0 mahasiswa</span><button type="button" class="qadmin-clear" id="pqResetFilters">Reset filter</button></div>
           </section>
           <section class="qadmin-panel"><h3>Pemetaan bidang minat</h3><p class="qadmin-sub">Jumlah mahasiswa yang memilih setiap bidang. Klik bidang untuk memfilter daftar.</p><div id="questionnaireInterestMap" class="qadmin-interest-grid"></div></section>
-          <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
+          <section class="qadmin-panel"><h3>Daftar mahasiswa</h3><div class="qadmin-table-wrap"><table class="qadmin-table"><thead><tr><th>Mahasiswa</th><th>Kelompok</th><th>Status kuliah</th><th>Aktivitas</th><th>Waktu</th><th>Kesediaan</th><th>Bidang minat</th><th>Sayembara Logo</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="questionnaireStudentRows"></tbody></table></div></section>
           <div id="questionnaireDetailModal" class="qadmin-modal" hidden><div class="qadmin-modal-card" role="dialog" aria-modal="true" aria-labelledby="qDetailTitle"><div class="qadmin-modal-head"><h3 id="qDetailTitle">Detail Jawaban Mahasiswa</h3><button type="button" id="pqDetailClose" aria-label="Tutup">✕</button></div><div id="questionnaireDetailBody"></div></div></div>
         </section>
         <footer class="pq-footer">
@@ -910,7 +927,7 @@ $("mediaQuestionnaireForm").addEventListener("submit",async ev=>{
  msg.classList.remove("error","success");
  if(!identity.name){msg.textContent="Identitas mahasiswa belum cocok. Periksa NIM dan kelompok.";msg.classList.add("error");return;}
  const fd=new FormData(form), selected=key=>[...form.querySelectorAll(`input[name="${key}"]:checked`)].map(x=>x.value);
- const payload={nim:identity.nim,group:identity.group,name:identity.name,studyMode:fd.get("studyMode"),activities:selected("activity"),platforms:selected("platform"),availability:fd.get("availability"),interests:selected("interest"),joinIntent:fd.get("joinIntent"),experience:fd.get("experience"),skills:selected("skills"),learningGoal:String(fd.get("learningGoal")||"").trim(),motivation:String(fd.get("motivation")||"").trim(),submittedAt:new Date().toISOString(),formVersion:3};
+ const payload={nim:identity.nim,group:identity.group,name:identity.name,studyMode:fd.get("studyMode"),activities:selected("activity"),platforms:selected("platform"),availability:fd.get("availability"),interests:selected("interest"),joinIntent:fd.get("joinIntent"),experience:fd.get("experience"),experienceDetails:String(fd.get("experienceDetails")||"").trim(),logoContestIntent:fd.get("logoContestIntent"),skills:selected("skills"),learningGoal:String(fd.get("learningGoal")||"").trim(),motivation:String(fd.get("motivation")||"").trim(),submittedAt:new Date().toISOString(),formVersion:4};
  btn.disabled=true;btn.textContent="Mengirim...";msg.textContent="Sedang menyimpan jawaban...";
  try{
   // Simpan sebagai dokumen baru. Firestore Rules harus membatasi koleksi ini
@@ -1006,8 +1023,9 @@ function renderQuestionnaireDashboard() {
   const willing = rows.filter(r => ["Sangat berminat", "Berminat"].includes(r.joinIntent)).length;
   const offline = rows.filter(r => r.studyMode === "Mahasiswa Offline").length;
   const onlineOffline = rows.filter(r => r.studyMode === "Mahasiswa Online-Offline").length;
+  const logoContestReady = rows.filter(r => r.logoContestIntent === "Ya, siap mengikuti").length;
   const stat = (label, value, sub = "") => `<div class="qadmin-stat"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
-  $("questionnaireSummary").innerHTML = stat("Total respons", total, "Data tersimpan di Firebase Al-Manar") + stat("Berminat bergabung", willing, total ? `${(willing/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Offline", offline, total ? `${(offline/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Online-Offline", onlineOffline, total ? `${(onlineOffline/total*100).toFixed(1)}% dari seluruh respons` : "0%");
+  $("questionnaireSummary").innerHTML = stat("Total respons", total, "Data tersimpan di Firebase Al-Manar") + stat("Berminat bergabung", willing, total ? `${(willing/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Offline", offline, total ? `${(offline/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Mahasiswa Online-Offline", onlineOffline, total ? `${(onlineOffline/total*100).toFixed(1)}% dari seluruh respons` : "0%") + stat("Siap ikut sayembara logo", logoContestReady, total ? `${(logoContestReady/total*100).toFixed(1)}% dari seluruh respons` : "0%");
   const counts = {}; rows.forEach(r => qArray(r.interests).forEach(v => counts[v] = (counts[v] || 0) + 1));
   $("questionnaireInterestMap").innerHTML = qInterestOptions.map(v => `<button type="button" class="qadmin-interest ${activeInterestFilter===v?'active':''}" data-interest-filter="${qEscape(v)}"><b>${counts[v]||0}</b><span>${qEscape(v)}</span></button>`).join("");
   const search = ($("qfSearch").value || "").trim().toLowerCase();
@@ -1020,8 +1038,8 @@ function renderQuestionnaireDashboard() {
   $("qfResultCount").textContent = `${filtered.length} dari ${total} respons`;
   $("questionnaireStudentRows").innerHTML = filtered.length ? filtered.map(r => {
     const index = rows.indexOf(r); const docId = r._docId || r.nim;
-    return `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||docId||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td><button class="qadmin-detail-btn" data-detail-index="${index}">Detail</button></td><td><button class="qadmin-detail-btn" data-delete-index="${index}" style="background:#fff1f2;color:#b42332;border-color:#fecdd3">Hapus</button></td></tr>`;
-  }).join("") : '<tr><td colspan="9" class="qadmin-empty">Belum ada respons atau tidak ada data yang sesuai dengan filter.</td></tr>';
+    return `<tr><td><b>${qEscape(r.name||"—")}</b><small>NIM: ${qEscape(r.nim||docId||"—")}</small></td><td>${qEscape(qGroupLabel(r.group))}</td><td>${qEscape(r.studyMode||"—")}</td><td>${qEscape(qArray(r.activities).join(", ")||"—")}</td><td>${qEscape(r.availability||"—")}</td><td>${qEscape(r.joinIntent||"—")}</td><td>${qArray(r.interests).map(v=>`<span class="qadmin-chip">${qEscape(v)}</span>`).join("")||"—"}</td><td>${qEscape(r.logoContestIntent||"—")}</td><td><button class="qadmin-detail-btn" data-detail-index="${index}">Detail</button></td><td><button class="qadmin-detail-btn" data-delete-index="${index}" style="background:#fff1f2;color:#b42332;border-color:#fecdd3">Hapus</button></td></tr>`;
+  }).join("") : '<tr><td colspan="10" class="qadmin-empty">Belum ada respons atau tidak ada data yang sesuai dengan filter.</td></tr>';
 }
 
 $("pqAdminRefresh").addEventListener("click", loadQuestionnaireResults);
@@ -1036,7 +1054,7 @@ $("questionnaireStudentRows").addEventListener("click", async (event) => {
 });
 function showQuestionnaireDetail(index) {
   const row = questionnaireRows[index]; if (!row) return;
-  const fields = [["Nama",row.name],["NIM",row.nim],["Kelompok",qGroupLabel(row.group)],["Status perkuliahan",row.studyMode],["Aktivitas",qArray(row.activities).join(", ")],["Platform media sosial",qArray(row.platforms).join(", ")],["Ketersediaan waktu",row.availability],["Kesediaan bergabung",row.joinIntent],["Bidang minat",qArray(row.interests).join(", ")],["Pengalaman",row.experience],["Keterampilan",qArray(row.skills).join(", ")],["Tujuan belajar",row.learningGoal],["Motivasi",row.motivation],["Waktu pengisian",row.submittedAt]];
+  const fields = [["Nama",row.name],["NIM",row.nim],["Kelompok",qGroupLabel(row.group)],["Status perkuliahan",row.studyMode],["Aktivitas",qArray(row.activities).join(", ")],["Platform media sosial",qArray(row.platforms).join(", ")],["Ketersediaan waktu",row.availability],["Kesediaan bergabung",row.joinIntent],["Bidang minat",qArray(row.interests).join(", ")],["Pengalaman",row.experience],["Penjelasan pengalaman",row.experienceDetails],["Kesediaan sayembara desain logo",row.logoContestIntent],["Keterampilan",qArray(row.skills).join(", ")],["Tujuan belajar",row.learningGoal],["Motivasi",row.motivation],["Waktu pengisian",row.submittedAt]];
   $("qDetailTitle").textContent = `Detail: ${row.name || row.nim || "Mahasiswa"}`;
   $("questionnaireDetailBody").innerHTML = '<div class="qadmin-detail-grid">' + fields.map(([key,value]) => `<div class="qadmin-detail-item"><b>${qEscape(key)}</b><div>${qEscape(Array.isArray(value) ? value.join(", ") : (value || "—"))}</div></div>`).join("") + '</div>';
   $("questionnaireDetailModal").hidden = false;
@@ -1059,7 +1077,7 @@ async function deleteQuestionnaireResponse(index) {
 }
 $("pqAdminExport").addEventListener("click", () => {
   if (!questionnaireRows.length) { alert("Belum ada data untuk diekspor."); return; }
-  const cols = ["nim","name","group","studyMode","activities","availability","joinIntent","interests","platforms","experience","skills","learningGoal","motivation","submittedAt"];
+  const cols = ["nim","name","group","studyMode","activities","availability","joinIntent","interests","platforms","experience","experienceDetails","logoContestIntent","skills","learningGoal","motivation","submittedAt"];
   const esc = value => '"' + String(Array.isArray(value) ? value.join("; ") : (value ?? "")).replace(/"/g, '""') + '"';
   const csv = [cols.join(","), ...questionnaireRows.map(row => cols.map(col => esc(row[col])).join(","))].join("\r\n");
   const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
