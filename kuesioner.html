@@ -429,6 +429,89 @@
       .qadmin-modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf0;padding-bottom:12px;margin-bottom:14px}.qadmin-modal-head h3{margin:0;color:#09294b}.qadmin-modal-head button{border:0;background:#f1f5f9;border-radius:8px;padding:8px 11px;cursor:pointer}
       .qadmin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qadmin-detail-item{background:#f8fafc;border-radius:9px;padding:11px}.qadmin-detail-item b{display:block;font-size:10px;color:#718096;margin-bottom:5px}.qadmin-detail-item div{font-size:12px;color:#20364e;white-space:pre-wrap;overflow-wrap:anywhere}.qadmin-empty{padding:22px;text-align:center;color:#718096;font-size:12px}
       @media(max-width:600px){.pq-admin-dashboard{padding:13px}.pq-admin-dashboard-head h2{font-size:20px}.pq-admin-head-actions{width:100%}.pq-admin-head-actions button{flex:1}.qadmin-detail-grid{grid-template-columns:1fr}}
+
+      /* Layout kartu terpisah untuk setiap bagian kuesioner */
+      #mediaQuestionnaireForm.pq-card {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        display: grid;
+        gap: 18px;
+      }
+      .pq-step-card {
+        background: #ffffff;
+        border: 1px solid #e2e8ef;
+        border-radius: 20px;
+        padding: clamp(18px, 3.4vw, 30px);
+        box-shadow: 0 10px 28px rgba(10, 35, 62, 0.055);
+        position: relative;
+        overflow: hidden;
+      }
+      .pq-step-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 4px;
+        background: linear-gradient(180deg, #c69432, #e4c77e);
+      }
+      .pq-step-card .pq-section {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        margin: 0 0 22px;
+        padding: 0 0 19px;
+        border: 0;
+        border-bottom: 1px solid #edf1f5;
+      }
+      .pq-step-card .pq-section:first-child {
+        margin: 0 0 22px;
+        padding: 0 0 19px;
+        border: 0;
+        border-bottom: 1px solid #edf1f5;
+      }
+      .pq-step-card .pq-section > span {
+        flex: 0 0 66px;
+        width: 66px;
+        height: 66px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border-radius: 17px;
+        background: #09294b;
+        color: #e7c77d;
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 850;
+        letter-spacing: -1.5px;
+        box-shadow: inset 0 0 0 1px rgba(231,199,125,.25);
+      }
+      .pq-step-card .pq-section h2 {
+        margin: 0 0 6px;
+        font-size: clamp(18px, 2.4vw, 21px);
+        line-height: 1.25;
+        color: #102c4c;
+      }
+      .pq-step-card .pq-section p {
+        margin: 0;
+        color: #7b8797;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .pq-step-card fieldset + fieldset,
+      .pq-step-card fieldset + label,
+      .pq-step-card label.pq-block + fieldset,
+      .pq-step-card fieldset + label.pq-block {
+        margin-top: 18px;
+      }
+      @media (max-width: 600px) {
+        #mediaQuestionnaireForm.pq-card { gap: 14px; }
+        .pq-step-card { border-radius: 16px; padding: 17px 15px 20px; }
+        .pq-step-card .pq-section { gap: 12px; margin-bottom: 18px; padding-bottom: 15px; }
+        .pq-step-card .pq-section:first-child { margin-bottom: 18px; padding-bottom: 15px; }
+        .pq-step-card .pq-section > span { flex-basis: 54px; width: 54px; height: 54px; border-radius: 14px; font-size: 25px; }
+      }
 </style>
 </head><body>
 <section id="publicQuestionnaire" aria-label="Kuesioner Minat Media">
@@ -453,10 +536,11 @@
           </p>
         </div>
 <form id="mediaQuestionnaireForm" class="pq-card">
-          <div class="pq-section">
+                  <section class="pq-step-card" aria-labelledby="pq-step-01-title">
+<div class="pq-section">
             <span>01</span>
             <div>
-              <h2>Identitas Mahasiswa</h2>
+              <h2 id="pq-step-01-title">Identitas Mahasiswa</h2>
               <p>Gunakan NIM yang terdaftar pada sistem.</p>
             </div>
           </div>
@@ -491,10 +575,12 @@
           <p id="pqIdentityStatus" class="pq-hint">
             Masukkan NIM dan kelompok untuk mencocokkan data mahasiswa.
           </p>
-          <div class="pq-section">
+                  </section>
+        <section class="pq-step-card" aria-labelledby="pq-step-02-title">
+<div class="pq-section">
             <span>02</span>
             <div>
-              <h2>Aktivitas & Ketersediaan</h2>
+              <h2 id="pq-step-02-title">Aktivitas & Ketersediaan</h2>
               <p>Ceritakan kondisi aktivitasmu saat ini.</p>
             </div>
           </div>
@@ -562,10 +648,12 @@
               <option>Belum bisa memastikan</option>
             </select></label
           >
-          <div class="pq-section">
+                  </section>
+        <section class="pq-step-card" aria-labelledby="pq-step-03-title">
+<div class="pq-section">
             <span>03</span>
             <div>
-              <h2>Minat & Ketertarikan</h2>
+              <h2 id="pq-step-03-title">Minat & Ketertarikan</h2>
               <p>Pilih bidang yang paling menarik bagimu.</p>
             </div>
           </div>
@@ -683,10 +771,12 @@
               >
             </div>
           </fieldset>
-          <div class="pq-section">
+                  </section>
+        <section class="pq-step-card" aria-labelledby="pq-step-04-title">
+<div class="pq-section">
             <span>04</span>
             <div>
-              <h2>Pengalaman & Pengembangan Diri</h2>
+              <h2 id="pq-step-04-title">Pengalaman & Pengembangan Diri</h2>
               <p>Tidak masalah jika kamu belum pernah mencoba.</p>
             </div>
           </div>
@@ -794,7 +884,8 @@
             Kirim Kuesioner
           </button>
           <p id="pqMessage" class="pq-hint" role="status"></p>
-        </form>
+                </section>
+</form>
         <section id="pqAdminDashboard" class="pq-admin-dashboard" hidden aria-label="Dashboard hasil kuesioner">
           <div class="pq-admin-dashboard-head">
             <div>
